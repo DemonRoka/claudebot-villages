@@ -1,0 +1,111 @@
+/* Раздел «Сервер»: консоль, настройки мира и сервера, аккаунт Claude, моды.
+   Стили разнесены из panel.html 28.11 (обзор панели № 15); порядок правил прежний. */
+.clrow { padding: 7px 0; border-bottom: 1px solid var(--line); }
+.clrow:last-child { border-bottom: 0; }
+/* «Сервер → Моды» (10.11) */
+#tab-mods { grid-template-columns: minmax(380px, 1.4fr) minmax(300px, 1fr); grid-template-rows: minmax(0, 1fr); }
+.modsnote { font-size: var(--fs-s); padding: 7px 10px; border-radius: 6px; background: var(--panel2); margin-bottom: 8px; }
+/* повтор из ядра: здесь он стоял после правил выше */
+.modsnote.warn { background: color-mix(in srgb, var(--accent) 15%, var(--panel)); border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); }
+.modrow { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+/* повтор из ядра: здесь он стоял после правил выше */
+.modrow .tag { font-size: var(--fs-xs); padding: 0 6px; border-radius: 8px; background: var(--panel2); color: var(--muted); }
+#tab-mods h3 { font-size: var(--fs-s); text-transform: uppercase; letter-spacing: .8px; color: var(--muted); margin: 14px 0 4px; font-weight: 600; }
+@media(max-width:900px) { #tab-mods { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; } }
+
+/* настройки мира и сервера */
+.setbar { display: flex; gap: 12px; align-items: center; padding: 7px 12px; border-radius: 6px; margin-bottom: 10px; flex: none;
+  background: var(--panel2); border: 1px solid var(--line); font-size: var(--fs-m); min-height: 36px; }
+/* повтор из ядра: здесь он стоял после правил выше */
+.setbar.warn { background: color-mix(in srgb, var(--accent) 15%, var(--panel)); border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+/* повтор из ядра: здесь он стоял после правил выше */
+.setbar.bad { background: color-mix(in srgb, var(--red) 20%, var(--deep)); border-color: color-mix(in srgb, var(--red) 50%, var(--panel)); }
+.setbar button { flex: none; }
+.setnav { display: flex; flex-direction: column; gap: 2px; min-height: 0; overflow-y: auto; }
+.setnav input { margin-bottom: 6px; }
+.setnav button { text-align: left; background: none; border: 1px solid transparent; padding: 6px 9px; display: flex; gap: 8px; align-items: center;
+  font-size: var(--fs-m); line-height: 1.3; white-space: nowrap; }
+.setnav button .sn { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.setnav button:hover { background: var(--panel2); }
+/* повтор из ядра: здесь он стоял после правил выше */
+.setnav button.on { background: color-mix(in srgb, var(--accent) 12%, transparent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); color: var(--accent); }
+/* повтор из ядра: здесь он стоял после правил выше */
+.setnav button .badge { flex: none; margin-left: auto; background: color-mix(in srgb, var(--accent) 35%, var(--line)); color: var(--text); border-radius: 10px; padding: 0 7px; font-size: var(--fs-xs); }
+.setnav hr { border: 0; border-top: 1px solid var(--line); margin: 6px 0; width: 100%; }
+.setlist { min-height: 0; overflow-y: auto; padding-right: 6px; }
+.setlist h3 { font-size: var(--fs-s); text-transform: uppercase; letter-spacing: .8px; color: var(--muted); margin: 14px 0 4px; font-weight: 600; }
+.setlist h3:first-child { margin-top: 0; }
+/* повтор из ядра: здесь он стоял после правил выше */
+.setlist h3 .plain { text-transform: none; letter-spacing: 0; font-weight: 400; margin-left: 8px; }
+.sethint { background: color-mix(in srgb, var(--blue) 20%, var(--deep)); border: 1px solid color-mix(in srgb, var(--blue) 45%, var(--deep)); border-radius: 6px; padding: 7px 12px; font-size: var(--fs-s); margin-bottom: 6px; }
+/* строка настройки: описание в одну строку, целиком — при наведении или когда в строке курсор; «по умолчанию» — только у изменённых */
+.setrow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 320px); gap: 4px 16px; align-items: start;
+  padding: 6px 4px; border-bottom: 1px solid var(--line); }
+/* повтор из ядра: здесь он стоял после правил выше */
+.setrow .nm { font-weight: 600; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.setrow .ds { color: var(--muted); font-size: var(--fs-s); margin-top: 1px; white-space: pre-line;
+  display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.setrow:hover .ds, .setrow:focus-within .ds { display: block; overflow: visible; }
+/* повтор из ядра: здесь он стоял после правил выше */
+.setrow .ctl { display: flex; gap: 4px 8px; align-items: center; justify-content: flex-end; flex-wrap: wrap; }
+/* повтор из ядра: здесь он стоял после правил выше */
+.setrow .def { color: var(--muted); font-size: var(--fs-s); text-align: right; width: 100%; }
+/* повтор из ядра: здесь он стоял после правил выше */
+.setrow:not(:has(.tag.chg)) .def { display: none; }
+.setrow.locked { opacity: .55; padding: 3px 4px; }
+/* повтор из ядра: здесь он стоял после правил выше */
+.setrow.locked .ds, .setrow.locked .def { display: none; }
+.setrow.locked:hover .ds { display: block; overflow: visible; }     
+/* повтор из ядра: здесь он стоял после правил выше */
+/* что значит настройка — прочитать можно и тут */
+.setrow.locked .nm { font-weight: 500; font-size: var(--fs-m); }
+/* повтор из ядра: здесь он стоял после правил выше */
+.setrow.locked .ctl select { padding: 1px 6px; font-size: var(--fs-s); }
+.presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+/* повтор из ядра: здесь он стоял после правил выше */
+.preset .ds { color: var(--muted); font-size: var(--fs-s); white-space: pre-line; flex: 1; }
+.quick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+
+/* ответ на действие (28.11, № 5): ошибка висит, пока её не закроют (✕), удача гаснет через 3,5 с */
+#toasts { position: fixed; bottom: 16px; right: 16px; display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
+  max-width: min(460px, calc(100vw - 32px)); z-index: 10; pointer-events: none; }
+body:has(#botdlg:not(.hide)) #toasts { z-index: 22; }      /* ===== пакет 6: сервер ===== */
+#tab-console { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+#tab-settings { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+#tab-server { grid-template-columns: minmax(380px, 1fr) minmax(320px, 1fr); grid-template-rows: minmax(0, 1fr); }
+.srvbtns, .srvrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+.srvstate { gap: 4px 8px; padding: 8px 12px; background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; font-size: var(--fs-m); color: var(--muted); }
+.srvstate b { color: var(--text); font-size: var(--fs-l); font-weight: 600; }
+.cmdbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; flex: none; }
+/* повтор из ядра: здесь он стоял после правил выше */
+.cmdbar #fCmd { flex: 1 1 420px; min-width: 0; }
+.cmdbar .quick { margin-top: 0; }
+/* повтор из ядра: здесь он стоял после правил выше */
+@media (max-width: 900px) {
+  #tab-server > .col:first-child { overflow: visible; }
+  #tab-server .card.fill { min-height: 240px; }
+  .srvrow .setgo { margin-left: 0; }
+  .setnav { flex-direction: row; flex-wrap: wrap; gap: 4px; overflow: visible; }
+  .setnav input { flex: 1 1 100%; margin-bottom: 4px; }
+  .setnav hr { display: none; }
+  .setnav button { border-color: var(--line); padding: 4px 10px; }
+}
+@media (hover: none) { .setrow .ds { display: block; } }     
+/* повтор из ядра: здесь он стоял после правил выше */
+/* без мыши навести нельзя — описание целиком */
+@media (min-width: 640px) and (max-width: 900px) {     /* планшет: строке настройки хватает места на две колонки */
+  #setList .setrow { grid-template-columns: minmax(0, 1fr) minmax(180px, 260px); }
+  #setList .setrow .ctl { justify-content: flex-end; }
+}
+/* повтор из ядра: здесь он стоял после правил выше */
+/* ===== конец меток пакетов ===== */
+
+@media (max-width: 900px) {
+  body { overflow: auto; height: auto; }
+  .tab.on { grid-template-columns: 1fr !important; grid-template-rows: auto !important; height: auto; }
+  .mapwrap, .metrowrap { height: 60vh; flex: none; } .console { height: 60vh; flex: none; }
+  .setwrap { grid-template-columns: 1fr; } .setrow { grid-template-columns: 1fr; } .setrow .ctl { justify-content: flex-start; }
+  .chatwrap { height: 62vh; flex: none; } #chatWho { display: inline-block; } .mcol { max-width: 90%; }
+  #nav, #subnav { flex-wrap: nowrap; overflow-x: auto; } #nav button { padding: 3px 10px 0; } h1 { display: none; }
+  .top2 .stats > :not(#stCal) { display: none; }
+}

@@ -1,0 +1,57 @@
+/* Раздел «Обзор»: пульт, «Мир сейчас» (календарь и точки), кто в мире. Грузится сразу после ядра (сезон и дата в шапке).
+   Стили разнесены из panel.html 28.11 (обзор панели № 15); порядок правил прежний. */
+/* календарь и сезоны */
+.calhead { display: flex; flex-wrap: wrap; gap: 4px 22px; align-items: center; margin-bottom: 0; }
+.calseason { display: flex; align-items: center; gap: 10px; }
+.sdot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex: none; }
+/* повтор из ядра: здесь он стоял после правил выше */
+.sdot.big { width: 24px; height: 24px; display: grid; place-items: center; font-size: var(--fs-base); }
+.calnote { color: var(--muted); font-size: var(--fs-s); }
+.calnote b { color: var(--text); font-weight: 600; }
+.calwrap { position: relative; }
+#calChart svg { display: block; width: 100%; }
+#calChart text { font-family: "Segoe UI", system-ui, sans-serif; }
+.calguide { position: absolute; width: 1px; background: color-mix(in srgb, var(--text) 55%, transparent); pointer-events: none; }
+.caltip { position: absolute; transform: translate(-50%, calc(-100% - 6px)); background: var(--panel2); color: var(--text);
+  border: 1px solid color-mix(in srgb, var(--soft) 60%, var(--line)); border-radius: 4px; padding: 5px 9px; font-size: var(--fs-s); white-space: nowrap; pointer-events: none;
+  z-index: 5; box-shadow: 0 4px 14px rgb(0 0 0 / 60%); }
+.calleg { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: var(--fs-s); color: var(--muted); margin-top: 4px; }
+.calleg i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+.calleg b { color: var(--text); font-weight: 600; }
+#ovWhoCard { align-self: stretch; }
+/* точки «Мира сейчас»: спавн и сохранённые места карты */
+.calpts { display: flex; flex-wrap: wrap; gap: 5px; margin: -2px 0 9px; }
+#calCard { grid-area: cal; }
+#ovServerCard { grid-area: srv; }
+#ovWhoCard { grid-area: who; }
+/* «Мир сейчас»: одна строка, год раскрывается кнопкой */
+#calCard h2 { flex-wrap: wrap; row-gap: 6px; }
+.caltools { display: flex; gap: 6px; flex-wrap: wrap; }
+.caltools button { font-weight: 400; }
+#calCard:not(.open) #calWrap, #calCard:not(.open) #calFoot { display: none; }
+/* повтор из ядра: здесь он стоял после правил выше */
+#calCard.open .calhead { margin-bottom: 6px; }
+#calToggle { min-width: 62px; }
+.ovmarks { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+.ovmark { font-size: var(--fs-s); border-radius: 10px; padding: 1px 9px; background: var(--panel2); color: var(--muted); white-space: nowrap; }
+.ovmark b { font-weight: 600; }
+/* повтор из ядра: здесь он стоял после правил выше */
+.ovmark .ok { color: var(--green); }
+/* повтор из ядра: здесь он стоял после правил выше */
+.ovmark .no { color: var(--red); }
+.ovbtns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
+/* «Кто в мире» */
+.ovwho { flex: 1; min-height: 0; margin: 0 -6px; }
+#events { color: var(--muted); font-size: var(--fs-s); padding: 1px 8px 2px 47px; }
+#events > div { padding: 1px 0; }
+#events > div:nth-child(n+4), #events:empty { display: none; }
+.ovbot { display: flex; align-items: center; gap: 9px; padding: 4px 8px; min-height: 40px; border-radius: 6px; }
+.ovbot:hover { background: var(--panel2); }
+/* повтор из ядра: здесь он стоял после правил выше */
+.ovbot .name { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+/* повтор из ядра: здесь он стоял после правил выше */
+.ovbot .acts { display: flex; gap: 4px; flex: none; }
+.ovfoot { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--line); margin-top: 8px; padding-top: 8px; flex: none; }
+/* повтор из ядра: здесь он стоял после правил выше */
+.ovfoot .meta { flex: 1; min-width: 0; }
+.ovfoot + .ovfoot { margin-top: 4px; padding-top: 4px; border-top-style: dashed; }   

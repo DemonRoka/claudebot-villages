@@ -1,0 +1,829 @@
+{
+  "_comment": "Характер жителей (mind.py, MIND.md): нужды, мысли, черты, расписание, подсказки агенту. Время — в игровых часах (1 ч = 2 реальные минуты), сроки мыслей — в игровых днях. Меняется без правки кода: mind.py перечитывает файл, когда он меняется.",
+  "needs": {
+    "food": {
+      "label": "Сытость"
+    },
+    "rest": {
+      "label": "Бодрость",
+      "start": 0.8,
+      "awake": 0.045,
+      "bed": 0.143,
+      "seated": 0.1
+    },
+    "joy": {
+      "label": "Досуг",
+      "start": 0.6,
+      "work": 0.033,
+      "idle": 0.0125,
+      "fire": 0.1,
+      "stroll": 0.03,
+      "talk": 0.02,
+      "talkPerHour": 0.05,
+      "fineFood": 0.05,
+      "chitchat": 0.08
+    }
+  },
+  "moodSeek": 12,
+  "moodWords": [
+    [
+      80,
+      "счастлив"
+    ],
+    [
+      65,
+      "доволен"
+    ],
+    [
+      35,
+      "спокоен"
+    ],
+    [
+      20,
+      "напряжён"
+    ],
+    [
+      5,
+      "на взводе"
+    ],
+    [
+      -1000,
+      "на грани"
+    ]
+  ],
+  "stackFactor": 0.75,
+  "lonelyHours": 36,
+  "idleHoursRestless": 2,
+  "food": {
+    "fine": "^(bread-|pie|pieslice|meal|bowl-.*-meal|porridge|soup|stew|cheese|honeycomb|jam)",
+    "cooked": "(cooked|roasted|-baked|grilled)",
+    "raw": "^(vegetable-|grain-|cattailroot|tuleroot|papyrusroot|redmeat-raw|bushmeat-raw|poultry-raw|fish-raw|mushroom-|egg-raw)",
+    "neutral": "^(fruit-|berry|nut|pemmican|jerky|dough)"
+  },
+  "thoughts": {
+    "ate_raw": {
+      "label": "ел сырое",
+      "mood": -5,
+      "days": 1,
+      "stack": 1,
+      "labelF": "ела сырое"
+    },
+    "ate_cooked": {
+      "label": "поел горячего",
+      "mood": 2,
+      "days": 1,
+      "stack": 1,
+      "labelF": "поела горячего"
+    },
+    "ate_fine": {
+      "label": "вкусная еда",
+      "mood": 5,
+      "days": 1,
+      "stack": 1
+    },
+    "slept_bed": {
+      "label": "выспался в своей кровати",
+      "mood": 3,
+      "days": 1,
+      "stack": 1,
+      "labelF": "выспалась в своей кровати"
+    },
+    "slept_fire": {
+      "label": "ночевал у костра",
+      "mood": -3,
+      "days": 1,
+      "stack": 1,
+      "labelF": "ночевала у костра"
+    },
+    "slept_cold": {
+      "label": "спал на холоде",
+      "mood": -4,
+      "days": 1,
+      "stack": 1,
+      "labelF": "спала на холоде"
+    },
+    "worked_well": {
+      "label": "хорошо поработал",
+      "mood": 4,
+      "days": 1,
+      "stack": 3,
+      "labelF": "хорошо поработала"
+    },
+    "failing": {
+      "label": "ничего не выходит",
+      "mood": -2,
+      "days": 0.25,
+      "stack": 5,
+      "factor": 0.8
+    },
+    "helped_by": {
+      "label": "{about} помог",
+      "mood": 2,
+      "days": 1,
+      "stack": 3,
+      "opinion": 3,
+      "opinionDays": 10,
+      "labelF": "{about} помогла",
+      "genderOf": "about"
+    },
+    "helped_other": {
+      "label": "помог соседу",
+      "mood": 2,
+      "days": 1,
+      "stack": 3,
+      "labelF": "помогла соседу"
+    },
+    "talked_player": {
+      "label": "поговорил с людьми",
+      "mood": 1,
+      "days": 0.5,
+      "stack": 5,
+      "factor": 0.8,
+      "labelF": "поговорила с людьми"
+    },
+    "gift": {
+      "label": "подарок от {about}",
+      "mood": 5,
+      "days": 2,
+      "stack": 3
+    },
+    "hit": {
+      "label": "{about} ударил меня",
+      "mood": -8,
+      "days": 2,
+      "stack": 3,
+      "labelF": "{about} ударила меня",
+      "genderOf": "about"
+    },
+    "deal_done": {
+      "label": "сделка удалась",
+      "mood": 4,
+      "days": 1,
+      "stack": 2
+    },
+    "stage_up": {
+      "label": "деревня растёт",
+      "mood": 5,
+      "days": 2,
+      "stack": 1
+    },
+    "died": {
+      "label": "умер и вернулся",
+      "mood": -10,
+      "days": 3,
+      "stack": 1,
+      "labelF": "умерла и вернулась"
+    },
+    "found": {
+      "label": "интересная находка",
+      "mood": 3,
+      "days": 1,
+      "stack": 2,
+      "onlyTrait": "любопытный"
+    },
+    "grumbled_at": {
+      "label": "{about} ворчал на меня",
+      "mood": -2,
+      "days": 1,
+      "stack": 2,
+      "opinion": -3,
+      "opinionDays": 5,
+      "labelF": "{about} ворчала на меня",
+      "genderOf": "about"
+    },
+    "chitchat": {
+      "label": "поболтал с {about}",
+      "mood": 0,
+      "days": 0,
+      "stack": 1,
+      "opinion": 0.66,
+      "opinionCap": 10,
+      "labelF": "поболтала с {about}"
+    },
+    "own": {
+      "label": "{text}",
+      "mood": 0,
+      "days": 1,
+      "stack": 3,
+      "factor": 1.0
+    },
+    "talked_bot": {
+      "label": "поговорили по душам — {about}",
+      "mood": 1,
+      "days": 0.5,
+      "stack": 3,
+      "factor": 0.7
+    },
+    "supper_together": {
+      "label": "поужинали все вместе",
+      "mood": 3,
+      "days": 1,
+      "stack": 1
+    },
+    "loved_back": {
+      "label": "{about} ответил взаимностью",
+      "labelF": "{about} ответила взаимностью",
+      "genderOf": "about",
+      "mood": 10,
+      "days": 3,
+      "stack": 1
+    },
+    "said_yes": {
+      "label": "теперь мы пара — {about}",
+      "mood": 8,
+      "days": 3,
+      "stack": 1
+    },
+    "turned_down": {
+      "label": "{about} отказал мне",
+      "labelF": "{about} отказала мне",
+      "genderOf": "about",
+      "mood": -6,
+      "days": 2,
+      "stack": 1
+    },
+    "said_no": {
+      "label": "пришлось отказать — {about}",
+      "mood": -1,
+      "days": 1,
+      "stack": 1
+    },
+    "wedding": {
+      "label": "свадьба — {about}",
+      "mood": 14,
+      "days": 5,
+      "stack": 1
+    },
+    "parted": {
+      "label": "расстались — {about}",
+      "mood": -10,
+      "days": 4,
+      "stack": 1
+    }
+  },
+  "situational": {
+    "hungry": {
+      "label": "голоден",
+      "mood": -6,
+      "labelF": "голодна"
+    },
+    "starving": {
+      "label": "голодает",
+      "mood": -15
+    },
+    "tired": {
+      "label": "устал",
+      "mood": -6,
+      "labelF": "устала"
+    },
+    "exhausted": {
+      "label": "валится с ног",
+      "mood": -12
+    },
+    "bored": {
+      "label": "заскучал",
+      "mood": -5,
+      "labelF": "заскучала"
+    },
+    "joyless": {
+      "label": "тоска от одной работы",
+      "mood": -12
+    },
+    "rested": {
+      "label": "хорошо отдохнул",
+      "mood": 4,
+      "labelF": "хорошо отдохнула"
+    },
+    "home": {
+      "label": "свой дом",
+      "mood": 3
+    },
+    "homeless": {
+      "label": "нет своего дома",
+      "mood": -4
+    },
+    "home_unready": {
+      "label": "дом не готов",
+      "mood": -2
+    },
+    "lonely": {
+      "label": "одиноко",
+      "mood": -4
+    },
+    "partner_near": {
+      "label": "{text}",
+      "mood": 3
+    },
+    "partner_far": {
+      "label": "{text}",
+      "mood": -2
+    },
+    "restless": {
+      "label": "без дела маюсь",
+      "mood": -3,
+      "onlyTrait": "трудяга"
+    },
+    "cozy_fire": {
+      "label": "сидит у огня",
+      "mood": 2,
+      "onlyTrait": "лентяй"
+    },
+    "trait_mood": {
+      "label": "{text}",
+      "mood": 0
+    }
+  },
+  "_traitsComment": "Телесное в чертах (20.10: черты — часть «Я», житель живёт ими сам; тело — только где это телесно). Ключ — id черты из traits.json (полный каталог, 61 черта; старые id читаются через его aliases: «заботливая» → «заботливый»). Здесь только те, у кого есть телесное: joy.work — как быстро работа съедает досуг, rest.awake — как быстро устаёт, joy.talk / lonely / chitchat — разговоры и одиночество, ключи мыслей (ate_raw, slept_cold, home…) — множитель их настроения, mood — сдвиг настроения, shift — часы сна. Выбора дел по чертам нет.",
+  "traits": {
+    "бездельник": {
+      "desc": "работа в тягость, устаёт быстро",
+      "joy.work": 2.0,
+      "rest.awake": 1.3
+    },
+    "работящий": {
+      "desc": "без дела скучает",
+      "joy.work": 0.8
+    },
+    "трудяга": {
+      "desc": "работа не утомляет душу; без дела мается",
+      "joy.work": 0.6
+    },
+    "лентяй": {
+      "desc": "работа быстро надоедает, любит посидеть у огня",
+      "joy.work": 1.5,
+      "rest.awake": 1.2
+    },
+    "общительный": {
+      "desc": "любит людей; без разговора скучает",
+      "joy.talk": 1.2,
+      "lonely": 1.3,
+      "chitchat": 1.4
+    },
+    "душа компании": {
+      "desc": "где люди — там и он",
+      "joy.talk": 1.5,
+      "lonely": 1.8,
+      "chitchat": 1.8,
+      "supper_together": 1.5
+    },
+    "молчун": {
+      "desc": "говорит мало и по делу",
+      "joy.talk": 0.8,
+      "chitchat": 0.5
+    },
+    "весельчак": {
+      "desc": "весел и в беде",
+      "mood": 10
+    },
+    "неприхотливый": {
+      "desc": "равнодушен к удобствам",
+      "ate_raw": 0.5,
+      "slept_fire": 0.3,
+      "slept_cold": 0.6,
+      "homeless": 0.4,
+      "home_unready": 0.4
+    },
+    "любит уют": {
+      "desc": "любит свой угол",
+      "home": 1.5,
+      "homeless": 1.5,
+      "home_unready": 1.3,
+      "slept_bed": 1.5
+    },
+    "бродяга": {
+      "desc": "на месте не сидится",
+      "homeless": 0.3,
+      "home_unready": 0.5
+    },
+    "выносливый": {
+      "desc": "устаёт нескоро, холод терпит",
+      "rest.awake": 0.8,
+      "slept_cold": 0.7
+    },
+    "хилый": {
+      "desc": "быстро выбивается из сил",
+      "rest.awake": 1.25
+    },
+    "болтун": {
+      "desc": "любит поговорить; без разговоров тоскует",
+      "joy.talk": 1.5,
+      "lonely": 2.0,
+      "chitchat": 2.0
+    },
+    "нелюдим": {
+      "desc": "разговоры не нужны, одиночество не тяготит",
+      "joy.talk": 0.5,
+      "lonely": 0,
+      "chitchat": 0.3
+    },
+    "аскет": {
+      "desc": "неприхотлив",
+      "ate_raw": 0,
+      "slept_fire": 0,
+      "slept_cold": 0.5,
+      "homeless": 0,
+      "ate_fine": 0.5,
+      "home_unready": 0
+    },
+    "неженка": {
+      "desc": "плохо переносит неудобства",
+      "ate_raw": 1.5,
+      "slept_fire": 1.5,
+      "slept_cold": 1.5
+    },
+    "обжора": {
+      "desc": "еда — главная радость",
+      "ate_cooked": 2,
+      "ate_fine": 2,
+      "hungry": 1.5,
+      "starving": 1.5
+    },
+    "заботливый": {
+      "desc": "рад помочь соседям",
+      "helped_other": 2
+    },
+    "любопытный": {
+      "desc": "радуется находкам и новому",
+      "found": 1
+    },
+    "гордый мастер": {
+      "desc": "гордится хорошей работой",
+      "worked_well": 1.5
+    },
+    "оптимист": {
+      "desc": "смотрит на жизнь светло",
+      "mood": 6
+    },
+    "пессимист": {
+      "desc": "ждёт худшего",
+      "mood": -6
+    },
+    "жаворонок": {
+      "desc": "встаёт и ложится рано",
+      "shift": -1
+    },
+    "сова": {
+      "desc": "встаёт и ложится поздно",
+      "shift": 2
+    }
+  },
+  "traitWords": [
+    [
+      "мало|молчалив|немногослов",
+      "нелюдим"
+    ],
+    [
+      "болтлив|разговорчив|общител",
+      "болтун"
+    ],
+    [
+      "любопыт",
+      "любопытный"
+    ],
+    [
+      "заботлив",
+      "заботливый"
+    ],
+    [
+      "основательн|трудолюб|работящ|неторопл",
+      "трудяга"
+    ],
+    [
+      "гордится",
+      "гордый мастер"
+    ],
+    [
+      "весел|жизнерадост",
+      "оптимист"
+    ]
+  ],
+  "schedule": {
+    "sleep": [
+      22,
+      6
+    ],
+    "joy": [
+      19,
+      22
+    ]
+  },
+  "agent": {
+    "wakesPerHour": 3,
+    "feelMax": 10,
+    "feelPerDay": 20,
+    "likeMax": 5
+  },
+  "nudges": {
+    "exhausted": {
+      "rest": 0.05,
+      "hours": 2,
+      "text": "валишься с ног уже %d ч: ляг спать (распорядок не уложил) — sleep в своей кровати или rest у костра"
+    },
+    "joyless": {
+      "joy": 0.1,
+      "hours": 6,
+      "text": "давно без отдыха (%d ч, досуг почти на нуле): посиди у костра деревни или поговори с соседом"
+    }
+  },
+  "lowMoodJoy": 35,
+  "_scheduleComment": "Часы без «сна», «досуга» и «работы» — «любое»: там работа (5,5) уступает усталости (бодрость < 30 %), скуке (досуг < 35 %) и плохому настроению (< lowMoodJoy).",
+  "_lineScheduleComment": "Часы сна и досуга по линии работы, за которой житель сейчас (worklines.py: его выбор или то, что ему по душе по его словам «кем себя считает»); без линии — schedule. Ролей нет (28.11).",
+  "lineSchedule": {
+    "S": {
+      "sleep": [
+        21,
+        5.5
+      ],
+      "joy": [
+        18.5,
+        21
+      ]
+    },
+    "C": {
+      "sleep": [
+        22,
+        6
+      ],
+      "joy": [
+        19,
+        22
+      ]
+    },
+    "W": {
+      "sleep": [
+        22,
+        6
+      ],
+      "joy": [
+        19,
+        22
+      ]
+    },
+    "M": {
+      "sleep": [
+        22.5,
+        6
+      ],
+      "joy": [
+        19.5,
+        22.5
+      ]
+    },
+    "N": {
+      "sleep": [
+        22.5,
+        6
+      ],
+      "joy": [
+        19.5,
+        22.5
+      ]
+    }
+  },
+  "priorities": {
+    "food": 9.5,
+    "sleepSlot": 8,
+    "tired": 8,
+    "tiredBelow": 0.3,
+    "exhausted": 9.6,
+    "exhaustedBelow": 0.05,
+    "joySlot": 7,
+    "joySlotBelow": 0.95,
+    "bored": 6,
+    "boredBelow": 0.35,
+    "work": {
+      "work": 9,
+      "any": 5.5,
+      "sleep": 3,
+      "joy": 2
+    },
+    "napHours": 2,
+    "leisureHours": 1,
+    "napCooldownHours": 2,
+    "napBedAsideMin": 30
+  },
+  "chitchat": {
+    "r": 9,
+    "chance": 0.08,
+    "joyBelow": 0.8,
+    "cooldownHours": 2,
+    "lookSec": 8,
+    "emotes": [
+      "laugh",
+      "nod",
+      "wave",
+      "cheer",
+      "shrug"
+    ]
+  },
+  "_genderComment": "labelF — женская форма: своя (ела сырое) — по полу бота, с {about} (Ждана помогла) — по полу того, о ком мысль (боты из bots.json; игроки — мужская).",
+  "work": {
+    "_comment": "Приоритеты по видам работ: у жителя приоритет 1–4 (1 — сначала) или 0 (не делает). Без своих приоритетов распорядок идёт своим порядком. Вид дела: по функции распорядка, где дело создано (взять брёвна внутри hut — стройка), потом по ключу, для общих дел (взять со склада, попросить, сделать) — по вещи. Нужды, раздачи, уборка сумки, вечер — не работы: всегда в своём порядке.",
+    "kinds": {
+      "стройка": "хижины, склад, погреб, указатель",
+      "лес": "рубка, дрова, палки, посадка рощ",
+      "камень": "камни и кремень",
+      "гончарство": "глина, лепка, ямная печь, кувшины",
+      "инструменты": "каменные инструменты соседям",
+      "еда": "собирательство, корни, костёр",
+      "огород": "грядки: вспашка, сев, урожай",
+      "трава": "сухая трава, снопы, корзины",
+      "двор": "площадь, двор, дорожки",
+      "разведка": "разведка округи"
+    },
+    "always": "^(give-(?!(knife|axe|shovel|hoe)-)|want-|drop-want-|tidy-|room-|pickup-|wear-|craft-first-|torches|torch-light|sleep$|rest$|rest-home|getfood|mind-)",
+    "byFunction": {
+      "hut": "стройка",
+      "finish_huts": "стройка",
+      "gone_huts": "стройка",
+      "cellar_work": "стройка",
+      "check_design": "стройка",
+      "adopt_design": "стройка",
+      "ask_design": "стройка",
+      "store_spot": "стройка",
+      "woodcut": "лес",
+      "seeds": "лес",
+      "clay": "гончарство",
+      "kiln_work": "гончарство",
+      "vessels": "гончарство",
+      "vessel_cell": "гончарство",
+      "roots_food": "еда",
+      "garden": "огород",
+      "baskets": "трава",
+      "chests": "стройка"
+    },
+    "byKey": [
+      [
+        "^(plaza-|yard-|path-)",
+        "двор"
+      ],
+      [
+        "^explore-",
+        "разведка"
+      ],
+      [
+        "^(signpost|style)",
+        "стройка"
+      ],
+      [
+        "^(tool-|give-(knife|axe|shovel|hoe)-)",
+        "инструменты"
+      ],
+      [
+        "^(forage|roots|cook-roots|campfire|firestarter)",
+        "еда"
+      ],
+      [
+        "^garden-",
+        "огород"
+      ],
+      [
+        "^(bales|hay$|basket-)",
+        "трава"
+      ],
+      [
+        "^(kiln|form-|vessel-)",
+        "гончарство"
+      ],
+      [
+        "^(hut-|store-|cellar-|design-)",
+        "стройка"
+      ],
+      [
+        "^(woodcut-|wood-go-|wood-scout-|firewood|sticks|plant-seeds|give-seeds)",
+        "лес"
+      ],
+      [
+        "^(stones|flint)",
+        "камень"
+      ],
+      [
+        "^(digclay|clay-)",
+        "гончарство"
+      ]
+    ],
+    "byItem": [
+      [
+        "^(log|firewood|stick)",
+        "лес"
+      ],
+      [
+        "^(stone|flint)",
+        "камень"
+      ],
+      [
+        "^(clay|soil)",
+        "гончарство"
+      ],
+      [
+        "^(drygrass|hay|cattail|reed)",
+        "трава"
+      ],
+      [
+        "^plank",
+        "стройка"
+      ]
+    ],
+    "byRole": {
+      "carpenter": "лес",
+      "crafter": "камень",
+      "steward": "еда",
+      "common": "двор"
+    },
+    "default": 3,
+    "look": 25,
+    "needFunctions": [
+      "hunger",
+      "evening",
+      "gives",
+      "tidy",
+      "wear"
+    ]
+  },
+  "urgent": {
+    "rest": 0.05,
+    "food": 0.1,
+    "serves": [
+      "eat",
+      "getfood",
+      "cook",
+      "roast",
+      "roots",
+      "forage",
+      "sleep",
+      "rest",
+      "campfire",
+      "meal",
+      "give",
+      "wait",
+      "stop"
+    ],
+    "everyHours": {
+      "голодает": 4,
+      "валится с ног": 2
+    }
+  },
+  "moodWordsF": [
+    [
+      80,
+      "счастлива"
+    ],
+    [
+      65,
+      "довольна"
+    ],
+    [
+      35,
+      "спокойна"
+    ],
+    [
+      20,
+      "напряжена"
+    ],
+    [
+      5,
+      "на взводе"
+    ],
+    [
+      -1000,
+      "на грани"
+    ]
+  ],
+  "bonds": {
+    "_comment": "Отношения бот↔бот (MIND.md §14). bond — долгая привязанность к соседу: растёт от разговоров по душам (talkGain × химия, чем выше, тем медленнее), от мнений агента; без встреч убывает на decayPerDay в игровые сутки. Химия пары — постоянная, из имён и черт (chem), −1…1. Уровни мнения — levels (по убыванию). Пары: признание (court) → согласие (accept) → пара → свадьба (marry, через marryAfterHours игровых часов пары) → можно расстаться (part).",
+    "talkGain": 1.5,
+    "talkPerHour": 3.0,
+    "bondMax": 60,
+    "decayPerDay": 0.5,
+    "likeToBond": 0.5,
+    "supperGain": 1.0,
+    "levels": [
+      [40, "друзья"],
+      [18, "приятели"],
+      [-18, ""],
+      [-40, "не ладят"],
+      [-1000, "враги"]
+    ],
+    "chemTraits": {
+      "same": 0.15,
+      "clash": [["болтун", "нелюдим", -0.3], ["оптимист", "пессимист", -0.25], ["трудяга", "лентяй", -0.25], ["аскет", "неженка", -0.2], ["жаворонок", "сова", -0.15], ["честный", "лживый", -0.25], ["щедрый", "жадный", -0.2], ["чистюля", "неряха", -0.2], ["обаятельный", "грубиян", -0.15], ["душа компании", "нелюдим", -0.25]],
+      "match": [["заботливый", "трудяга", 0.15], ["любопытный", "болтун", 0.1], ["гордый мастер", "трудяга", 0.1], ["душа компании", "общительный", 0.1], ["весельчак", "оптимист", 0.1]]
+    },
+    "romance": {
+      "sameSex": false,
+      "opinion": 22,
+      "chem": 0.0,
+      "askCooldownHours": 48,
+      "marryAfterHours": 72,
+      "marryOpinion": 35,
+      "nearR": 16,
+      "missHours": 30
+    },
+    "talk": {
+      "_comment": "Повод для разговора словами (агенту — событие «[общение]»): когда двое свободных встречаются (болтовня) и у обоих мозг-агент. chance — доля встреч, что кончаются разговором; не чаще pairCooldownHours игровых часов для пары и perHour поводов в реальный час на всю деревню.",
+      "chance": 0.6,
+      "pairCooldownHours": 4,
+      "perHour": 6
+    }
+  }
+}

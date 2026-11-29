@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Уголок админа</title>
+<link rel="stylesheet" href="/panel/core.css">
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1 data-gotab="overview" title="Обзор">Уголок <span>админа</span></h1>
+    <nav id="nav">
+      <button data-group="home" title="Сервер, игроки и жители, что требует внимания, чат — одним взглядом">Обзор</button>
+      <button data-group="chat" title="Переписка игроков и жителей, отправка">Чат <span class="badge hide" id="navChat" title="Новые сообщения в чате"></span></button>
+      <button data-group="npc" title="Жители: карточки и правила жителей, сводка про всех, поселения, смотритель">Жители <span class="badge red hide" id="navNpc" title="Жителям нужна помощь — щёлкните: Жители → Сводка → «Нужна помощь»"></span></button>
+      <button data-group="players" title="Игроки: инвентарь, кик и бан, статистика">Игроки <span class="badge hide" id="navOnline" title="Сколько игроков в игре"></span></button>
+      <button data-group="world" title="Карта мира и телепорты">Мир <span class="badge hide" id="navTl" title="Новые станции и линии с временными названиями"></span></button>
+      <button data-group="srv" title="Запуск и выключение, копии, консоль, настройки">Сервер <span class="badge amber hide" id="navSettings" title="Настройки ждут перезапуска сервера"></span></button>
+    </nav>
+    <div class="spacer"></div>
+    <label id="srvPickBox" class="srvpick hide" title="Какой сервер показывать: все вкладки — жители, чат, карта, поселения, смотритель — показывают выбранный. Список и «Новый сервер» — «Сервер → Серверы»">
+      <span class="muted">Сервер</span><select id="srvPick"></select></label>
+    <button id="pill" class="pill" data-gotab="server" title="Сервер: запуск, перезапуск, выключение, копии — щёлкните"><span class="dot"></span><span id="stText">…</span></button>
+    <button id="hdStart" class="go small hide" data-srv="Start">▶ Запустить</button>
+    <button id="hdKill" class="warn small hide" data-srv="Kill" title="Завершить процесс без сохранения">✕ Убить</button>
+  </div>
+  <div class="top2">
+    <nav id="subnav">
+      <button data-tab="people" title="Карточка жителя: главное, душа, дела, самочувствие, вещи, журнал; правила жителей на весь сервер">Жители</button>
+      <button data-tab="summary" title="Про всех жителей сразу: кому нужна помощь, расписание, занятость; расход — своя страница">Сводка <span class="badge red hide" id="navHelp" title="Жителям нужна помощь"></span></button>
+      <button data-tab="village" title="Все места жителей — деревни и «без деревни»: жители, нужды, постройки, склады, зоны">Поселения</button>
+      <button data-tab="overseer" title="Смотритель деревни — один на сервер: сводки о бедах всех жителей, советы, очередь инженеру">Смотритель <span class="badge amber hide" id="navOvs" title="Задачи в очереди инженеру"></span></button>
+      <button data-tab="spend" title="Расход агентов в долях лимита подписки: жители, смотритель, архитектор, староста, инженер">Расход</button>
+      <button data-tab="players" title="Кто в игре: карточка, инвентарь, кик и бан">Игроки</button>
+      <button data-tab="roster" title="Все, кто заходил: роль, сеансы, IP">Статистика</button>
+      <button data-tab="map" title="Карта мира: игроки, жители, деревни, телепорты">Карта</button>
+      <button data-tab="tl" title="Схема телепортов как карта метро, названия станций и линий">Телепорты</button>
+      <button data-tab="genplan" title="Генплан в 3D: дороги, тоннели, постройки и участки на настоящей местности — сейчас, после стройки и разница">Генплан</button>
+      <button data-tab="server" title="Запуск, перезапуск, копии мира, папки">Управление</button>
+      <button data-tab="servers" title="Список серверов панели: показать, запустить, выключить, новый сервер">Серверы</button>
+      <button data-tab="claude" title="Аккаунты Claude, на подписке которых работают агенты">Аккаунт Claude</button>
+      <button data-tab="console" title="Лог сервера и команды">Консоль</button>
+      <button data-tab="settings" title="Настройки мира и сервера">Настройки</button>
+      <button data-tab="mods" title="Моды этого сервера: список, включить и выключить, добавить zip, убрать в архив">Моды</button>
+    </nav>
+    <div class="spacer"></div>
+    <div class="stats">
+      <span id="stCal" class="hide" title="Сезон и дата в игре — подробнее на «Обзоре»"></span>
+      <span>онлайн <b id="stOnline">0</b></span>
+      <span>аптайм <b id="stUp">—</b></span>
+      <span>память <b id="stMem">—</b></span>
+    </div>
+  </div>
+</header>
+
+<div id="bnExternal" class="banner info hide">
+  <span>Сервер запущен не из панели, и мод claudebot на нём не отвечает — команды не дойдут. Остановите его командой <b>/stop</b> в его окне
+  и нажмите «▶ Запустить» здесь.</span>
+</div>
+<div id="bnNotice" class="banner bad hide"><span id="noticeText"></span><div class="spacer"></div><button class="small" id="bDismiss">скрыть</button></div>
+<div id="bnCountdown" class="banner cd hide"><span id="cdText"></span><div class="spacer"></div><button class="small" id="bCancel">Отменить</button></div>
+<div id="bnStale" class="banner bad hide"><span id="staleText"></span><div class="spacer"></div><button class="small" id="bStaleRestart">Перезапустить панель</button><button class="small" id="bStaleHide" title="Скрыть до следующего обновления кода">скрыть</button></div>
+
+<div id="content">
+  <!-- Обзор -->
+  <div class="tab" id="tab-overview">
+    <section class="card" id="calCard">
+      <h2>Мир сейчас <span class="spacer"></span>
+        <span class="caltools plain">
+          <button class="small" id="calToggle" title="Весь год: сезоны, месяцы и температура в выбранной точке на каждый день">Год ▾</button>
+        </span></h2>
+      <div class="calpts" id="calPts"></div>
+      <div id="calHead"></div>
+      <div class="calwrap" id="calWrap">
+        <div id="calChart"></div>
+        <div class="calguide hide" id="calGuide"></div>
+        <div class="caltip hide" id="calTip"></div>
+      </div>
+      <div id="calFoot"></div>
+    </section>
+    <section class="card" id="ovServerCard">
+      <h2>Сервер <span class="spacer"></span><button class="small plain" data-gotab="server" title="Запуск, выключение, копии мира, папки">Управление →</button></h2>
+      <div id="ovServer">
+        <div id="ovSrvLine"></div>
+        <div id="ovSrvMarks"></div>
+        <div id="ovSrvBtns"></div>
+      </div>
+    </section>
+    <section class="card fill" id="ovWhoCard">
+      <h2>Кто в мире <span class="spacer"></span><button class="small plain" data-gotab="players" title="Игроки: вещи, кик и бан, статистика">Игроки →</button></h2>
+      <div class="scroll ovwho">
+        <div class="listhead">Игроки · <span id="onCount">0</span></div>
+        <div id="ovOnline" data-ctx="overview"></div>
+        <div class="feed" id="events"></div>
+        <div class="listhead">Жители · <span id="ovBotCount" title="в мире / всего">0</span></div>
+        <div id="ovBots"></div>
+      </div>
+      <div class="ovfoot" id="ovBotFoot"></div>
+      <div class="ovfoot hide" id="ovEngFoot"></div>
+    </section>
+  </div>
+
+  <!-- Чат -->
+  <div class="tab" id="tab-chat">
+    <section class="card fill">
+      <h2>Игровой чат <span class="count" id="chatCount">0</span></h2>
+      <div class="chatbar">
+        <div class="segs" id="chatSeg">
+          <button data-f="all" class="on" title="Все сообщения">Все</button>
+          <button data-f="bots" title="Только сообщения жителей и сообщения, адресованные жителям">С жителями</button>
+          <button data-f="tabs" title="Только разговоры в личных вкладках жителей: их видят лишь двое">Личные вкладки</button>
+        </div>
+        <select id="chatWho" title="Сообщения одного участника: его и адресованные ему"></select>
+        <span id="chatWhoChip"></span>
+        <input type="search" id="chatQ" placeholder="Поиск по тексту" autocomplete="off">
+        <label class="chk"><input type="checkbox" id="chatSys" checked> заходы и события</label>
+      </div>
+      <div class="chatwrap">
+        <div class="msgs" id="chatMsgs"></div>
+        <button class="newpill hide" id="chatNew">Новые сообщения ↓</button>
+      </div>
+      <div class="replybar hide" id="chatReply"></div>
+      <form id="chatForm" class="chatsend" autocomplete="off">
+        <label>Кому <span class="cdot" id="chatToDot"></span><select id="chatTo"></select></label>
+        <label id="chatFromBox" title="Житель услышит сообщение так, будто его сказал этот игрок">от имени <input type="text" id="chatFrom" maxlength="24"></label>
+        <div class="chatline"><input type="text" id="chatText" maxlength="500" placeholder="Сообщение · Enter — отправить">
+          <button class="go" id="chatSend">Отправить</button></div>
+      </form>
+      <div class="chathint" id="chatHint"></div>
+    </section>
+    <div class="col" id="chatSide">
+      <section class="card fill" id="chatPeopleCard">
+        <h2>Участники <span class="count" id="chatPeopleCount">0</span></h2>
+        <div class="scroll" id="chatPeople"></div>
+      </section>
+      <details class="card fold" id="chatHelp"><summary>Как читать пометки</summary><div class="legend" id="chatLegend"></div></details>
+    </div>
+  </div>
+
+  <!-- Карта -->
+  <div class="tab" id="tab-map">
+    <section class="card fill" id="mapSide" data-panes="map">
+      <div class="panetabs">
+        <button data-pane="who" title="Кто где — игроки и жители в мире: щёлкните — карта покажет, где он"><span class="pt-top"><span class="pt-ico" aria-hidden="true">👥</span><span class="count" id="mapCount">0</span></span><span class="pt-word">Кто где</span></button>
+        <button data-pane="tl" title="Телепорты — станции: щёлкните — карта поедет к станции"><span class="pt-top"><span class="pt-ico" aria-hidden="true">🌀</span><span class="count" id="tlMapCount">0</span></span><span class="pt-word">Телепорты</span></button>
+        <button data-pane="ore" title="Руды — из замеров геологическим молотком: что найдено, сколько и где — отметьте руду, карта покажет её чанки"><span class="pt-top"><span class="pt-ico" aria-hidden="true">⛏</span><span class="count" id="oreCount">0</span></span><span class="pt-word">Руды</span></button>
+      </div>
+      <div data-pane-body="who">
+        <div class="scroll" id="mapPlayers" data-ctx="map"></div>
+        <label class="chk mapfollow" title="Пока галочка стоит, карта сама едет за выбранным игроком или жителем. Перетаскивание карты её снимает">
+          <input type="checkbox" id="follow"> карта следует за выбранным</label>
+      </div>
+      <div data-pane-body="tl">
+        <div class="row tlbar"><button class="small" data-tlrefresh title="Сохранить мир и найти новые телепорты">Обновить</button>
+          <span class="spacer"></span><span class="meta" title="Станции стоят по удалённости от спавна: ближние выше">от спавна</span></div>
+        <div class="scroll" id="tlMapList"></div>
+      </div>
+      <div data-pane-body="ore">
+        <div class="row tlbar orebar">
+          <input type="search" id="oreSearch" placeholder="Найти руду" aria-label="Найти руду">
+          <select id="oreMin" title="Показывать чанки с содержанием не ниже">
+            <option value="0">любое</option><option value="2">от низкой</option><option value="4">от хорошей</option>
+            <option value="5">от высокой</option><option value="6">от очень высокой</option></select>
+        </div>
+        <div class="orescout" id="oreScout"></div>
+        <div class="veinbox" id="veinBox"></div>
+        <div class="scroll" id="oreList"></div>
+      </div>
+
+    </section>
+    <section class="card fill">
+      <h2>Карта мира <span class="muted plain" id="mapDate"></span><span class="spacer"></span><button id="mapMarksToggle" class="small" aria-pressed="true">С отметками</button></h2>
+      <div class="mapwrap">
+        <canvas id="map"></canvas>
+        <div class="maptools">
+          <button id="mapZonesToggle" class="small" aria-pressed="true" title="Показать или скрыть контуры зон">Зоны: вкл.</button>
+          <button id="zIn" title="Приблизить">+</button>
+          <button id="zOut" title="Отдалить">−</button>
+          <button id="toSpawn" title="К спавну">⌂</button>
+          <label class="mtog" title="Связи телепортов на карте"><input type="checkbox" id="tlShow">🌀</label>
+          <label class="mtog" title="Измеренные чанки32×32: руда, содержание и отдельные пробы геологическим молотком"><input type="checkbox" id="prShow">⛏</label>
+          <label class="mtog" title="Планы дорог: пунктир — ещё не осмотрено, жёлтый — подготовка, зелёный — расчищено, коричневый — покрытие, красный — препятствие"><input type="checkbox" id="roadShow">🛤</label>
+        </div>
+        <div class="mapnote hide" id="mapNote"></div>
+        <div class="mapmode hide" id="mapMode">
+          <button id="mapCancel" class="hide" title="Выйти из режима (Esc)">✕ Отмена</button>
+          <button id="mapBack" class="hide" title="Вернуться туда, откуда пришли">←</button>
+        </div>
+        <div class="mapinfo" id="mapInfo">—</div>
+      </div>
+    </section>
+      <aside id="mapMarksRegistry" class="card mapmarks-registry"><button id="mapMarksCollapse" aria-expanded="true" title="Свернуть реестр вправо">›</button><div class="mapmarks-body"><h2>Реестр отметок <span id="mapMarksCount" class="count">0</span></h2>
+        <div class="mm-find"><input id="mapMarksSearch" type="search" placeholder="Найти зону, постройку, жителя…" aria-label="Поиск отметок">
+          <select id="mapMarksKind" aria-label="Какие отметки показывать"></select></div>
+        <label class="chk" title="«Убрать с карты» прячет только отметку: зона, постройка и работа остаются. Настройки карты запоминаются в этом браузере"><input id="mapMarksRemoved" type="checkbox"> Убранные с карты</label>
+        <div id="mapMarksList"></div>
+      </div></aside>
+  </div>
+
+  <!-- Генплан: разметку и 3D собирает admin/genplan3d.js при первом открытии -->
+  <div class="tab" id="tab-genplan"></div>
+
+  <!-- Телепорты -->
+  <div class="tab" id="tab-tl">
+    <section class="card fill">
+      <h2>Схема телепортов <span class="muted plain" id="tlDate"></span><span class="spacer"></span>
+        <button class="small plain" id="tlAll" title="Открыть карту мира со всеми связями">Вся сеть на карте</button>
+        <button class="small plain" data-tlrefresh title="Сохранить мир и найти новые телепорты">Обновить</button></h2>
+      <div class="metrowrap">
+        <svg id="metro" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Схема телепортов как карта метро"></svg>
+        <div class="mapnote hide" id="tlNote"></div>
+      </div>
+    </section>
+    <div class="col scroll">
+      <section class="card">
+        <h2>Линии <span class="count" id="tlLineCount">0</span></h2>
+        <div id="tlLines"></div>
+      </section>
+      <section class="card" id="tlCard"></section>
+    </div>
+  </div>
+
+  <!-- Игроки -->
+  <div class="tab" id="tab-players">
+    <section class="card fill">
+      <h2>Игроки</h2>
+      <div class="scroll" id="plList" data-ctx="players" style="flex:1"></div>
+    </section>
+    <div class="col scroll">
+      <section class="card" id="pcard"></section>
+    </div>
+  </div>
+
+  <!-- Игроки → Статистика -->
+  <div class="tab" id="tab-roster">
+    <section class="card fill">
+      <h2>Все, кто заходил <span class="count" id="knownCount">0</span><span class="spacer"></span>
+        <span class="muted plain">щёлкните по строке — откроется карточка игрока</span></h2>
+      <div class="rosterwrap">
+        <table><thead><tr><th>Игрок</th><th>Роль</th><th>Первый заход</th><th>Последний раз</th><th>Сеансов</th><th>Всего в игре</th><th>IP</th></tr></thead>
+        <tbody id="known"></tbody></table>
+      </div>
+      <div class="muted" id="knownNote"></div>
+    </section>
+  </div>
+
+  <!-- НПС → Боты: слева список ботов и общие переключатели, справа карточка выбранного (claudebot/mind.py) -->
+  <div class="tab" id="tab-people">
+    <section class="card fill" id="botSide">
+      <h2>Жители <span class="count" id="botCount">0</span><span class="spacer"></span>
+        <button class="small hide" id="botNew" data-botnew title="Создать нового жителя: имя, характер, где живёт, кто им управляет">＋ Новый</button></h2>
+      <div class="colbar" id="pplBar"></div>
+      <!-- «Правила жителей» (28.11, обзор панели № 7): на весь сервер, видны и меняются и при выключенном сервере -->
+      <div id="rulesBox"><div class="rulestitle" title="Правила для всех жителей этого сервера. При выключенном сервере их тоже можно менять: применятся при запуске">Правила жителей <span class="muted" id="rulesNote"></span></div>
+        <div id="botTools"></div></div>
+      <details class="fold" id="agentsWake"><summary>Когда будить агентов</summary><div id="vilAgents"></div></details>
+    </section>
+    <section class="card fill ppl">
+      <div class="scroll" id="pplMain" style="flex:1"></div>
+    </section>
+  </div>
+
+  <!-- Сводка (28.11, обзор панели № 9): про всех жителей сразу — прежде верхний ряд карточки жителя -->
+  <div class="tab" id="tab-summary">
+    <section class="card fill ppl">
+      <div class="pplviews">
+        <div class="segs" id="pplViews"><button data-pplview="help" title="Чем помочь жителям: голод, раны, распорядок на паузе, сбои агентов, дела, которые не выходят">Нужна помощь <span class="badge red hide" id="pplHelpN"></span></button><button data-pplview="schedule" title="Часы работы всех жителей">Расписание</button><button data-gotab="spend" title="Расход агентов — своя страница «Жители → Расход»: жители, смотритель, архитектор, староста, инженер; эффективность жителей">Расход →</button><button data-pplview="busy" title="Занятость жителей за игровые сутки: работа, отдых и простой с причинами — стало ли лучше">Занятость</button></div>
+        <span class="spacer"></span><span class="muted" id="pplNote"></span>
+      </div>
+      <div class="scroll" id="sumMain" style="flex:1"></div>
+    </section>
+  </div>
+
+  <!-- Поселения (28.11, обзор панели № 3, эскиз А): место сверху, сводка одной строкой (подробности — «⋯»), вкладки сразу под ней,
+       жители и нужды — вкладка «Жители»; всё остальное место отдано вкладке -->
+  <div class="tab" id="tab-village">
+    <div class="vilbar">
+      <div class="seg vilplaces" id="vilPlaces" title="Чья доска на экране: «без деревни» или деревня. Выбор меняет всю вкладку и кольца деревни на карте."></div>
+    </div>
+    <section class="card" id="vilAreaCard">
+      <div class="vilsum"><span id="vilSum"></span><span class="spacer"></span>
+        <button class="small plain" id="vilLibOpen" title="Все здания в рамках и типы зданий из чертежей жителей: 3D, материалы, где стоят">📚 Библиотека</button>
+        <button class="small plain" id="vilMoreBtn" aria-expanded="false" title="Подробно: выключатель жизни деревни, кто в мире, этап, цель, еда и зима, перенести центр, переименовать, убрать">⋯</button></div>
+      <div id="vilMore" class="hide"><h2 class="hide"><span id="vilAreaTitle">Место</span></h2><div id="vilArea"></div></div>
+    </section>
+    <section class="card fill" id="vilPanes" data-panes="vil">
+        <div class="panetabs">
+          <button data-pane="people" title="Жители этого места: кем себя считают, чем заняты, где живут (переселить), настройки; ниже — нужды места">Жители<span class="count" id="vilCount"></span><span class="count warnc" id="vilNeedCount"></span></button>
+          <button data-pane="comm" title="Община: кто живёт (жители и игроки), кто основал и зачем, кто просится и кого позвали, сход — вопросы, мнения, решения">Община<span class="count" id="vilCommN"></span></button>
+          <button data-pane="log" title="Что записали жители, новые сверху">Журнал</button>
+          <button data-pane="build" title="Здания в рамках: что изменилось, куда смотрит дверь">Постройки</button>
+          <button data-pane="proj" title="Заказы построек: кто заказал, что задумано, чертится, строится, готово (плотник строит по срочности)">Заказы<span class="count" id="vilProjN"></span></button>
+          <button data-pane="arch" title="Архитектор деревни: заявки, разметка улиц и участков, чертежи">Архитектор</button>
+          <button data-pane="elder" title="Разговор со старостой деревни: написать ему и приложить картинки, как в чате. В игре этого никто не видит">Староста</button>
+          <button data-pane="craft" title="Изготовление и выдача вещей без агентов">Крафт<span class="count" id="vilCraftN"></span></button>
+          <button data-pane="stores" title="Склады с доски и цели запаса">Склады<span class="count" id="vilStoresN"></span></button>
+          <button data-pane="plots" title="Участки, которые заняли жители">Участки<span class="count" id="vilPlotsN"></span></button>
+          <button data-pane="zones" title="Общие объёмные зоны, паспорта и процедуры селения">Зоны</button>
+          <button data-pane="trade" title="Сделки жителей с игроками и их отношение к игрокам">Сделки<span class="count" id="vilTradeN"></span></button>
+        </div>
+        <div class="scroll" data-pane-body="people">
+          <h3 class="vilh"><span id="vilTitle">Жители</span>
+            <span class="vinfo" title="«Кем себя считает» — слова жителя для отыгрыша, дела не ограничивают. «Где живёт» — переселить жителя на другое место. Имя открывает карточку жителя, ⚙ — его настройки.">ⓘ</span>
+            <span class="spacer"></span><button class="small plain hide" id="vilBotNew" data-botnew title="Новый житель — сразу на это место">＋ Новый житель</button></h3>
+          <div id="vilMembers"></div>
+          <h3 class="vilh">Нужды</h3>
+          <div id="vilNeeds"></div>
+          <form class="row" id="vilNeedForm"><input type="text" id="vilNeedText" maxlength="200"
+            placeholder="Что нужно, например: брёвна для нового дома"><button class="small">Добавить</button></form>
+        </div>
+        <div class="scroll" data-pane-body="comm"><div id="vilComm"></div></div>
+        <div class="scroll" data-pane-body="log"><div id="vilLog"></div></div>
+        <div class="scroll" data-pane-body="build"><div id="vilBuild"></div></div>
+        <div class="scroll" data-pane-body="proj"><div id="vilProj"></div></div>
+        <div class="scroll" data-pane-body="arch"><div id="vilArch"></div></div>
+        <div class="elchat hide" data-pane-body="elder" id="elPane">
+          <div class="elchat-top" id="elTop"></div>
+          <div class="msgs" id="elMsgs"></div>
+          <div class="elthumbs hide" id="elThumbs"></div>
+          <form class="chatsend" id="elForm" autocomplete="off">
+            <textarea id="elText" rows="2" maxlength="4000" placeholder="Сообщение старосте · Enter — отправить, Shift+Enter — новая строка"></textarea>
+            <button type="button" id="elPick" title="Приложить картинку: файл, вставка из буфера (Ctrl+V) или перетаскивание в это окно. До двух на сообщение">Картинка</button>
+            <input type="file" id="elFile" accept="image/*" multiple class="hide">
+            <button class="go" id="elSend">Отправить</button>
+          </form>
+          <div class="chathint" id="elHint"></div>
+        </div>
+        <div class="scroll" data-pane-body="craft">
+          <h3>Механические заказы</h3>
+          <div class="hint">Выберите изделие и исполнителя. Заказ работает при выключенных агентах, пока запущены сервер и панель.</div>
+          <details id="mechLibrary" open><summary>Библиотека изделий · добавить заказ</summary><form id="mechForm" class="mech-form">
+            <label class="mech-wide">Найти изделие<input id="mechSearch" type="search" placeholder="Например: железная кирка, доски, гвозди" autocomplete="off"></label>
+            <div class="mech-wide"><div class="hint">Изделие</div><input type="hidden" id="mechItem"><div id="mechProducts" class="mech-products" role="group" aria-label="Изделие"></div><span id="mechFound" class="hint"></span></div>
+            <label>Исполнитель<select id="mechWorker" required aria-label="Исполнитель"></select></label>
+            <label><span id="mechCountLabel">Количество, шт.</span><input id="mechCount" type="number" min="1" max="256" step="1" value="1" required></label>
+            <label id="mechHeatField" hidden>Закалка<select id="mechHeat"><option value="none">Без закалки</option><option value="durability">На прочность · с глиной</option><option value="power">На эффективность · без глины</option></select></label>
+            <label id="mechCyclesField" hidden>Циклов закалки<input id="mechCycles" type="number" min="1" max="1000" step="1" value="1" disabled required></label>
+            <div id="mechHeatHint" class="hint mech-wide" hidden></div>
+            <label class="mech-wide">Получатель<select id="mechRecipient" aria-label="Получатель"><option value="">Оставить у исполнителя</option></select></label>
+            <div class="hint mech-wide">Выберите картинку изделия и параметры, затем добавьте заказ в очередь. Каждый исполнитель выполняет свою очередь по порядку. Без получателя вещи остаются у него.</div>
+            <section id="mechPreview" class="mech-preview mech-wide" aria-label="Предпросмотр цепочки"><div class="mech-status">Выберите изделие и исполнителя для расчёта.</div></section>
+            <div class="mech-wide"><button id="mechSubmit" type="submit">Добавить в очередь</button><span id="mechError" class="hint" role="status" style="margin-left:10px"></span></div>
+          </form></details>
+          <dialog id="mechPreviewDialog" aria-label="Цепочка изготовления"><div class="mech-dialog-bar"><strong>Цепочка изготовления</strong><button type="button" id="mechPreviewClose" aria-label="Закрыть цепочку">Закрыть ×</button></div><div id="mechPreviewLarge" class="mech-preview"></div></dialog>
+          <h3>Очередь и выполненные заказы</h3><input id="mechOrderSearch" type="search" placeholder="Найти заказ по изделию или исполнителю" aria-label="Поиск в очереди">
+          <div id="mechOrders"><div class="empty">Загрузка заказов…</div></div>
+        </div>
+        <div class="scroll" data-pane-body="stores"><div id="vilStores"></div></div>
+        <div class="scroll" data-pane-body="plots"><div id="vilPlots"></div></div>
+        <div class="scroll" data-pane-body="zones">
+          <div class="row zbar"><span class="muted">Места работы деревни: огороды, склады, шахты… Откройте зону, чтобы настроить её.</span><span class="spacer"></span>
+            <input type="search" id="zoneFind" placeholder="Найти зону" aria-label="Найти зону">
+            <button class="small" id="zoneNew" data-zone-new="base" title="Новая зона этой деревни">＋ Новая зона</button></div>
+          <div id="vilZones"></div>
+        </div>
+        <div class="scroll" data-pane-body="trade"><div id="vilTrade"></div></div>
+    </section>
+  </div>
+
+  <!-- НПС → Смотритель: один на сервер (claudebot/overseer.py) — сводка о бедах всех жителей, советы, очередь инженеру -->
+
+  <div class="tab" id="tab-overseer">
+    <section class="card fill" id="ovsCard">
+      <h2>Смотритель деревни — один на сервер <span class="spacer"></span>
+        <button class="small" data-ovlook title="Один осмотр сейчас, включён смотритель или нет (дневной потолок расхода держится)">🔍 Осмотреть сейчас</button></h2>
+      <div class="scroll" id="ovsMain" style="flex:1"></div>
+    </section>
+    <section class="card fill" id="engCard">
+      <h2>Инженеру <span class="count" id="engCount">0</span><span class="spacer"></span>
+        <button class="small" data-ovbrief title="Скопировать бриф для сессии Claude или Codex: что чинить, с уликами">📋 Скопировать бриф</button></h2>
+      <div class="scroll" id="engList" style="flex:1"></div>
+    </section>
+  </div>
+
+  <!-- Консоль -->
+  <div class="tab" id="tab-console">
+    <section class="card fill">
+      <h2>Консоль сервера
+        <span class="spacer"></span>
+        <label class="chk plain"><input type="checkbox" id="hideNoise" checked> скрыть автосохранения</label>
+        <label class="chk plain" title="Показать только ошибки (красные) и предупреждения (жёлтые) сервера, а ещё свои команды и строки панели"><input type="checkbox" id="errOnly"> только ошибки и предупреждения</label>
+      </h2>
+      <div class="console" id="console"></div>
+      <div class="cmdbar">
+        <form id="fCmd" class="row">
+          <input type="text" id="cmdText" placeholder="/команда — ↑↓ история" autocomplete="off">
+          <button>Выполнить</button>
+        </form>
+        <div class="quick">
+          <button class="small" data-cmd="/list clients" title="/list clients">кто онлайн</button>
+          <button class="small" data-cmd="/stats" title="/stats — нагрузка, память, чанки">статистика</button>
+          <button class="small" data-cmd="/help" title="/help — список команд">справка</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Настройки -->
+  <div class="tab" id="tab-settings">
+    <section class="card fill">
+      <div class="setbar" id="setBar">Загрузка…</div>
+      <div class="setwrap">
+        <div class="setnav" id="setNav"></div>
+        <div class="setlist" id="setList"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Сервер → Моды (10.11): моды выбранного сервера, servermods.py -->
+  <div class="tab" id="tab-mods">
+    <div class="col">
+      <section class="card fill">
+        <h2>Моды сервера <span class="count" id="modsCount">0</span><span class="spacer"></span><button class="small" id="bModsRefresh">Обновить</button></h2>
+        <div id="modsNote" class="modsnote"></div>
+        <div class="scroll" id="modsList"></div>
+      </section>
+    </div>
+    <div class="col">
+      <section class="card">
+        <h2>Добавить мод</h2>
+        <div class="why">Загрузите ZIP-архив с modinfo.json. Панель скопирует его в папку
+          модов этого сервера; клиентские моды с вашего компьютера сами на сервер не попадают.</div>
+        <div class="row" style="margin-top:8px"><input type="file" id="modsFile" accept=".zip"><button class="small go" id="bModsUpload">Добавить файл</button></div>
+        <div class="lbl" style="margin-top:12px">Из папки модов игрока <span class="muted" id="modsPlayerDir"></span></div>
+        <div id="modsPlayer"></div>
+      </section>
+      <section class="card">
+        <h2>Моды игры</h2>
+        <div class="why">Входят в саму игру, у всех серверов одни и те же — здесь не меняются.</div>
+        <div class="sub" id="modsGame"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Жители → Расход (28.11): один обзор расхода всех агентов -->
+  <div class="tab" id="tab-spend">
+    <div class="col">
+      <section class="card">
+        <h2>Расход агентов <span class="spacer"></span><button class="small" onclick="SPEND.load(true)" title="Пересчитать по журналам агентов">⟳ Обновить</button></h2>
+        <div id="spendBody"><div class="empty">Считаю расход…</div></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Сервер → Управление: сам сервер и копии мира (28.11: серверы и аккаунт Claude — свои подвкладки) -->
+  <div class="tab" id="tab-server">
+    <div class="col">
+      <section class="card" id="srvCard">
+        <h2>Сервер</h2>
+        <div id="srvState"></div>
+        <div class="srvbtns">
+          <button id="bStart" class="go">▶ Запустить</button>
+          <button id="bRestart">⟳ Перезапустить</button>
+          <button id="bStop" class="warn">■ Выключить</button>
+          <button id="bKill" class="warn hide" title="Завершить процесс без сохранения">✕ Убить</button>
+        </div>
+        <div class="srvrow">
+          <span class="muted">Перезапуск и выключение:</span>
+          <select id="delay" title="Игроки получат предупреждение в чате">
+            <option value="0">сразу</option>
+            <option value="30">через 30 сек</option>
+            <option value="60" selected>через 1 мин</option>
+            <option value="300">через 5 мин</option>
+          </select>
+          <span class="muted">игроки получат предупреждение</span>
+        </div>
+        <div class="srvrow">
+          <button id="bSave" title="Записать мир на диск сейчас — это не копия">💾 Сохранить мир</button>
+          <label class="chk" title="Если сервер упадёт, панель запустит его снова. Настройка сохраняется и после перезапуска панели"><input type="checkbox" id="autoRestart"> перезапускать, если упал</label>
+          <label class="chk" title="Когда запускается сама панель (ярлык «Уголок админа», перезагрузка компьютера), а сервер выключен — панель запустит его. Сервер, запущенный не из панели, она не трогает"><input type="checkbox" id="startOnLaunch"> запускать сервер при старте панели</label>
+        </div>
+        <div class="srvrow">
+          <span class="muted">Открыть папку:</span>
+          <button class="small" data-open="data" title="Папка сервера: сохранения, моды, serverconfig.json">сервер</button>
+          <button class="small" data-open="logs" title="Журналы сервера">логи</button>
+          <button class="small" data-open="backups" title="Резервные копии мира">копии</button>
+          <button class="small setgo" data-setgo="server" title="Настройки → Сервер: название, приветствие, пароль, белый список, PvP">Название, пароль, белый список →</button>
+        </div>
+      </section>
+      <section class="card">
+        <h2>Сведения</h2>
+        <div class="kv" id="info"></div>
+      </section>
+    </div>
+    <div class="col">
+      <section class="card fill">
+        <h2>Резервные копии <span class="count" id="bkCount">0</span><span class="spacer"></span><button class="small" id="bBackup">Сделать копию</button></h2>
+        <div class="feed scroll" id="backups"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Сервер → Серверы: список серверов панели -->
+  <div class="tab" id="tab-servers">
+    <div class="col">
+      <section class="card" id="srvsSingle"><h2>Серверы</h2>
+        <div class="empty">Список появится, когда панель увидит свои серверы. Если он не появляется — у этой панели один сервер, и показывать нечего.</div></section>
+      <section class="card hide" id="srvsCard">
+        <h2>Серверы <span class="count" id="srvsCount">0</span><span class="spacer"></span>
+          <button class="small" id="bSrvNew" title="Новая папка данных, свой порт, свой мир; наш мод — ссылкой на папку мода, клиентские моды на сервер не попадают">+ Новый сервер</button>
+          <button class="small" id="bSrvAdd" title="Папка уже готового сервера (песочница, стенд) — в список, её файлы не меняются">+ Готовая папка</button></h2>
+        <div id="srvsList"></div>
+        <div id="srvsForm" class="srvform hide"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Сервер → Аккаунт Claude -->
+  <div class="tab" id="tab-claude">
+    <div class="col">
+      <section class="card" id="claudeCard">
+        <h2>Аккаунт Claude <span class="spacer"></span>
+          <button class="small" id="bClaudeNew" title="Ещё один аккаунт Claude: при лимите главного агенты перейдут на него">+ Другой аккаунт</button>
+          <button class="small" id="bClaudeRef" title="Прочитать состояние входа заново">⟳</button></h2>
+        <div class="hint" style="margin:0 0 6px;max-width:none">Агенты жителей, смотритель и инженер работают на подписке главного аккаунта; при лимите переходят на следующий вошедший.</div>
+        <div id="claudeList"></div>
+      </section>
+    </div>
+  </div>
+</div>
+<div id="toasts"><div id="errs"></div><div id="toast"></div></div>
+<div id="botdlg" class="hide"><div class="box"><h3 id="bdTitle">Новый житель</h3>
+  <div class="cols">
+    <div class="fields">
+      <div class="bdrolltop" id="bdRollTop"><button class="go" data-roll="all" title="Бросить заново всё, что не закреплено 🔒">🎲 Случайный житель</button>
+        <span class="why">Бросайте, пока житель не понравится. 🔒 — закрепить часть, 🎲 у части — перебросить только её.</span></div>
+      <div><div class="lbl">Имя — по нему к жителю обращаются в чате</div><div class="bdnamerow"><input type="text" id="bdName" maxlength="24" placeholder="Например, Ратибор">
+        <span class="bdtools" id="bdNameTools"><button class="small" data-lock="name" title="Закрепить имя и возраст">🔒</button><button class="small" data-roll="name" title="Другое имя и возраст">🎲</button></span></div></div>
+      <div><div class="lbl">Пол</div><div class="seg" id="bdSex"><button data-sex="m">мужчина</button><button data-sex="f">женщина</button></div></div>
+      <div class="bdsheet" id="bdSheet"></div>
+      <div><div class="lbl" id="bdPersonaLbl">Характер и занятие</div><textarea id="bdPersona" maxlength="900"
+        placeholder="Например: спокойный лесоруб, говорит мало и по делу, любит порядок в сарае"></textarea>
+        <div class="why">Это читает его агент: так житель понимает, кто он и как себя вести.</div></div>
+      <div><div class="lbl">Где живёт</div><select id="bdPlace"></select>
+        <div class="why">Житель деревни строит её вокруг центра и гуляет рядом; житель без деревни живёт сам по себе (у своего места на карте) и в деревнях не участвует.</div></div>
+      <div><div class="lbl">Кем себя считает</div><input type="text" id="bdCalling" maxlength="200" placeholder="например: лесоруб, люблю тихий лес">
+        <div class="why">Слова для отыгрыша — житель играет их и сам их меняет. Ролей нет: это ничего не ограничивает, любое дело доступно любому.</div></div>
+      <div><div class="lbl">Кто им управляет</div><div class="seg" id="bdBrain">
+        <button data-brain="agent">свой маленький агент</button><button data-brain="session">оператор в отдельном чате</button><button data-brain="none">никто</button></div>
+        <div class="why" id="bdBrainWhy"></div></div>
+      <div><div class="lbl">Цвет его строк в чате — чтобы было видно, кто ответил</div><div class="swrow" id="bdColor"></div></div>
+      <div id="bdModelRow"><div class="lbl">Модель агента</div><div class="seg" id="bdModel">
+        <button data-model="haiku">Haiku — быстрая, расходует мало</button><button data-model="sonnet">Sonnet — умнее, расходует больше</button></div></div>
+    </div>
+    <div class="lookbox"><div class="fig"><img id="bdFig" alt=""></div><div class="bdtools"><button id="bdReroll">🎲 Другая внешность</button>
+      <button class="small" data-lock="look" id="bdLookLock" title="Закрепить внешность">🔒</button></div></div>
+  </div>
+  <div class="row"><span class="bdnote" id="bdNote"></span><span class="spacer"></span><button id="bdCancel">Отмена</button><button class="go" id="bdOk">Создать</button></div>
+</div></div>
+<div id="lib" class="hide"><div class="libbox">
+  <div class="libhead"><h3>Библиотека построек</h3><div class="seg" id="libTabs"><button data-libtab="boxes" class="on" title="Здания как они стоят: рамки, которые мод осматривает сам">Постройки</button><button data-libtab="types" title="Типы зданий по чертежам жителей">Чертежи</button></div><span class="muted" id="libSub"></span><span class="spacer"></span>
+    <button id="libClose" title="Закрыть (Esc)">✕</button></div>
+  <div class="libbody">
+    <div class="libcards" id="libCards"></div>
+    <div class="libview">
+      <div class="libcanvas" id="libCanvas"><div class="libhint" id="libHint"></div></div>
+      <div class="libbar">
+        <label title="Спрятать всё выше этого уровня — видно, что внутри">срез: <input type="range" id="libCut" min="1" max="10" value="10"> <span id="libCutVal">весь</span></label>
+        <button class="small" id="libSpin" title="Медленно поворачивать модель">вращать</button>
+        <button class="small" id="libReset" title="Вернуть вид">вид</button>
+        <span class="spacer"></span><span class="muted">модели — из форм и текстур игры</span>
+      </div>
+      <div class="libinfo" id="libInfo"></div>
+    </div>
+  </div>
+</div></div>
+<div id="modal" class="hide"><div class="box"><h3 id="mTitle"></h3><div class="scroll" id="mBody"></div>
+  <div class="row"><span class="spacer"></span><button id="mCancel">Отмена</button><button class="go" id="mOk">Применить</button></div></div></div>
+
+<div id="markMenu" class="markmenu hide" role="menu" aria-label="Действия с отметкой"></div>
+<!-- Окно зоны (28.11, обзор панели № 11): вся правка зоны — только здесь; во вкладке «Зоны» — список с «Открыть». zone-editor.js -->
+<dialog id="zoneEditor" aria-label="Зона">
+  <div class="row ze-head"><h2 id="zeTitle">Зона</h2><span class="spacer"></span><button id="zeClose">Закрыть ×</button></div>
+  <datalist id="zeItemChoices"></datalist>
+  <section id="zeCreate" hidden>
+    <p class="muted">Новая зона: <b id="zeCreatePlace"></b>. Границы — как на экране игры (X, Y, Z); потом их можно поправить на карте мышью.</p>
+    <div class="ze-grid"><label>Название<input id="zeNewName" maxlength="100" placeholder="Например: Огород у реки"></label><label>Тип<select id="zeNewKind"></select></label></div>
+    <div id="zeNewBoxes"></div><button type="button" id="zeNewBoxAdd" class="small">＋ ещё объём</button>
+    <label>Внутри другой зоны (необязательно)<select id="zeNewParent"></select></label>
+    <details><summary>Код зоны</summary><label>Код (латиницей; жители называют им зону в командах)<input id="zeNewId" pattern="[a-z0-9][a-z0-9_\-]{0,63}" maxlength="64"></label></details>
+    <div class="row"><button id="zeCreateGo" class="go">Создать и осмотреть</button></div>
+  </section>
+  <section id="zeMain">
+    <p id="zeState" class="muted"></p>
+    <div class="ze-grid"><label>Название<span class="ze-item"><input id="zeName" maxlength="100"><button type="button" id="zeSaveName">Сохранить</button></span></label>
+      <label>Состояние<select id="zeStatus" title="Меняется сразу"></select></label></div>
+    <div id="zeBounds"></div>
+    <div class="row ze-acts"><button type="button" id="zeMapBounds">Изменить границы на карте</button><button type="button" id="zeShowMap" data-zone-map="">Показать на карте</button>
+      <button type="button" id="zeRefresh" title="Осмотреть зону и обновить места для работ (нужен запущенный сервер)">Осмотреть заново</button></div>
+    <div id="zeNotes"></div>
+    <details><summary>Что в зоне</summary><div id="zePassport"></div></details>
+    <details><summary>Тип, вложенность и удаление</summary>
+      <div class="ze-grid"><label>Тип<select id="zeKind"></select></label><label>Внутри другой зоны<select id="zeParent"></select></label></div>
+      <div class="row"><button type="button" id="zeSaveKind">Сохранить тип и вложенность</button><span class="spacer"></span><button type="button" id="zeDelete">Удалить зону</button></div>
+      <p class="muted">Код зоны: <code id="zeCode"></code> — им жители называют зону в командах.</p>
+    </details>
+    <h3>Кто работает</h3>
+    <label>Житель зоны<select id="zeWorker"></select></label>
+    <label>Пояснение жителю: что здесь делать<textarea id="zeInstructions" rows="3" maxlength="8000"></textarea></label>
+    <p class="muted">Житель читает пояснение, но работы по шагам выполняет так, как они записаны ниже: пояснение шаги не меняет.</p>
+    <button id="zeSaveSettings">Сохранить жителя и пояснение</button>
+    <section id="zeFarm" hidden></section>
+    <h3>Работы по шагам</h3>
+    <div id="zeRunBox"></div>
+    <label>Кто выполнит при запуске<select id="zeRunWorker"></select></label>
+    <div id="zeProcedures"></div>
+    <div class="row"><button id="zeNew">＋ Новая работа</button></div>
+    <details><summary>Записать черновик жителя как работу</summary>
+      <p class="muted">Житель собирает черновик сам словами «дело новое» и «шаг», без запуска. Здесь черновик сохраняется в зоне как работа по шагам.</p>
+      <div class="ze-grid"><label>Чей черновик<select id="zeDraftBot"></select></label><label>Название работы<input id="zeDraftName" maxlength="80"></label></div>
+      <button type="button" id="zeDraftSave">Записать</button></details>
+    <section id="zeChain" hidden><h3>Работа по шагам</h3><label>Название<input id="zeChainName" maxlength="80"></label>
+      <label>Кто выполняет эту работу<select id="zeChainWorker"></select></label>
+      <label>Пояснение жителю к этой работе<textarea id="zeChainPrompt" rows="3" maxlength="8000"></textarea></label>
+      <p class="muted">Выберите действие, предмет и место. Шаги перетаскиваются за ⠿ или стрелками. «Сколько должно быть после шага» — запас, который проверяется. Изменения действуют со следующего запуска.</p>
+      <div id="zeSteps"></div><button id="zeAdd">Добавить шаг</button> <button id="zeSaveChain">Сохранить работу</button>
+    </section>
+  </section>
+  <p id="zeMessage" role="status"></p>
+</dialog>
+<script src="/panel/core.js"></script>
+</body>
+</html>

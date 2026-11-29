@@ -1,0 +1,30 @@
+/* Раздел «Игроки»: карточка игрока и жителя с вещами, перетаскивание вещей, староста.
+   Стили разнесены из panel.html 28.11 (обзор панели № 15); порядок правил прежний. */
+.phead { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+/* подсказка вещи — плавающая (slotTip в скрипте): окна инвентаря прокручиваются и обрезали бы её, а с закалкой строк много */
+#slotTip { position: fixed; z-index: 50; pointer-events: none; max-width: 420px;
+  background: var(--panel2); color: var(--text); border: 1px solid color-mix(in srgb, var(--soft) 60%, var(--line)); border-radius: 4px; padding: 5px 9px; font-size: var(--fs-s); white-space: pre-wrap;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 60%); }
+/* повтор из ядра: здесь он стоял после правил выше */
+#slotTip .tn { font-size: var(--fs-m); }
+/* повтор из ядра: здесь он стоял после правил выше */
+#slotTip .tc { color: color-mix(in srgb, var(--soft) 75%, var(--deep)); font-size: var(--fs-xs); }
+#slotTip .hk { border: 1px solid color-mix(in srgb, var(--soft) 60%, var(--line)); border-radius: 3px; padding: 0 3px; }
+/* повтор из ядра: здесь он стоял после правил выше */
+#slotTip .ln { color: color-mix(in srgb, var(--accent) 50%, var(--text)); }
+.eldsec { margin: 10px 0; } .eldres { margin: 6px 0; line-height: 1.9; }
+.eldbot { margin-right: 10px; white-space: nowrap; cursor: pointer; }
+
+/* ===== пакет 4: игроки ===== */
+#tab-players { grid-template-columns: 240px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+#tab-roster { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+#pcard .phead { gap: 6px 12px; }
+/* повтор из ядра: здесь он стоял после правил выше */
+#pcard .phead .who { display: flex; align-items: center; gap: 8px; line-height: 1.25; }
+/* повтор из ядра: здесь он стоял после правил выше */
+#pcard .phead .acts { display: flex; gap: 6px; }
+#pcard .ptr { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+#tab-roster .rosterwrap { flex: 0 1 auto; min-height: 0; overflow: auto; }   /* длинный список прокручивается, пометка — сразу под таблицей */
+#tab-roster thead th { position: sticky; top: 0; background: var(--panel); z-index: 1; box-shadow: inset 0 -1px 0 var(--line); }
+#knownNote { font-size: var(--fs-s); margin-top: 8px; cursor: help; flex: none; }
+@media (max-width: 1366px) { #tab-players { grid-template-columns: 220px minmax(0, 1fr); } }

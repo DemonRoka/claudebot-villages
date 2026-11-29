@@ -1,0 +1,3434 @@
+{
+  "files": [
+    {
+      "path": "admin/admin_panel.py",
+      "bytes": 17331,
+      "sha256": "4edb63a6353abf1bf0a7974a9af5e46c0c03d84bcd9e31e6b7714e5cd23b77ba"
+    },
+    {
+      "path": "admin/admin_panel_parts/base.py",
+      "bytes": 8668,
+      "sha256": "782dcb872276fc76f6248e14a4551796ef6079ffe5cd5f553470c22e03379fd1"
+    },
+    {
+      "path": "admin/admin_panel_parts/handler.py",
+      "bytes": 29894,
+      "sha256": "a2f5089e0ae755d7a3e216347941a26b1ba220596d17107b2d6c9ad2bf5c902b"
+    },
+    {
+      "path": "admin/admin_panel_parts/launch.py",
+      "bytes": 19872,
+      "sha256": "a57dc2d542a7fa7a1f1bea86df7931887b085da9af81023b8a77abb30f8e4966"
+    },
+    {
+      "path": "admin/admin_panel_parts/panel_bots.py",
+      "bytes": 34462,
+      "sha256": "919cc8fda8383fc2ec8032c47f1aeb350bfe932e87cca93351c762e5c2979fd5"
+    },
+    {
+      "path": "admin/admin_panel_parts/panel_chat.py",
+      "bytes": 32360,
+      "sha256": "13863c5114c2c27f3e995dc9e6e8be5bb81cccf1f136d9e168ba6008fd2b02a7"
+    },
+    {
+      "path": "admin/admin_panel_parts/panel_server.py",
+      "bytes": 27258,
+      "sha256": "5bae824d68a29fbfdc0e149b3a9199697301d50fc6463fe5953cafe3e05e38b8"
+    },
+    {
+      "path": "admin/admin_panel_parts/panel_services.py",
+      "bytes": 25853,
+      "sha256": "a4a9bfcdc0dfab89a3118e1e455a207cfad97395c83604511702dd14918c4a73"
+    },
+    {
+      "path": "admin/admin_panel_parts/panel_settings.py",
+      "bytes": 15036,
+      "sha256": "f8cfab71e35b92ba41bbdf142b8cd32eab92f601cf878d1bcf777df47340c9b5"
+    },
+    {
+      "path": "admin/admin_panel_parts/panel_soul.py",
+      "bytes": 25977,
+      "sha256": "4a3cad9d7c508739b3710742383a5ca7bab61e5f71ba97bb0fa56b783c718d62"
+    },
+    {
+      "path": "admin/admin_panel_parts/panel_state.py",
+      "bytes": 17663,
+      "sha256": "a630948acad006ecc474331c57f480a388028f51cbea484123efddd347856d75"
+    },
+    {
+      "path": "admin/admin_panel_parts/panel_views.py",
+      "bytes": 37675,
+      "sha256": "f7147d04dcd2a55f72c6191bec675ed3662b3a9e810cbf3d98e284aa9df082ba"
+    },
+    {
+      "path": "admin/admin_panel_parts/panel_village.py",
+      "bytes": 21621,
+      "sha256": "f94a842f619eb1ec0b3c26db83e0c2712917fd3268bb82b0a181dfddfa260701"
+    },
+    {
+      "path": "admin/archpane.js",
+      "bytes": 37224,
+      "sha256": "3dab5e81f83a8e0e35c797f8eafaa51a7bc95db2a0981c79abbe4b4424cd48af"
+    },
+    {
+      "path": "admin/archrender.js",
+      "bytes": 9691,
+      "sha256": "8a2ac6bb7b7ec53a9995428ae9908c16ce706bb064fa2089fd9b4bcf86e5addd"
+    },
+    {
+      "path": "admin/archview.py",
+      "bytes": 15365,
+      "sha256": "3ab5ca9c8906feb093b190ad8f544172921ca9c25f2983ce17ecd9865e8bedf2"
+    },
+    {
+      "path": "admin/buildings.py",
+      "bytes": 35958,
+      "sha256": "3c05bad19a971d0613084a20bbb633054e378ab60c66d1675244771a2ee8e0a4"
+    },
+    {
+      "path": "admin/cachedir.py",
+      "bytes": 1922,
+      "sha256": "fe2fbd143db2655fcbbab82e5d35e07223da24b39a438c793e10e28d2c5ea9c8"
+    },
+    {
+      "path": "admin/chatfeed.py",
+      "bytes": 46148,
+      "sha256": "339157a19eb118180cd3a8c03d05d7cd4a4371f8db390782886cac16cd9ce162"
+    },
+    {
+      "path": "admin/claudelogin.py",
+      "bytes": 14290,
+      "sha256": "3c0ff75fb0830c2c0ed5c9ec66304ed7368418c77a757f43f6864e39cddb2975"
+    },
+    {
+      "path": "admin/deathpoint.py",
+      "bytes": 3452,
+      "sha256": "e3c229cb2484f3238bccfe458fe293617275d7f292873b1c8bc524e7deca1620"
+    },
+    {
+      "path": "admin/gamevisuals.js",
+      "bytes": 1605,
+      "sha256": "159f3bff255e351ba053ad496e2d3ca1d12c27240204d402d3f01176c844897c"
+    },
+    {
+      "path": "admin/genplan3d.js",
+      "bytes": 46007,
+      "sha256": "24f88be36774282af5494ba1e044ec894f60b10786d74ac24410ecf8a644b147"
+    },
+    {
+      "path": "admin/icons.py",
+      "bytes": 33462,
+      "sha256": "3ea2072473b14d1632debc8150d58425f0604750544958f9f6fc393030c8112c"
+    },
+    {
+      "path": "admin/itemnames.py",
+      "bytes": 8369,
+      "sha256": "037d5c93b427df1519b16a7295162fd531a904917dfcaa08f4d82e4797d8fc4f"
+    },
+    {
+      "path": "admin/lifeview.py",
+      "bytes": 5825,
+      "sha256": "9aa6893f144099f6957bb413e67dad414c6055d56eb43cf13aa997174f834c57"
+    },
+    {
+      "path": "admin/mappreview.py",
+      "bytes": 15066,
+      "sha256": "7744de3d8dacf9922008764e7056772e3443b04a9ce0ec78767f9553551ea4f5"
+    },
+    {
+      "path": "admin/panel/chat.css",
+      "bytes": 5206,
+      "sha256": "c580026ee52a2cb174b6a07bb1f739d933935d5c35b15d47946d894e02eb4e4e"
+    },
+    {
+      "path": "admin/panel/chat.js",
+      "bytes": 42220,
+      "sha256": "37ec44ca1977d77ada73663d979c331fa0238cea0a26df1b1ee84be9a4ec1e3d"
+    },
+    {
+      "path": "admin/panel/core.css",
+      "bytes": 66777,
+      "sha256": "fb25fcf3d17b5c1248a9f463f93619de5a98155630f8fa32809da2e458a36806"
+    },
+    {
+      "path": "admin/panel/core.js",
+      "bytes": 121649,
+      "sha256": "96b8cf9db38a2c75e6e90b59ff43bb7b447760ce33fc2279b7392220e1a54fa9"
+    },
+    {
+      "path": "admin/panel/overview.css",
+      "bytes": 4368,
+      "sha256": "f200f51cc1e1aba6ae3b12417050baceaf80a7ed2d77245651eaf4ee54c48489"
+    },
+    {
+      "path": "admin/panel/overview.js",
+      "bytes": 29233,
+      "sha256": "dcccc54585b15614ed481e6305cef072fb34719ed020d72ad0219b7c6fe5db8c"
+    },
+    {
+      "path": "admin/panel/people.css",
+      "bytes": 42385,
+      "sha256": "c4a17e48183c3236fc45434fbebdf74cb704f31a236ff4041cb156d9f96647b5"
+    },
+    {
+      "path": "admin/panel/people.js",
+      "bytes": 325870,
+      "sha256": "452423e84c1f1a7fc0db8c08c2a8e3d81bc768dc6067fc158655c91764ea8be6"
+    },
+    {
+      "path": "admin/panel/players.css",
+      "bytes": 2869,
+      "sha256": "18cf04ddcd1e0f1e7e6cced28e309d0e2e2cb3edb2ad24aba433873a3aac0eb9"
+    },
+    {
+      "path": "admin/panel/players.js",
+      "bytes": 30096,
+      "sha256": "afa5a04272effaeee08031d39c6b2d7fc773c06f372e39b1bed5ff9513a0b1c2"
+    },
+    {
+      "path": "admin/panel/server.css",
+      "bytes": 9856,
+      "sha256": "15f7dfb2619b4ba0e6932662cdb03d380bbf926392348ee25ad20005b40f7e5e"
+    },
+    {
+      "path": "admin/panel/server.js",
+      "bytes": 44223,
+      "sha256": "88de2ff7523ffcf6973549908ea4db7d5a05d0a348df63976ae18cbb95f52a2f"
+    },
+    {
+      "path": "admin/panel/world.css",
+      "bytes": 15073,
+      "sha256": "f659191800213eacd343d2a490db30310f2b7e74814519a033b887b0c71a023a"
+    },
+    {
+      "path": "admin/panel/world.js",
+      "bytes": 98229,
+      "sha256": "0f3591794bcb00cfcb1c89440e1b2fbe7434d47677d871e512404f2594fb99a3"
+    },
+    {
+      "path": "admin/panel.html",
+      "bytes": 55906,
+      "sha256": "77239caf4ed7293edc411105896685e17fdeeea7126b9734f0928490d6525a81"
+    },
+    {
+      "path": "admin/prospects.py",
+      "bytes": 13740,
+      "sha256": "92991cc9a1fa3499e0efd8151c3a4bb42633257f945c867b77f35869db9a8efb"
+    },
+    {
+      "path": "admin/servermods.py",
+      "bytes": 9858,
+      "sha256": "7f077ce09ac9dcd74377a3e6a033eea630ade6af25320621ce0a924383e608d3"
+    },
+    {
+      "path": "admin/servers.py",
+      "bytes": 23342,
+      "sha256": "30706e45fdbefbcf950da37d442498c54725d428cc7e3f16289ce56f7a278d61"
+    },
+    {
+      "path": "admin/sloticons/armorbody.svg",
+      "bytes": 60497,
+      "sha256": "2c56d0900f3d4b3b1ff2cd78dce5af574c57041b8308c9d9779ce7c0febaf817"
+    },
+    {
+      "path": "admin/sloticons/armorhead.svg",
+      "bytes": 26327,
+      "sha256": "b20b5150e8cd51bb457bda68211982f0a658a44574022296099d86dbdce048ee"
+    },
+    {
+      "path": "admin/sloticons/armorlegs.svg",
+      "bytes": 48797,
+      "sha256": "52a51ce461f3ff4099f389d054a2aa6a5161c47b9bc0d36299225a0de23c5dca"
+    },
+    {
+      "path": "admin/sloticons/basket.svg",
+      "bytes": 6483,
+      "sha256": "d76c7f479ef25e21e629a08f1adc3c5fb9c11fcf8b9faeab1b89f225db7ae8fb"
+    },
+    {
+      "path": "admin/sloticons/belt.svg",
+      "bytes": 7552,
+      "sha256": "4ef899e964eb5d5eb9e28a4109a6e1b3a0a2952de68f9d71f0b6a408597f864e"
+    },
+    {
+      "path": "admin/sloticons/boots.svg",
+      "bytes": 5343,
+      "sha256": "3ad5b70865df0007e16dbc471a4934bf870b2456b8763b788bea2d2d5c28945f"
+    },
+    {
+      "path": "admin/sloticons/bracers.svg",
+      "bytes": 9011,
+      "sha256": "b1cd0db8d2c1df75e35f893b0b9305c51bab955038de690755ce5f675df5d70b"
+    },
+    {
+      "path": "admin/sloticons/cape.svg",
+      "bytes": 10010,
+      "sha256": "4aa1b773fa5d7a7dc04e95245b95803cf0fbcf711d7eeca7c34f1422b5bbc051"
+    },
+    {
+      "path": "admin/sloticons/gloves.svg",
+      "bytes": 2982,
+      "sha256": "63eba5923be1901766c61863817ddbbdcd7dcdf75c8511c792e8d3e975d256d4"
+    },
+    {
+      "path": "admin/sloticons/hat.svg",
+      "bytes": 4170,
+      "sha256": "a1553b4b950f8d14e75aea1c1e9c2472f16dd17594640c329b42f2a1fbe9b772"
+    },
+    {
+      "path": "admin/sloticons/mask.svg",
+      "bytes": 8693,
+      "sha256": "da5befdb5b97e0c7ce4b12046d5c8989f50a2cc9f9e672de3922e7e2eb553990"
+    },
+    {
+      "path": "admin/sloticons/medal.svg",
+      "bytes": 7798,
+      "sha256": "91e8611df2c55dae7072d74f454dca645bebb82b2feaab7e8fbe79a942ede585"
+    },
+    {
+      "path": "admin/sloticons/necklace.svg",
+      "bytes": 1695,
+      "sha256": "56ff61587a5d998abde2234422be5f09cd9275c607f93bbf333778c62cb1b70f"
+    },
+    {
+      "path": "admin/sloticons/offhand.svg",
+      "bytes": 3764,
+      "sha256": "c89dbc9a76941ded26239e4a546ca57457d803eaef1563809d4df33827c2dd3a"
+    },
+    {
+      "path": "admin/sloticons/pullover.svg",
+      "bytes": 8663,
+      "sha256": "0524cebca1b0d92ef0995bc9896f1de1339234e0f7d67f7d0db607330e720e13"
+    },
+    {
+      "path": "admin/sloticons/shirt.svg",
+      "bytes": 14362,
+      "sha256": "a0f572ed432894611210bdf4cbc01d7e50234a78b334b1a9590412091f19e0b0"
+    },
+    {
+      "path": "admin/sloticons/trousers.svg",
+      "bytes": 7892,
+      "sha256": "86b9fdc6d6247e8698b3eff3e6686981ef72f4ddc7d6541ed9090766f5810120"
+    },
+    {
+      "path": "admin/soulview.py",
+      "bytes": 39785,
+      "sha256": "1f6051e80a76f0744126b2b0bd379995ad05ccbcffe3a9858d49022b7a1587bc"
+    },
+    {
+      "path": "admin/translocators.py",
+      "bytes": 15427,
+      "sha256": "753104a9c7cfcc5b70601fab7aed1717c8da27dbff768ecbfec16d4f299d8e4b"
+    },
+    {
+      "path": "admin/veins.py",
+      "bytes": 3825,
+      "sha256": "84d3a331b85e3bcad27f15c9ebaef6fe99ecc35d0b716006b10a07fa136087a4"
+    },
+    {
+      "path": "admin/vendor/three.LICENSE.txt",
+      "bytes": 1081,
+      "sha256": "7dddf7c5b8fd10ee654db8857d75d104b5557889aa5a91fc4ca545ea7c07062f"
+    },
+    {
+      "path": "admin/vendor/three.r128.min.js",
+      "bytes": 603445,
+      "sha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2"
+    },
+    {
+      "path": "admin/worldmap.py",
+      "bytes": 41991,
+      "sha256": "37ab2fd088448f76fd5ccc1593a86e43f55c539fbbd70667b7fc687c5dc6c2b6"
+    },
+    {
+      "path": "admin/zone-drag.js",
+      "bytes": 13975,
+      "sha256": "663324ca70233ac1423f1fd2ea2b1c01022a77c2aabac57c9ed500cc4efae1d6"
+    },
+    {
+      "path": "admin/zone-editor.js",
+      "bytes": 30550,
+      "sha256": "76d98ef26e819b7b3ab3996eb43948f5b61613156cedf011daf2445bdcd12e34"
+    },
+    {
+      "path": "admin/zone-map.js",
+      "bytes": 8049,
+      "sha256": "afeee2bc80a1efd0c16a6b54db99c3a3cc0d295649c6fa8a6fc090ea81d3eac2"
+    },
+    {
+      "path": "admin/Админка.bat",
+      "bytes": 283,
+      "sha256": "03e802a0bcc1cad85b260bb718bf882e6de7fa44f23b7e6936f247b88a59b9e1"
+    },
+    {
+      "path": "AGENT.md",
+      "bytes": 74863,
+      "sha256": "006d0f43efcf2f8fa3277d9cbeb19ce83f9d63493409a66f1ee0b36ca6968159"
+    },
+    {
+      "path": "agent_cost.py",
+      "bytes": 4098,
+      "sha256": "b8071f7c334e7f5dcdce7121e356ba06147957a6f5e9f8cb00bdfad99f457781"
+    },
+    {
+      "path": "aims.py",
+      "bytes": 13671,
+      "sha256": "92f4b21caf650c0265411888ae93164fd710c53ac7715907698c4ff0c14563b2"
+    },
+    {
+      "path": "archcatalog.py",
+      "bytes": 15175,
+      "sha256": "1740efe494ee9998c5dad8f4876c826f3105b6949398be2e38e8f56a34b31269"
+    },
+    {
+      "path": "archcheck.py",
+      "bytes": 35034,
+      "sha256": "f1f65db4aa9780fb961595d28559b81bb21f2a6799eb925057287f1d4241fb28"
+    },
+    {
+      "path": "archcompose.py",
+      "bytes": 30628,
+      "sha256": "8cf576de763ccf5c55975f0c91ad92cfa6c9f6224f1fe8ada8e9f4ca5e78276d"
+    },
+    {
+      "path": "ARCHITECT.md",
+      "bytes": 30787,
+      "sha256": "1cd3e176e91d36e56e6aedd62dc3923b6a15d9dc57cddbab34b4327b94768e42"
+    },
+    {
+      "path": "architect.py",
+      "bytes": 63584,
+      "sha256": "a04f87692fdedf11a5123a6b177b08cd220ee2ec0c8744e4e73e5f6f7f9fc958"
+    },
+    {
+      "path": "ARCHITECT_RELAYOUT.md",
+      "bytes": 3023,
+      "sha256": "617aa5d173188388c527af3e3de8a29132c41a5d1990ee625952eec596f0fb4d"
+    },
+    {
+      "path": "ARCHITECT_STYLE.md",
+      "bytes": 2628,
+      "sha256": "c8823e7e7045e2f050ae4bafc650d28277bbb807ee7717dace243453acbb0b46"
+    },
+    {
+      "path": "architecture/catalog.json",
+      "bytes": 143807,
+      "sha256": "36d837d06b0a6ecc36a16b6240a37bc9736cafc9ccbfc44d6863676fcc0712f1"
+    },
+    {
+      "path": "architecture/chisel_shapes.json",
+      "bytes": 10250,
+      "sha256": "640aafb3f171d0c0f8f72dbbb9121c7f245f06a23a9a6ddbd84eec342f7ba70a"
+    },
+    {
+      "path": "architecture/techniques.json",
+      "bytes": 56605,
+      "sha256": "6c27dddb06e67bca0b845e332f493c9db4985880c013d4f35fa77816a67dea3e"
+    },
+    {
+      "path": "archknowledge.py",
+      "bytes": 7806,
+      "sha256": "0c76e0ffc7fd459de589e102f21eae26fc415eb48c9b7bbb468d476847f95fde"
+    },
+    {
+      "path": "archmake.py",
+      "bytes": 18051,
+      "sha256": "4b11a82b0358123e1f2eeedc90f0b2a0d36ad74ecd0ffc99cc2a4877779e4450"
+    },
+    {
+      "path": "archrender.py",
+      "bytes": 25122,
+      "sha256": "df826bbc3e70a853a87ba32b8324b051d31d477aa1f8b4846e3b2401f4e807f4"
+    },
+    {
+      "path": "archrequirements.py",
+      "bytes": 11401,
+      "sha256": "acb1025ff8fc35d901676e836ebf004261247321577abda28f1c48676fcf88bc"
+    },
+    {
+      "path": "archsite.py",
+      "bytes": 62180,
+      "sha256": "a4564f537eb4327f08a43b146feacca2ff81569eb8ead1e97d333a3fdda19e45"
+    },
+    {
+      "path": "archvision.py",
+      "bytes": 3703,
+      "sha256": "81566460179103eea16b0b2006ea519ce6ce6baaad00f139ec8a352186b6959a"
+    },
+    {
+      "path": "archwork.py",
+      "bytes": 7563,
+      "sha256": "e77de21796158d4c064dfcd1447d3510140c9366c9d25b165db560bbb5b10693"
+    },
+    {
+      "path": "armsduty.py",
+      "bytes": 8813,
+      "sha256": "ccadc7515501e9f9b51e52ee9c79e22c9993e2da6d11aea00589bf8390caddc5"
+    },
+    {
+      "path": "assets/claudebot/entities/humanoid/player.json",
+      "bytes": 21064,
+      "sha256": "9f531a4f5fb6ae25d4739c7c0cbd7b238a55243046f660d49e34d281f1c539bb"
+    },
+    {
+      "path": "awaitwork.py",
+      "bytes": 4297,
+      "sha256": "b43ee5d4f49111a2f065cec1153be9c3cc759b3b8560d9e2c2d968eebe316956"
+    },
+    {
+      "path": "bagduty.py",
+      "bytes": 10279,
+      "sha256": "ceba1b685ed548322c1c299b1c31bdecea265859d08238eaca272b4c835e8655"
+    },
+    {
+      "path": "bagjunk.py",
+      "bytes": 15692,
+      "sha256": "2d3a3bf09b07a43bedf81f96f9119cf188f5658855eccf6e8ed1d91c38ce6375"
+    },
+    {
+      "path": "bagtidy.py",
+      "bytes": 38547,
+      "sha256": "cdaa1aed4b22bc2907953efd05e670dbd3bf09493a14fec71c1b759c72dcb07f"
+    },
+    {
+      "path": "bagwatch.py",
+      "bytes": 7493,
+      "sha256": "851d75951517732f5c0d48112cb60edf253b892eb65ecfc52191ec683269a758"
+    },
+    {
+      "path": "bagwear.py",
+      "bytes": 959,
+      "sha256": "3607ff519f31ac07730df3e190d1d4b412554da00e11dac42c8a9b79ef934bb3"
+    },
+    {
+      "path": "beastwatch.py",
+      "bytes": 14737,
+      "sha256": "055ab6d09574245e69a9a081210eae0783757e908e85d6bff110df37ba1255fd"
+    },
+    {
+      "path": "beds.py",
+      "bytes": 4715,
+      "sha256": "c5924814b1d472c8792545e320db3493dfb93b1725fdbf427ef9e02743c41e1d"
+    },
+    {
+      "path": "bigpit.py",
+      "bytes": 36528,
+      "sha256": "d96af54cb1482ebe0fbd50aaf1b1588d3b1bfb7de75748b5faa18d33f65d545b"
+    },
+    {
+      "path": "booking.py",
+      "bytes": 15084,
+      "sha256": "643655a798461925de3dd4823868f47bf7abee084498fbc58b67fc1829c1fdc7"
+    },
+    {
+      "path": "brains.py",
+      "bytes": 31251,
+      "sha256": "1a5136b8e828cf932a3d5aa92ea7c29634f067b86aced4bd8e51447c7fe256ef"
+    },
+    {
+      "path": "brains_parts/base.py",
+      "bytes": 35557,
+      "sha256": "7c8d514fae56986aaa3e470d4bf5d6d33fa348f7839e73e6dfaa4bf952e23eec"
+    },
+    {
+      "path": "brains_parts/brain_elder.py",
+      "bytes": 25687,
+      "sha256": "268a3acac75f6403b64804dc251279f7f4922aa7a59f380d0c62179e6d15ed92"
+    },
+    {
+      "path": "brains_parts/brain_memory.py",
+      "bytes": 19947,
+      "sha256": "b509acc737599c31cc53c23d55ba9574cf6e9fbe09299d19fee9d6851b20a846"
+    },
+    {
+      "path": "brains_parts/brain_poll.py",
+      "bytes": 39087,
+      "sha256": "2daeafcd4aeb8dc1d9ac67f69f4d4c298f42c850f2c7bf734f26c7f5d3e737f4"
+    },
+    {
+      "path": "brains_parts/brain_prompts.py",
+      "bytes": 43771,
+      "sha256": "85f9e9c9906ca49dae786873a5a25bd20c13a0d25f66729e601bea345a82df55"
+    },
+    {
+      "path": "brains_parts/brain_session.py",
+      "bytes": 16234,
+      "sha256": "654fb8a9186593a1e00a565215c3a123fc250172c9d4b29a511a090d3fc0da90"
+    },
+    {
+      "path": "brains_parts/brain_soulprompt.py",
+      "bytes": 23234,
+      "sha256": "3cc12ada9d861092ef5f9ef846e384fdf1ee5f414ebbc7f84f5315dffd20f57e"
+    },
+    {
+      "path": "brains_parts/brain_turn.py",
+      "bytes": 17770,
+      "sha256": "ddc5249613bb82d2e330564cfc81e7be6ba0e1700fea810c250a4ed89f11f284"
+    },
+    {
+      "path": "brains_parts/brain_waits.py",
+      "bytes": 41746,
+      "sha256": "4778dd4d384bbf8a9bbebd644e11440f42ff8b58996257feb39905e99b27465b"
+    },
+    {
+      "path": "brains_parts/wrapper.py",
+      "bytes": 29882,
+      "sha256": "2fce738cedc999386ef8f622b8bf51d2c325ea5ec0dafda421c3d7090bbf8747"
+    },
+    {
+      "path": "buildingmat.py",
+      "bytes": 4709,
+      "sha256": "e59a9668bd0a1381a838580c8231bcfb47a56760bfe732924a7f6faee48bc699"
+    },
+    {
+      "path": "bushes.py",
+      "bytes": 21577,
+      "sha256": "1a34dd74e133864aeb1ea11694db0bb11650698bab282b19f922556f7f87a974"
+    },
+    {
+      "path": "busyness.py",
+      "bytes": 9257,
+      "sha256": "c4b1f67e283958cf8118dd45458d368fff6aa6f4c54066d068eb25579da698c5"
+    },
+    {
+      "path": "capabilities.py",
+      "bytes": 2412,
+      "sha256": "e5c5ddc4623a90a940f85cec5d0bab0a27a5edd993d203b6f26a7f25b2bb7dd7"
+    },
+    {
+      "path": "carpentry_tasks.py",
+      "bytes": 1456,
+      "sha256": "f3f89a02d46e10402ebc2d165e344a46d21eb9f27dae9ad2be3b22a69feabc57"
+    },
+    {
+      "path": "carried.py",
+      "bytes": 448,
+      "sha256": "03ff9e24f158e7e0666656a0f7cca09a268e68d25bf53e9e880b84c7f13e544f"
+    },
+    {
+      "path": "cellar.py",
+      "bytes": 21928,
+      "sha256": "a28d57564bb181e266404400545a4f2ffabbf18101d38666ddd1540256c09e5e"
+    },
+    {
+      "path": "cellarkeep.py",
+      "bytes": 10492,
+      "sha256": "8b0296c1b916551f8d9b5438d68f7b0cf38c75110910a90e8bbf78dd40d234e9"
+    },
+    {
+      "path": "cellartree.py",
+      "bytes": 37294,
+      "sha256": "fc6a4af562f87dbfbc01677b3085b50de916fcf6c619e36ad818c2ff4babd559"
+    },
+    {
+      "path": "charcoal_duty.py",
+      "bytes": 3157,
+      "sha256": "519cb8a7b58b49d969cc8493c74678776139c52cd18db02650bd826f5517e5f8"
+    },
+    {
+      "path": "charcoalchamber.py",
+      "bytes": 8807,
+      "sha256": "c8895b98ec7277536f30894558503e4a9b0e13756963b7701ade9d5432af35f4"
+    },
+    {
+      "path": "charcoalpit.py",
+      "bytes": 41800,
+      "sha256": "401f0e7c89b50a8a24df429d5d10f74e29ca75a625c6c5855591724b87cbaa6d"
+    },
+    {
+      "path": "charcoalwork.py",
+      "bytes": 5802,
+      "sha256": "989597cd4a9ed9433cc2229cd50d9077f9726add607a49f0885bbb58f10f1c78"
+    },
+    {
+      "path": "chooser.py",
+      "bytes": 14558,
+      "sha256": "34ea77241d5f7218b17ca9b418c15bd93ae3e4a156388dde9d09e5ee84520be4"
+    },
+    {
+      "path": "claude_accounts.py",
+      "bytes": 9697,
+      "sha256": "ed44088885e0a5930c308726fd355ecce0123e00356a54d32937d2b0a83bfce8"
+    },
+    {
+      "path": "clayforms.py",
+      "bytes": 25315,
+      "sha256": "ef58967a86a90cf65cfb71d7449b34459505d5d0166da57d214c8828863b6beb"
+    },
+    {
+      "path": "coalfacts.py",
+      "bytes": 7614,
+      "sha256": "bb25d99cd0599eaf6a73fdcbdbcafdce771b6ce5a376dac13c6bc9fbb224b7fb"
+    },
+    {
+      "path": "commonboard.py",
+      "bytes": 20629,
+      "sha256": "9fa93b3a0772b653e915802a1fba684c5162ba9c739114776b58508b846e4a37"
+    },
+    {
+      "path": "commune.py",
+      "bytes": 11439,
+      "sha256": "19c7a612cb5b302c23a57c0808945cfb16dc706e888f92b0671b337d17850d78"
+    },
+    {
+      "path": "compost.py",
+      "bytes": 27811,
+      "sha256": "7756f2846962c2539d3edac83553ae070eb6db84e9731b6dead03b6bea35a108"
+    },
+    {
+      "path": "construction_resume.py",
+      "bytes": 8935,
+      "sha256": "894d271f92421196cea124078a394e37a84807caa10e327ed3710b120c2eab46"
+    },
+    {
+      "path": "copybuild.py",
+      "bytes": 23281,
+      "sha256": "e63fe806d5f801f41c2bccaaed6ebc6034470032dfd39010611bea40976037a1"
+    },
+    {
+      "path": "courier.py",
+      "bytes": 19572,
+      "sha256": "e78520f536299abc2bb79f35f003fdb20f8c81fe8b72105f89fb369afa040eac"
+    },
+    {
+      "path": "crafttrees.py",
+      "bytes": 152359,
+      "sha256": "f4e4f694f94d8dd00fe5b04c2df7b611e58a4a8fc9b422d5854415e863f3ff29"
+    },
+    {
+      "path": "crushwork.py",
+      "bytes": 10323,
+      "sha256": "25124df6fc8b0313e50373e030797138dc59f68649928a4049f0cb53d266cd24"
+    },
+    {
+      "path": "ctl.py",
+      "bytes": 98188,
+      "sha256": "04536565edb2be12128bca6fea1aae5b6c6b8a43a03490603959bd9edda1e729"
+    },
+    {
+      "path": "ctlcmd.py",
+      "bytes": 70012,
+      "sha256": "ee3f7cbe03654731e7b40b9092d426f56ec79b42e1b011ef709f9f4622fac043"
+    },
+    {
+      "path": "ctlgates.py",
+      "bytes": 7625,
+      "sha256": "ac37ee41fabbbc58a2d60b192827f3d9587555f6a4c825cd5b5d9cdc6268eeed"
+    },
+    {
+      "path": "dangerphase.py",
+      "bytes": 7068,
+      "sha256": "7cb64e620e7ff06c7ed8b5c9bea9e95fa20a8a2979ea5e89d5d2f3b9ccf7a973"
+    },
+    {
+      "path": "dayplan.py",
+      "bytes": 5037,
+      "sha256": "0ef1623c4c3bdc721b639fd0e69ded1b8fe02891cd7c954a2251d4656856362a"
+    },
+    {
+      "path": "deathloot.py",
+      "bytes": 23835,
+      "sha256": "938df6a02ebd22a7802af4a4382939383614095ad0df3b448a28aafc3a6bfdf1"
+    },
+    {
+      "path": "deedcheck.py",
+      "bytes": 63798,
+      "sha256": "370dab02b76698a6be6c5ed5a0031765c73ee184d90b1a945190b3b74aa669ff"
+    },
+    {
+      "path": "deliveries.py",
+      "bytes": 3376,
+      "sha256": "e8df2ef70e9ded279d4f18e2a61b4b784d7bb7bad6584e4bd7784462517adcbf"
+    },
+    {
+      "path": "doorbed.py",
+      "bytes": 12612,
+      "sha256": "b28d7d3230c9c3466f8f82b02ec54fef9c73a29623a4f0ae6fda4c42c9965dc0"
+    },
+    {
+      "path": "eating.py",
+      "bytes": 16489,
+      "sha256": "1d6a406206bdc570ca63c353b212865bbc58d8023126e6fbad6faec8d63f05dd"
+    },
+    {
+      "path": "effects.py",
+      "bytes": 19947,
+      "sha256": "9bcb39f3ef4cfa7ce44c4178effcf7ff5666ff7a7b317faa6b6f889d52649383"
+    },
+    {
+      "path": "efficiency.py",
+      "bytes": 37768,
+      "sha256": "23fe52953361b6b85eceb18e52194b6a5f85aee606f28d36f22310044308cc12"
+    },
+    {
+      "path": "ELDER.md",
+      "bytes": 14263,
+      "sha256": "9b1afd4f84aa2d815ba289cf69c68c31cf609ab376df0c800acd321b261c5041"
+    },
+    {
+      "path": "ELDER_CHAT.md",
+      "bytes": 5839,
+      "sha256": "d95e89257082d9c87f7900afc078eebec1fd81208f3160f3749c85c4e59263f6"
+    },
+    {
+      "path": "elderplan.py",
+      "bytes": 18669,
+      "sha256": "d1f9edffd70ed3c1a2f8cad2bc1ecbf55b20fa8ddb0e985b30438694a97bc8cb"
+    },
+    {
+      "path": "eldertasks.py",
+      "bytes": 4925,
+      "sha256": "7c8c0f8b070555977c175a669cf12a019ea2ff2e0275b33e1da69bcd1188fe13"
+    },
+    {
+      "path": "errandguard.py",
+      "bytes": 4351,
+      "sha256": "0babebf750ae6e10127f92117800305ff0f14de722c117db4cd5d4769c07eccc"
+    },
+    {
+      "path": "errandhold.py",
+      "bytes": 11025,
+      "sha256": "965677e831c4db17d40424614ad785232edde78f33cc36758ffd0c7e309a25dd"
+    },
+    {
+      "path": "errands.py",
+      "bytes": 61675,
+      "sha256": "89970f64fb4a63a8fa2defc988a7e3ebf5ddff16b61dc19f1e0446ed31b01cad"
+    },
+    {
+      "path": "excavation.py",
+      "bytes": 26045,
+      "sha256": "5b0f28a7c304cb3899618ea7a67e89849fbf1780bb28e30bbe4d54cdb5c11b42"
+    },
+    {
+      "path": "facilities.py",
+      "bytes": 8639,
+      "sha256": "f1c1415ce88049aa7d6f369d3608bfc71289c7c3e2212ba4d6921212caffe24d"
+    },
+    {
+      "path": "farmmeadows.py",
+      "bytes": 15889,
+      "sha256": "ce11df69d0f690cfd33d391044b03d5d48a54a3574ed871931a511e5ce47ef30"
+    },
+    {
+      "path": "farmmilk.py",
+      "bytes": 10304,
+      "sha256": "e7c43ea7d2e238047d1ff5b4a93fc5d718873e21481d0bec0e974bc48bd95769"
+    },
+    {
+      "path": "farmseason.py",
+      "bytes": 18456,
+      "sha256": "af3915cfd3028b25043ee5f1b5478b9dbd792c6bb6a69da0f3b9309a8917766b"
+    },
+    {
+      "path": "farmwater.py",
+      "bytes": 1097,
+      "sha256": "bf92052d3aa8257311a421ed94504945d607e6bb6c33a6f74b038bab594cb9e5"
+    },
+    {
+      "path": "farmweeds.py",
+      "bytes": 1185,
+      "sha256": "544466b00f67451cd22ef268fd4959facc2ef9a6d5d6e741430928df0be320b2"
+    },
+    {
+      "path": "farmyard.py",
+      "bytes": 68731,
+      "sha256": "91ba569499a1576bdbe14119ae4556e867438fc20af0c73d22369f7699d215e7"
+    },
+    {
+      "path": "feelflags.py",
+      "bytes": 1517,
+      "sha256": "9f239cf989873bf76169c23c585cc0573d46d08cb3f35923af1fecc254bf84d2"
+    },
+    {
+      "path": "feelings.py",
+      "bytes": 19750,
+      "sha256": "c10b5d7423fd445da8a008721b75022a0970931e1aa44de8868a1cc964ca9471"
+    },
+    {
+      "path": "firefood.py",
+      "bytes": 4324,
+      "sha256": "279b0b6a6d5bc7b44c70202c5e40e78f5e0004f5d31efe93d28f2b79daf1a761"
+    },
+    {
+      "path": "fishcut.py",
+      "bytes": 3795,
+      "sha256": "723a249322f6b76da36936f062dea29315c003beae35a4c9f15ab8fce359d18e"
+    },
+    {
+      "path": "fishwork.py",
+      "bytes": 17051,
+      "sha256": "6293266a3c378b65513c6a6d760da589d7ee4bbdc43a0a3b51eb88eb325c4f80"
+    },
+    {
+      "path": "fixlog.py",
+      "bytes": 24214,
+      "sha256": "4a44c409efeb5f7797a28d2cd58b3397d4feb2f4ecb7dbf25cdc7d687b8ea45c"
+    },
+    {
+      "path": "followchain.py",
+      "bytes": 7737,
+      "sha256": "cf8e368aa5fd7860d529e924c71697021663f48ad4e9e7da9288581a67d84342"
+    },
+    {
+      "path": "foodbudget.py",
+      "bytes": 31597,
+      "sha256": "49b6e708bfcc5a73b863b39de840f26c3ee9a2153fc60de96c937fee5d7f6c88"
+    },
+    {
+      "path": "foodstock.py",
+      "bytes": 14982,
+      "sha256": "85a25a56ecb5d627291cd74ea3678408598e52d55fbdd4bdaafc9b34c871ca65"
+    },
+    {
+      "path": "foodtrade.py",
+      "bytes": 5646,
+      "sha256": "54b9b82bf8d822289fd4ef67784548d2233ea75c785270c724f58ef4bb936f2c"
+    },
+    {
+      "path": "foragespots.py",
+      "bytes": 5442,
+      "sha256": "4e3a364992e79484b45b508af0c5a9ef3a8a912c6f7007d116e3d6f8213633b0"
+    },
+    {
+      "path": "forest_scout.py",
+      "bytes": 7759,
+      "sha256": "c14e8e8c72e3f6aaa573a48305b2b0f2d8210e6f8811fc6981a744a4ef5f2340"
+    },
+    {
+      "path": "fuelbudget.py",
+      "bytes": 4111,
+      "sha256": "cb1d48cb4dbe7a4b69ece1988a107901c064d697e511a5651db9cee99ef265c9"
+    },
+    {
+      "path": "gardensite.py",
+      "bytes": 33063,
+      "sha256": "10095c9ef7cbb8eaad724820017a73d4789460ed0ab7708aa9785ef6e2dc8c4b"
+    },
+    {
+      "path": "gardensoil.py",
+      "bytes": 13528,
+      "sha256": "72fec836559b005d0dc9d16a63a5c8974a0e4060578a5f84cef6b38bd1f7a465"
+    },
+    {
+      "path": "gardenwork.py",
+      "bytes": 18618,
+      "sha256": "acd966cdeb7b16fa2cc69a44c3325e400cc5a26930fb5d1be7d6aaeb7194d6e5"
+    },
+    {
+      "path": "gather.py",
+      "bytes": 14512,
+      "sha256": "449e4d6029ce24ba0463880b5eb2d21e995959c4456ccca50c45e42a45861330"
+    },
+    {
+      "path": "genplan.py",
+      "bytes": 29874,
+      "sha256": "880f8b1add4b18689d9cf09f6445b1ab799d231fbc22d8e03d757ac3cdb53253"
+    },
+    {
+      "path": "geom.py",
+      "bytes": 2058,
+      "sha256": "c7452fc421a0f3eaa176f7d9c0a77d36ec5cd5f2412ab6d949bfdb76f3126829"
+    },
+    {
+      "path": "goals.py",
+      "bytes": 42034,
+      "sha256": "454b92bda45d32f38fab0ff2714a114e00e19a1b0a500f753aadd55fe1c2f498"
+    },
+    {
+      "path": "goalstore.py",
+      "bytes": 8670,
+      "sha256": "d5e72f4e3ef8eab8f9194272fea1a4836891aa52eceb15894fa6dd06531c0608"
+    },
+    {
+      "path": "gocheck.py",
+      "bytes": 18122,
+      "sha256": "713d136e2c1d71c590c7b0ecb35e199a9f306f231d4dafb183a2a11f4d54b3a4"
+    },
+    {
+      "path": "halfbuilt.py",
+      "bytes": 63940,
+      "sha256": "12d6df9b79cd1ea29ab74ca1b040d8f36c9a4376c90c37fc4c223580bbdbeb18"
+    },
+    {
+      "path": "handles.py",
+      "bytes": 14399,
+      "sha256": "4e17583b33f3cdcf2d7b0e3331a52b44d2f0ce5e3d036baf137969007a91613b"
+    },
+    {
+      "path": "handles_architect.py",
+      "bytes": 7625,
+      "sha256": "4f0e094a7c8eb2adbce76c2c8270de22b55ae3bd4ee672d615b14f2f5a3387ec"
+    },
+    {
+      "path": "handles_build.py",
+      "bytes": 96942,
+      "sha256": "e6287cacafac94f9443ef7adcdc03976e5fc0bf5c0d4d5cd61847eb50d94f878"
+    },
+    {
+      "path": "handles_bushes.py",
+      "bytes": 17707,
+      "sha256": "7576ee2f5b695ea4857c47aa42a69b3226aef3592950410036876cbf42ad6be5"
+    },
+    {
+      "path": "handles_craft.py",
+      "bytes": 77460,
+      "sha256": "c98bebbef90bfdf48bf833c020a44ac747e2226e7df54bfa0341aeb59d8db8c4"
+    },
+    {
+      "path": "handles_deeds.py",
+      "bytes": 3925,
+      "sha256": "adbe1f749236272e8bff2d88d2addf7bb27b37b2e11b1652d754c2d05f584078"
+    },
+    {
+      "path": "handles_errands.py",
+      "bytes": 34210,
+      "sha256": "99000693202f574abd6c7fafbbbca6d1b92d8adb4a87b00b0750dad299a8bce7"
+    },
+    {
+      "path": "handles_facilities.py",
+      "bytes": 3242,
+      "sha256": "b09fe71f4061ff6ee66a3e17b1ae47af9f2473a876f4b8450e741d69d52d745d"
+    },
+    {
+      "path": "handles_farm.py",
+      "bytes": 73081,
+      "sha256": "d28ff0ac1fc48bc826f869a09c8e986e74a20572188bc9c0a9b40a50aa02d0cb"
+    },
+    {
+      "path": "handles_forest.py",
+      "bytes": 58657,
+      "sha256": "e628725781fae4222d2cbf6998bfffc356324f83abaef598834177787ee8fab4"
+    },
+    {
+      "path": "handles_garden.py",
+      "bytes": 74624,
+      "sha256": "10b689fafdbd2b2e80d079baf973c9c6526dd7e306f199abdcb30a6d14e85e4d"
+    },
+    {
+      "path": "handles_gear.py",
+      "bytes": 25235,
+      "sha256": "d992bf7aad4224f725a0fa99acdb14a633757d07230370e755226b18a56fb3b9"
+    },
+    {
+      "path": "handles_home.py",
+      "bytes": 7890,
+      "sha256": "7ab6ae2fa36a53471fff21ccff7f87173bbdf5bae7da07a657f16f24c378264e"
+    },
+    {
+      "path": "handles_kiln.py",
+      "bytes": 5775,
+      "sha256": "e1a3004bf3547079c6cecc981415e59087369d267370aa017e8d8d8571888594"
+    },
+    {
+      "path": "handles_level.py",
+      "bytes": 7803,
+      "sha256": "4f78798f6a37bc5c163d99bc71fb3144325caef8ee38c5a5361a9c458ecd6081"
+    },
+    {
+      "path": "handles_mapmarks.py",
+      "bytes": 14011,
+      "sha256": "44904a6396752d75f02ef347ee435499de28a62ad3643eec837588f63c8a5523"
+    },
+    {
+      "path": "handles_mine.py",
+      "bytes": 10504,
+      "sha256": "b6bb52653b11550132b302e466911504944dd5ea70217bade0499abb45d551c7"
+    },
+    {
+      "path": "handles_mounts.py",
+      "bytes": 14820,
+      "sha256": "d0d3d16112d66dc8aedd1bcdc089d202e1861642d4ade422f09efe4670a5bd9c"
+    },
+    {
+      "path": "handles_occupation.py",
+      "bytes": 7364,
+      "sha256": "df01cbbc554592c0181ff5ad736348a55d534017003d1305758b0e94ce7b9eef"
+    },
+    {
+      "path": "handles_orchard.py",
+      "bytes": 14187,
+      "sha256": "1d2cb7657054329b9cc8ce05125a94270daee14c05c9dc6160a696dbdb886a68"
+    },
+    {
+      "path": "handles_presence.py",
+      "bytes": 2089,
+      "sha256": "2d5d9cc0f28b1bcedce4a56cf146c532d287f051f9c4c4adc1f66d8093fb49f0"
+    },
+    {
+      "path": "handles_roads.py",
+      "bytes": 3291,
+      "sha256": "82ddfb9e71e6ae097ad7f5dab9c4e0abddf219295c5dad915e0220eda5f47772"
+    },
+    {
+      "path": "handles_shchup.py",
+      "bytes": 6139,
+      "sha256": "1fd97328edcde5d4f1a26b3d26c33a5f9e15c3f13d5874dfc1457a0ca25888cf"
+    },
+    {
+      "path": "handles_skilltree.py",
+      "bytes": 9634,
+      "sha256": "abac88c3e99ab35a627d8975bdf760bda5d7c0341040d811b934428021fe59c3"
+    },
+    {
+      "path": "handles_social.py",
+      "bytes": 14101,
+      "sha256": "f5ec104d5da2d310bc046677596b106ec6ae36ea14fa0454690b9607e62b3cf0"
+    },
+    {
+      "path": "handles_soul.py",
+      "bytes": 12777,
+      "sha256": "c823c353876468d7f5f76f939dc38adb8a9b2ce9b745c62d6565748acf169e7c"
+    },
+    {
+      "path": "handles_stock.py",
+      "bytes": 19570,
+      "sha256": "a36edbd066eaf50fd03f06b7cc5db2c4880d26012e4f4ddf75fb692b3f8984da"
+    },
+    {
+      "path": "handles_style.py",
+      "bytes": 1886,
+      "sha256": "f58bfe69ab59bc1274c5399793070d9f36c1f78885bd9694037e2e163ee701a2"
+    },
+    {
+      "path": "handles_trade.py",
+      "bytes": 96326,
+      "sha256": "5ef5c50ea71cda02b0d32479f7c6477f51cc2e6065da19c0f55f2858a8901999"
+    },
+    {
+      "path": "handles_vein.py",
+      "bytes": 6081,
+      "sha256": "28cf9c452dea621323d9b6491d5499f9b957099a9ab6e4df229511814d1b72cc"
+    },
+    {
+      "path": "handles_village.py",
+      "bytes": 28151,
+      "sha256": "3a7fe1b390417a2fb7f233cbd2e1cdf502fdea608609540a5b465f8c97ad27c9"
+    },
+    {
+      "path": "handles_wait.py",
+      "bytes": 1843,
+      "sha256": "4767f678033af70a0290cfe89f7d1bb03872e6b40b2204b2d4d7963e0c59dd7a"
+    },
+    {
+      "path": "handles_workplaces.py",
+      "bytes": 5069,
+      "sha256": "532329749021d6232efec702342151aa3d43d736f67b0fa7829d51e7c4c7a1aa"
+    },
+    {
+      "path": "handles_workplans.py",
+      "bytes": 22282,
+      "sha256": "5259bf85d8095f9598d6f4cb20c6694ca0f8e20a9e00d9931d8d61c611a64c2e"
+    },
+    {
+      "path": "handles_zones.py",
+      "bytes": 5402,
+      "sha256": "8d802247f9bcc2385bfa7f8c3aedde4873dc07966393e25532244d2118856efe"
+    },
+    {
+      "path": "handlog.py",
+      "bytes": 10633,
+      "sha256": "2b7c435b489cb14474c21d38b7d66d67433c30c9a48927efbac33f99e7e1af8f"
+    },
+    {
+      "path": "handoffs.py",
+      "bytes": 2518,
+      "sha256": "b451ae1281b82c03fb2d1b6871e91b2fa545dc1724841acc0491ad9a591eeead"
+    },
+    {
+      "path": "handover.py",
+      "bytes": 18210,
+      "sha256": "a6afda9c55c1728425e64045119b8bb5b460f5f843458f6e9b2c3d7f2e1abe9f"
+    },
+    {
+      "path": "hearthwork.py",
+      "bytes": 8254,
+      "sha256": "699e066c23cf5bf4589bb6c8c405ae7c0ea0996b245e847363594351873ca174"
+    },
+    {
+      "path": "heat_orders.py",
+      "bytes": 11503,
+      "sha256": "3844bbdf6b4b7b146a581746882e33993e4efa1644871c30ae50c2ce8aa9c798"
+    },
+    {
+      "path": "holds.py",
+      "bytes": 6561,
+      "sha256": "50d19ea1a5e41a505411c382e212f2cb47b4fd3b5a10e3c22c54f3c81bdd6aa8"
+    },
+    {
+      "path": "holes.py",
+      "bytes": 3635,
+      "sha256": "7b89421d6ac0c283ecb9b14b0d76fc5e062997bb6da47e1bfffde7534627466d"
+    },
+    {
+      "path": "homes.py",
+      "bytes": 21816,
+      "sha256": "69dde76eb05dbe895ba8f9b3c8290e39768d95e47e30235343b03fdeaeddadb3"
+    },
+    {
+      "path": "homezone.py",
+      "bytes": 4899,
+      "sha256": "2ffae78d9fcf7bacc0405750a84c0ae975b396b333e2bee8fe149a0b185f93f0"
+    },
+    {
+      "path": "house.py",
+      "bytes": 18753,
+      "sha256": "c383611363fe6c476eb6f03df23c4dfa553bb202892b4f5d988313051d3a1af6"
+    },
+    {
+      "path": "housegen.py",
+      "bytes": 23678,
+      "sha256": "20683df287bdeeaf90238177b76cde912c8fd49cc9775f303d6897222ecb816b"
+    },
+    {
+      "path": "household.py",
+      "bytes": 7303,
+      "sha256": "c53d0677983ee402a0b8ace3fb7d6ed49b56e70f41f019d35bb6a4056c04ffd3"
+    },
+    {
+      "path": "huntwork.py",
+      "bytes": 17868,
+      "sha256": "9361be474d3f089855e39d8fa3c24681181a1de3f1d80d262759c68c66fec4b0"
+    },
+    {
+      "path": "idlemenu.py",
+      "bytes": 26643,
+      "sha256": "7d798148d4c95d90a7ec248135b04143f8405d5c9f6138cb7d66fe821ae59a34"
+    },
+    {
+      "path": "idlerest.py",
+      "bytes": 15776,
+      "sha256": "45e21d677fb8c77634aab47d88ba4b560b158dac35bebf9ef6c66e5da1360ccd"
+    },
+    {
+      "path": "inclines.py",
+      "bytes": 7940,
+      "sha256": "4ef5cdaaa089bd3c1187aef586db7f5d6326825b3639a5faeec3e38d52d2235c"
+    },
+    {
+      "path": "internalroles.py",
+      "bytes": 4126,
+      "sha256": "ccd75cf1261b17c099d07621dae3cbb18e55ed2a36e54290d60eb6e2449be7c9"
+    },
+    {
+      "path": "items.py",
+      "bytes": 6592,
+      "sha256": "bcead0e716c8e19d3dddeafa26ed7c519adbe4963ca00fdf77123f9ac458c25f"
+    },
+    {
+      "path": "itemtrail.py",
+      "bytes": 8940,
+      "sha256": "dfb000b0cd62a62c42e4e8a4701775b2ad13488a33fc6f1d0316a8c99a7ce4d6"
+    },
+    {
+      "path": "journeys.py",
+      "bytes": 3467,
+      "sha256": "b4e8ba36da1be5353582a24c5991b51b31be2e60bca736c362af33bd4f2d3c9c"
+    },
+    {
+      "path": "jsonio.py",
+      "bytes": 6246,
+      "sha256": "c53a35a7f42912c16ab14cce0359cd4251c8eb435f02573bb1740de38a47d9d6"
+    },
+    {
+      "path": "kilnbatch.py",
+      "bytes": 14505,
+      "sha256": "68c7b10462ba597db2b752a69894dcfd78db0dd67b933672408ddc1715f0d085"
+    },
+    {
+      "path": "kilnretry.py",
+      "bytes": 8908,
+      "sha256": "69b55a4f920ca16fd5454eb3865c57119357a0310a9134f02f0155cef3cb9fd9"
+    },
+    {
+      "path": "kilnsite.py",
+      "bytes": 83188,
+      "sha256": "9fa4d3d578564127077afbb15d132bf56237d0b2a324fb4accdb679388cc7db4"
+    },
+    {
+      "path": "ladder.json",
+      "bytes": 14956,
+      "sha256": "53b2b79846cbbf35b66885a25175db3e56ee5a17e414f527f43b448c9156ee73"
+    },
+    {
+      "path": "ladder.py",
+      "bytes": 36202,
+      "sha256": "d7e6806c524fa75a7adfabd60f8a163e70fd117f3e0103b217ab43d62374182c"
+    },
+    {
+      "path": "layable.py",
+      "bytes": 6326,
+      "sha256": "d9102b825c50a6fc87f163ae6b2b45469523c2694450923fd349d1d750e4c823"
+    },
+    {
+      "path": "layers.json",
+      "bytes": 1082,
+      "sha256": "5eccdd476b57759b96db3b61e94c84f6d156ad48476006fa739ec1d8f2b0e5d2"
+    },
+    {
+      "path": "leafgather.py",
+      "bytes": 6286,
+      "sha256": "03b45701355a2c0e42d0b4fdc66a62a81c308ad499c4ba60b3f4df5f9edbf544"
+    },
+    {
+      "path": "levelland.py",
+      "bytes": 28788,
+      "sha256": "dcc44684c5d21512d6f30dca1118a2e44de7cc4e4c80ed77a29b9d2ae6da4d18"
+    },
+    {
+      "path": "levelwork.py",
+      "bytes": 61237,
+      "sha256": "59616daa80fad775cb0930da7fa0eff70e72e3e4160f1423566db62a6fcb5ca8"
+    },
+    {
+      "path": "LICENSE.txt",
+      "bytes": 1308,
+      "sha256": "91b0c7bcd2e939ba95a01fd6f9931aee1ee150c4f1da9290f55658d45eed56b4"
+    },
+    {
+      "path": "LIFE.md",
+      "bytes": 5197,
+      "sha256": "ae70549e64fcdd391b60276cd7f7c3b0e5e4973ed4c5cc6b464008af124f0e56"
+    },
+    {
+      "path": "life.py",
+      "bytes": 70079,
+      "sha256": "e21408cb51e85861ee8861cb7005282d49b5c6de2b088f892e29359bd92c5ce5"
+    },
+    {
+      "path": "lifetree.py",
+      "bytes": 65481,
+      "sha256": "62c4ca2b2cec3f64d8f4d8790f83fbf4b33784739f8d12ec004bb5bfe4a8cf6e"
+    },
+    {
+      "path": "limework.py",
+      "bytes": 24227,
+      "sha256": "083b9eddea368e7d3e3c697e3c3c2da819888cf31ac62067e8e948d1f07a7071"
+    },
+    {
+      "path": "liveliness.py",
+      "bytes": 31880,
+      "sha256": "e4a0f2ade75c0ad905ec3759893e61fdeef3cfec1a04c35429bc37c86db0c55a"
+    },
+    {
+      "path": "livestock.py",
+      "bytes": 22779,
+      "sha256": "f5479d3928b27a65b1e7801ec8849cb6e332219f1b131af11650c95d2710c7c2"
+    },
+    {
+      "path": "logowner.py",
+      "bytes": 8991,
+      "sha256": "2a9b1a852ffae088e9091bb275d5510e52efcafd8cf45a5fbbec98356ea7a9e1"
+    },
+    {
+      "path": "lookaround.py",
+      "bytes": 14621,
+      "sha256": "3340ce86d368d003a3ccc6dfe998e0ed7934bc56e8da222ea21a9df5fcc322ee"
+    },
+    {
+      "path": "macros.py",
+      "bytes": 4426,
+      "sha256": "a7a61b362ffb04bd1bc7dc019c55c0693e60616df9a75bafeb1e454e533beff8"
+    },
+    {
+      "path": "macros_parts/base.py",
+      "bytes": 54259,
+      "sha256": "c7daf6732c1e3e85aa41439d6f8fa65d868c7fc3f53248ec2b4fdf97e5e5195a"
+    },
+    {
+      "path": "macros_parts/build.py",
+      "bytes": 45224,
+      "sha256": "6c35d20a508e47da7bb307aea75366a8e6162f8c143dbad45709288635967d64"
+    },
+    {
+      "path": "macros_parts/cook.py",
+      "bytes": 54239,
+      "sha256": "9dd4a7f34a2b59b8f3efea9cf141d2063fb3c01840aab1127d3b0cd450438de2"
+    },
+    {
+      "path": "macros_parts/craft.py",
+      "bytes": 40675,
+      "sha256": "dd0b950f45187305681a052058f134405495fb77eabb6ededb4f2375435f2d78"
+    },
+    {
+      "path": "macros_parts/ground.py",
+      "bytes": 31030,
+      "sha256": "0ca2997319d173542b723ecb1417a34beb14dda45978e131b6e4f497875dc564"
+    },
+    {
+      "path": "macros_parts/shed.py",
+      "bytes": 65577,
+      "sha256": "97a0d8999b30256f8387fb73f6b901d4ace34b3106799ff47b1b865fd5a222e1"
+    },
+    {
+      "path": "macros_parts/stores.py",
+      "bytes": 39137,
+      "sha256": "c73e98b7b0543b36c50cfed2db02aacf188f6b2758b32675f6f757d6791c72f5"
+    },
+    {
+      "path": "macros_parts/travel.py",
+      "bytes": 99714,
+      "sha256": "293e97b69df4fdb9a53abbf4f0882c9feef3f1a6f123f8e8c53d34f16d5e6f6e"
+    },
+    {
+      "path": "manual/building.md",
+      "bytes": 20727,
+      "sha256": "f082cd5536fc61305583a5fcbad6daced13295b140eff7f8288873bd1214f0c8"
+    },
+    {
+      "path": "manual/bushes.md",
+      "bytes": 1924,
+      "sha256": "a75f85301b540033ce55130af958d02a6bdd1d0ce384a490530492e8e8a3aa22"
+    },
+    {
+      "path": "manual/charcoal.md",
+      "bytes": 9756,
+      "sha256": "9a2eddad89fbe3dca5845e3670cc4b05fdb39d0fdf9bee83de8c446a20e04490"
+    },
+    {
+      "path": "manual/chop.md",
+      "bytes": 3475,
+      "sha256": "d622ee8e971e3481bd3f179a7fd10d1ce34668933c1879d08d5e038e4cf57e75"
+    },
+    {
+      "path": "manual/commands.md",
+      "bytes": 4366,
+      "sha256": "1f0104b408a31eeb7d849428d387084d490dd03b96556965ae40b3527c25955b"
+    },
+    {
+      "path": "manual/copper.md",
+      "bytes": 5806,
+      "sha256": "b51a9a2ffbb7bc2044a2779d066d0ca8d585ca8e12e1210a932eb2cbbde251d1"
+    },
+    {
+      "path": "manual/deals.md",
+      "bytes": 4054,
+      "sha256": "0403e94e7465b8cfd3700e66f859f7aa7eb85a0f712221a6ebd32d195e718d05"
+    },
+    {
+      "path": "manual/descend.md",
+      "bytes": 3305,
+      "sha256": "dd9271f59386fa3ca0c4d95439dbe32e96c62cdc22d064406562db76ee657e2f"
+    },
+    {
+      "path": "manual/diary.md",
+      "bytes": 2360,
+      "sha256": "3988ae8e78c90d0a6e0138b7a9fe55ff0a33f66952ed2faa0610169a404e6cc4"
+    },
+    {
+      "path": "manual/doors.md",
+      "bytes": 3286,
+      "sha256": "e67b38823fde11276e70907dd4c6bb689d6bd1e3355e8f159c3efd290e36128d"
+    },
+    {
+      "path": "manual/eyes.md",
+      "bytes": 4446,
+      "sha256": "be54367337ec13c5c08ab028f969a533140fa399385c1babed5f6af90a954a84"
+    },
+    {
+      "path": "manual/fargather.md",
+      "bytes": 2117,
+      "sha256": "bb64644d67c259488a536e785cceef49fcfc0b7eb006464f023723ff7227c985"
+    },
+    {
+      "path": "manual/farm.md",
+      "bytes": 17410,
+      "sha256": "6686dac8ff6d0dae1f06cb0ff8bba6278e9fd2b4bd00a0fdc904ea135a0cdcfb"
+    },
+    {
+      "path": "manual/fire.md",
+      "bytes": 4925,
+      "sha256": "d7e8ac65de93b8094fc0296e7f70f5937c3c0a21b5a2059baff1bc6430ad47d4"
+    },
+    {
+      "path": "manual/fishing.md",
+      "bytes": 6471,
+      "sha256": "a055c3039146b99ce435c1b899052bac6883b2dd496ea7e2b4626eb8dd8b9de6"
+    },
+    {
+      "path": "manual/food.md",
+      "bytes": 16726,
+      "sha256": "ce03078a4715997460e0dd18b0b7ff789eb421c7fd43d3c623bd0ab32500ca85"
+    },
+    {
+      "path": "manual/health.md",
+      "bytes": 1371,
+      "sha256": "9fa7e2c497ade380c05b4d5e38dc97a023182bab70443b70638aa2d0425391e8"
+    },
+    {
+      "path": "manual/iron.md",
+      "bytes": 8246,
+      "sha256": "374730e70fc6f6c8b931507408604b4d1cae13028a158bdbbb042e52f618b21a"
+    },
+    {
+      "path": "manual/kitchen.md",
+      "bytes": 4062,
+      "sha256": "70ef6791dce211b680eedf4a7c0b9892837b393e9e1b403dd35f15fc83a39f83"
+    },
+    {
+      "path": "manual/leather.md",
+      "bytes": 2046,
+      "sha256": "054b883ae1f5316a6faf8ecc9dc713466484f651939139ff67e9f2acd442e532"
+    },
+    {
+      "path": "manual/level.md",
+      "bytes": 7019,
+      "sha256": "e2df31f550bb2c764eb6ff62a95edc96a51e86386dac0b481e0153db9e2bb3c0"
+    },
+    {
+      "path": "manual/map.md",
+      "bytes": 3599,
+      "sha256": "bcede12046e675420786994cd1f97a64537b73e9aaebbd6f9b7242fc2664478e"
+    },
+    {
+      "path": "manual/mine.md",
+      "bytes": 10852,
+      "sha256": "5f37d2b6a57db4ded9e165b2f06df7b110fec3ca1ba57be37b357710ff20cd60"
+    },
+    {
+      "path": "manual/orchard.md",
+      "bytes": 1837,
+      "sha256": "27a852aeaadf3ca3b6c1bccb468034f452042722457e226463a81e7afded30c2"
+    },
+    {
+      "path": "manual/ore.md",
+      "bytes": 9217,
+      "sha256": "1f189ced537561fa071b0942f9036c3e24ebda2b548ee55fbed11afd5e3968ea"
+    },
+    {
+      "path": "manual/pan.md",
+      "bytes": 3088,
+      "sha256": "3f2ca299fe147cf7bae49d4b1ff48e0560cecfb50eef7ee02154e36962990425"
+    },
+    {
+      "path": "manual/pits.md",
+      "bytes": 2400,
+      "sha256": "3a770dc902445dec3a7d66066f561c59b2e1372736c53e967d1262a3ef52088e"
+    },
+    {
+      "path": "manual/pottery.md",
+      "bytes": 13634,
+      "sha256": "909ee206d5fbba8c8e7f8ebc8173e76fcdc5277dac92f349226ed3e69901359f"
+    },
+    {
+      "path": "manual/recipes.md",
+      "bytes": 2178,
+      "sha256": "ebe1d66f0febade575db06efcb532cab99c36d3ecfe1be88ebfeb338f76d6978"
+    },
+    {
+      "path": "manual/reeds.md",
+      "bytes": 2856,
+      "sha256": "fb14a46bd75e461a66cf2bef73cd9bea232a771dcd79e4a58b61c28e99be9048"
+    },
+    {
+      "path": "manual/riding.md",
+      "bytes": 6648,
+      "sha256": "3ff1b988e4f58366728abb55918459951da66d6940177379e3af6f047718607d"
+    },
+    {
+      "path": "manual/roads.md",
+      "bytes": 3024,
+      "sha256": "838d811738be75aa85399d76410d44180d09de6622e9a8dca040c62377ab6773"
+    },
+    {
+      "path": "manual/routine.md",
+      "bytes": 5428,
+      "sha256": "9bf2b75d5fbfa354415d87756e89ccba054436f9dab26e7be70a6bfb10a39b18"
+    },
+    {
+      "path": "manual/social.md",
+      "bytes": 5194,
+      "sha256": "6be31d2d04d6457877aa4393dabf4403973601cb47996e7e838481898de1dcc5"
+    },
+    {
+      "path": "manual/speech.md",
+      "bytes": 7630,
+      "sha256": "00de25420fbeeaa77b64f275b2f4ad19a6a7c3a89e1fcb7abb4ab477c2a8d86f"
+    },
+    {
+      "path": "manual/stores.md",
+      "bytes": 22775,
+      "sha256": "56da441ef512aec5bb86d7d1eaca040b703a4c8acb0574d2cc3041d2db23c62d"
+    },
+    {
+      "path": "manual/tools.md",
+      "bytes": 3123,
+      "sha256": "e515c3a0e2c031fbdcad29109ba7b975df2de8cf10af475a109dd8fe925fbe3e"
+    },
+    {
+      "path": "manual/traders.md",
+      "bytes": 1238,
+      "sha256": "c3d4233a8af7b92917290ff07be7cc301a61760661db619a32c4d486cc7d66e3"
+    },
+    {
+      "path": "manual/travel.md",
+      "bytes": 2088,
+      "sha256": "3c746e4f3dba0fe2e046bafd999ff41c81953a356efc6bc6e8796bd53cfe3984"
+    },
+    {
+      "path": "manual/village.md",
+      "bytes": 5900,
+      "sha256": "7c6bf3203acea215b1d92e3211af9d6241ea8e51cf5cddd2699e33bd18558e52"
+    },
+    {
+      "path": "manual/walking.md",
+      "bytes": 3596,
+      "sha256": "a9096fd69603fe57d7363b6af73c7c072b6d21fa1d98f89f8a3e53bc8d4bb6ac"
+    },
+    {
+      "path": "manual/weapons.md",
+      "bytes": 12045,
+      "sha256": "1238ee12aa7f6121387d6fde24b1825e3ab7cea92181d8335d283096d6678c2d"
+    },
+    {
+      "path": "manual/wild.md",
+      "bytes": 5117,
+      "sha256": "d383f462ef14a2cd3feae8f887fdd73e8acbda7824eca267042002330054bdf7"
+    },
+    {
+      "path": "manual/workorder.md",
+      "bytes": 6376,
+      "sha256": "6ac9604714528e3e49d49ad356b312758f3e6b0de7c703515f1a83549257df88"
+    },
+    {
+      "path": "manual/workplaces.md",
+      "bytes": 2974,
+      "sha256": "20d8c13261a98f49d2e8bab73f32ccbe303aa5d164aed31f1624503d566a54a2"
+    },
+    {
+      "path": "manual/zones.md",
+      "bytes": 3079,
+      "sha256": "0d116071823a0e3d6677f31eb78d56bbede81d060e9675189748bfe609b532ff"
+    },
+    {
+      "path": "manual.py",
+      "bytes": 35763,
+      "sha256": "f1e3ed94b1062a1a36ee24eede1ab12d66d989a649ed9af71347b4535e0017c7"
+    },
+    {
+      "path": "materials.py",
+      "bytes": 16940,
+      "sha256": "687299dacb99073857fc53e49b7ca348941e838dbb19f69235658c942ea3ba61"
+    },
+    {
+      "path": "mealstock.py",
+      "bytes": 2129,
+      "sha256": "5f5d9b021d0b671465a4f1d025862819967de40141f3bd5cd74ea2b8f4cc1e08"
+    },
+    {
+      "path": "mechanical_orders.py",
+      "bytes": 21717,
+      "sha256": "f13d24313388f14034d9dc25a73c38e669ad11395e2dafcd2340a1dfb79c928a"
+    },
+    {
+      "path": "mechanical_preview.py",
+      "bytes": 13323,
+      "sha256": "d37b40791c961939c9a98c7405e8968b76e04489815eba0a3912364814c442af"
+    },
+    {
+      "path": "mechanical_queue.py",
+      "bytes": 4758,
+      "sha256": "8a71a9cb78a56dc2857ce02d52208051e54a216a34d5ed319a13af3e6b8b9ece"
+    },
+    {
+      "path": "memguard.py",
+      "bytes": 9007,
+      "sha256": "24278696d0e84b7e14c45a63f2e46dd72f0ffc0252dddedafa9588ef5f3092be"
+    },
+    {
+      "path": "memrules.py",
+      "bytes": 59863,
+      "sha256": "8ffd23af186de9d3a5d0cd0d1033f76b348ff7500bce6d2e53dd9b31fc21adb0"
+    },
+    {
+      "path": "merchant.py",
+      "bytes": 15693,
+      "sha256": "ed01668724038a00c431517b21cd007c060a584a9d61d29ac6ce065062a09b6c"
+    },
+    {
+      "path": "metro.py",
+      "bytes": 8826,
+      "sha256": "439280a70368315d12add84a91b58672f4e17fa2242c70b5adb7cbc4f4958335"
+    },
+    {
+      "path": "MIND.md",
+      "bytes": 31502,
+      "sha256": "385b103c22eee93edc3e7aa403b311cd79f8704969c9be8696ce4323f99687c5"
+    },
+    {
+      "path": "mind.py",
+      "bytes": 125735,
+      "sha256": "1e03c7304f4c5d6e7824f88f96ed5d45ec4b4f9375637d04257db4a0f9b45683"
+    },
+    {
+      "path": "mind_defs.json",
+      "bytes": 23990,
+      "sha256": "e8b19b768912f133ce876361edb4d95a142e0b78b7ab48ec450b28e44858e6fd"
+    },
+    {
+      "path": "mine.py",
+      "bytes": 4364,
+      "sha256": "bd67f7cab205c85c29399c9e3018c277a43654ed8a5c727032d935ab8cc3c8ab"
+    },
+    {
+      "path": "minebuilding.py",
+      "bytes": 2983,
+      "sha256": "dbbcbaf2b5a47b260ab92c1322120005b6da75c669e5d007aa85600584eb76d5"
+    },
+    {
+      "path": "minecover.py",
+      "bytes": 41985,
+      "sha256": "d2f3f413e8e3f6e833603d347949daacaf2e17936068b8128096957608d4bbb7"
+    },
+    {
+      "path": "minedevelop.py",
+      "bytes": 2856,
+      "sha256": "1c9e45af20ecaabc6549b9a360ebac84d189b9b3b939f4635294134df0842af7"
+    },
+    {
+      "path": "minemove.py",
+      "bytes": 11601,
+      "sha256": "6de8d9dc7d23e52261ff5b469971748acbdbcc15e12fd25ffcfcd7e0ea99e6f5"
+    },
+    {
+      "path": "mineral_names.json",
+      "bytes": 1831,
+      "sha256": "6c83100cae28ca7f412f9192970e7697df789084b5437f6871fe3dc9f89b7a0b"
+    },
+    {
+      "path": "minespiral.py",
+      "bytes": 53392,
+      "sha256": "656c072c09128812d0a20f883fab751413787f145dec3ce34de32c9ded715d28"
+    },
+    {
+      "path": "minesurvey.py",
+      "bytes": 39656,
+      "sha256": "c87b63b87432ebe37c73bf731a2c4909397e58ba4eca9cce764d52f1b2ae43bd"
+    },
+    {
+      "path": "minevillage.py",
+      "bytes": 9545,
+      "sha256": "81ad1e9c728b1e0ea91af5d59a19bef5d6958c2fd8a4c2c432988298d5051e68"
+    },
+    {
+      "path": "minevisit.py",
+      "bytes": 4179,
+      "sha256": "d2af1909df52a5fb1842e6e68f7d25c78b1c4edf673a438c0adde9b5f311f989"
+    },
+    {
+      "path": "minework.py",
+      "bytes": 37497,
+      "sha256": "b9bd8b9daa8a60fdc32cd5a9900b489a82b73bcb5ecd02bbc19ed7f63b844b03"
+    },
+    {
+      "path": "modinfo.json",
+      "bytes": 980,
+      "sha256": "91124f434be493812c73f22b37865c074e0fa9871e370c3120b9072f149b9f7f"
+    },
+    {
+      "path": "modwords.py",
+      "bytes": 43931,
+      "sha256": "c0fea851a0155e2f8deddb25009288410ddc64c535c6aa4a44ee45c0fe76e530"
+    },
+    {
+      "path": "mounts.py",
+      "bytes": 12075,
+      "sha256": "5989e2fdc54b0edfc02aa80d320ff95f8701351f83267bdeedc581c458a4d700"
+    },
+    {
+      "path": "namedbuildings.py",
+      "bytes": 1592,
+      "sha256": "362eccf0a824da45c052f9f3ef73d7aa71d9cb06baa2f200aab118245f554525"
+    },
+    {
+      "path": "native/claudebot-world.dll",
+      "bytes": 17920,
+      "sha256": "d5254e8a94abe87c71dfe46e07f28597fe7fec5d65db8e419c8576ca5e4a2d43"
+    },
+    {
+      "path": "naves.py",
+      "bytes": 20525,
+      "sha256": "bb1349fabe27700eca9d8c6fd9ac4f60664d0bb38c2da911f5ba1456380955ef"
+    },
+    {
+      "path": "nightwatch.py",
+      "bytes": 11664,
+      "sha256": "66bca12913f5aa9eeae8127f98d3589cae48d5d26395b4669e61b7686e12f2ba"
+    },
+    {
+      "path": "occupation.py",
+      "bytes": 3827,
+      "sha256": "ecf59ed1e3d7186e34b42000562dc5523bb1b83b5fc5a63c5513054ccac5146c"
+    },
+    {
+      "path": "occupation_parts/command.py",
+      "bytes": 73156,
+      "sha256": "452a705e051d2d0ff877791884104b72550d42c8f7a0e1a6dc9185744bbbb8e8"
+    },
+    {
+      "path": "occupation_parts/deeds.py",
+      "bytes": 43115,
+      "sha256": "c79b1843778ec139a87cefe97681030787a199aec603f48cd104d80edd2b5d74"
+    },
+    {
+      "path": "occupation_parts/finish.py",
+      "bytes": 26372,
+      "sha256": "92c7bce3b9d4fe810852569f9ad22290001b338e8c0c4fdcf2a45100bbff259b"
+    },
+    {
+      "path": "occupation_parts/kinds.py",
+      "bytes": 54288,
+      "sha256": "e72879d9565affc4014abb536b3565ffe793bb6353616fe400c43e6941aed4f4"
+    },
+    {
+      "path": "occupation_parts/stores.py",
+      "bytes": 52013,
+      "sha256": "59b3561e08a8f8ed576b62b3bfc6e720a3fdf97052cf3bd6f7c292e92e52e125"
+    },
+    {
+      "path": "occupation_parts/walking.py",
+      "bytes": 56764,
+      "sha256": "c40e2cf10609c5a95dafb7ae556cebd5b33d470a7bb5fadf4917522254ff9430"
+    },
+    {
+      "path": "opinions.py",
+      "bytes": 17362,
+      "sha256": "b3ff5087cc670cf85038b6e3a9412534f05d420aa266dd2284a559b21d4d03a1"
+    },
+    {
+      "path": "orchardwork.py",
+      "bytes": 30663,
+      "sha256": "8d3a3dd2a1cb61d88e01057d6a180159a608096ae3e7c8068d701330ed20136d"
+    },
+    {
+      "path": "ORDERS.md",
+      "bytes": 179656,
+      "sha256": "36fe3bcb3b2c5c07fbaff4bfdc24d2aae89c2f4cecc87247b361442336a62693"
+    },
+    {
+      "path": "oredeep.py",
+      "bytes": 55507,
+      "sha256": "fbb27cfe6c3ddd400082ef996e304de621a5e55f9be18d7d6f89ae56bb1fb97d"
+    },
+    {
+      "path": "OVERSEER.md",
+      "bytes": 15650,
+      "sha256": "c7500c4c56839ad16fcd836b3c83e423bfe1da894aa94b9cd8d43e7508dda302"
+    },
+    {
+      "path": "overseer.py",
+      "bytes": 121099,
+      "sha256": "fcfa88242210f81e24ac89d8a20c28a0cbd7b8c93728a17edc63c591aec12248"
+    },
+    {
+      "path": "overseer_act.py",
+      "bytes": 9374,
+      "sha256": "d4c2c758bcf64a700d135fd0d708602c0a4b9b91c546963c8cf8610fd3399416"
+    },
+    {
+      "path": "ownership.py",
+      "bytes": 27832,
+      "sha256": "d49b7026bce42a08441cf04a6dac2bd66c9ed92e16e6dc8974d7bdc40670c70d"
+    },
+    {
+      "path": "parked.py",
+      "bytes": 23394,
+      "sha256": "2808dd936c3c859feb0407e671724279838bef8a6289ef809efc58746bc9834c"
+    },
+    {
+      "path": "passledger.py",
+      "bytes": 17553,
+      "sha256": "b51bbb11b1216bf89b30b1f1a5f610ac07ba9546b1f448df1daa2ee0071574a3"
+    },
+    {
+      "path": "pathreserve.py",
+      "bytes": 2833,
+      "sha256": "931279adb9780e4f50b7c3c897422bb1737823ca444c823ccf1607b8e46250fc"
+    },
+    {
+      "path": "permadeath.py",
+      "bytes": 8843,
+      "sha256": "89cd75719931c73e54516e35afb2b4c9e9c9c6f6e95a19124d85be70b9e044c8"
+    },
+    {
+      "path": "persona_gen.py",
+      "bytes": 7084,
+      "sha256": "1ec8fc1f900660704a162541742394e8108b5d38ad40099a4be34faa5be03d0b"
+    },
+    {
+      "path": "places.py",
+      "bytes": 4575,
+      "sha256": "ea1b66d2e1f9421cd1409f48d5f6c2ef2d3beead3743a0ce7802de1c95970620"
+    },
+    {
+      "path": "plandoor.py",
+      "bytes": 645,
+      "sha256": "d7c4eb6540ba0e94b135aa9d7bf222e41f0aa639dd34956b3a4987c58378c97b"
+    },
+    {
+      "path": "planfetch.py",
+      "bytes": 6701,
+      "sha256": "5c34d97d2663e4b30d1cf16b21cccc9d42296b6f141b1172b2a2f7932259fe32"
+    },
+    {
+      "path": "planroom.py",
+      "bytes": 8815,
+      "sha256": "1590b7c9bdac862a445343ec9cfe52c0ea89333b17d9233358416a688d1e34c1"
+    },
+    {
+      "path": "planstall.py",
+      "bytes": 20749,
+      "sha256": "7065f32b400557757a6304ee4be7244e5b122e9a4844767d904dfe3f83dceecc"
+    },
+    {
+      "path": "planstock.py",
+      "bytes": 4326,
+      "sha256": "c1bee31b898635b5943d0a0760f5d2ce387b3aa67081d7870b475880753dfd45"
+    },
+    {
+      "path": "plantwork.py",
+      "bytes": 9769,
+      "sha256": "46d84fc51ec10427da3fc878bf58721b78555b74c90df5cf51e46fe3ba864762"
+    },
+    {
+      "path": "playermode.py",
+      "bytes": 13793,
+      "sha256": "a53eacf434ccc27d241f5719e4f2e73445fd2a0de6ea8dd069990a0423ac3987"
+    },
+    {
+      "path": "plotfence.py",
+      "bytes": 9354,
+      "sha256": "23e204ea271ccc22345db582d5028554b84e73ef8174253da6665083ce810e3b"
+    },
+    {
+      "path": "poimemory.py",
+      "bytes": 7097,
+      "sha256": "e13a49124951612f6974b6ac0bc274a7ea0ce2cfd3b6ef0cb5c880bd497f7fcf"
+    },
+    {
+      "path": "poison.py",
+      "bytes": 1715,
+      "sha256": "95749d1688bd2067e395c2831d4d5fdf4e84ad7457ae652c5795fd3c811eccd1"
+    },
+    {
+      "path": "potfood.py",
+      "bytes": 7291,
+      "sha256": "1e9e04eeff898d9b942b41675b927804f116b46d34f79967099fe58a492e028c"
+    },
+    {
+      "path": "presence.py",
+      "bytes": 7179,
+      "sha256": "7fee177c0993fc8e37e26400bced84586ee023cfe83f2da6f8f22c2fb7b536c8"
+    },
+    {
+      "path": "preserving.py",
+      "bytes": 11267,
+      "sha256": "bd5ff9969a4a32cc49c55ac3ff34b731dd3d5de60ea1368f86604c65737a2240"
+    },
+    {
+      "path": "pricelist.py",
+      "bytes": 50427,
+      "sha256": "cc69527685ec4c87b76fd3c4c005c266fe88a081a7cdbd06ca51ed30c7c48fcc"
+    },
+    {
+      "path": "problems.md",
+      "bytes": 30180,
+      "sha256": "41df09581d5bfd7b7ebfaae06636aa52d3021f489e3190c4d1f45b282d2cd3fd"
+    },
+    {
+      "path": "problems.py",
+      "bytes": 10977,
+      "sha256": "eb17115836884779176fc5c962359c56b429ca98b936331cd90c82ceb0304693"
+    },
+    {
+      "path": "production.py",
+      "bytes": 10779,
+      "sha256": "d47f2b4104326a4d2981439707ce8a78a393dc417c2933b560b368ffc9546d8c"
+    },
+    {
+      "path": "prospector.py",
+      "bytes": 55334,
+      "sha256": "3992b47fc8fce91c0c8327a676864126e9bbe97ac6c83534876bdc94ec427429"
+    },
+    {
+      "path": "prospectwork.py",
+      "bytes": 9574,
+      "sha256": "cbb52f5c3cb7bdfe05099ead1a000b1b1a7ec2affc4f4967ff0ac7a77ee0d7f7"
+    },
+    {
+      "path": "quarryplace.py",
+      "bytes": 1304,
+      "sha256": "00284ad0b4ce8c1f8c68bebf88f8b7583b5ed283a31be30aea4d4968d1c857e5"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6852,
+      "sha256": "d815d68239c0be7f58463fed959b0806eee929e1e9eadb564f8f8fa25b78a003"
+    },
+    {
+      "path": "recipebook.py",
+      "bytes": 33290,
+      "sha256": "39352152c4827991b0c46afd1244910d9d9a2c9c21cf91b9a3b17f6702c6a38d"
+    },
+    {
+      "path": "reedplant.py",
+      "bytes": 1679,
+      "sha256": "e924ff0b085878a48ce8b69a8e7d747ca5768673bb472144ae92c4b58ca8f5eb"
+    },
+    {
+      "path": "reedsite.py",
+      "bytes": 4069,
+      "sha256": "de93c10fa26e29c5d317b64e810c23d9f7d3f90d03b6f2defed7f3d506f1ceb9"
+    },
+    {
+      "path": "reedwork.py",
+      "bytes": 9766,
+      "sha256": "5aa48442bda93ee80d6fb22612e3b16a9cfacabd27e044e8227fa26266f070a3"
+    },
+    {
+      "path": "relayout.py",
+      "bytes": 17573,
+      "sha256": "db5edc47e4c5507d03dad439fbcb3eb6fcb20c4232e752527e0f148652e2b59f"
+    },
+    {
+      "path": "relhint.py",
+      "bytes": 21404,
+      "sha256": "5d408c40477beb9d6d7b8380eb6c2cc163d6791024bd8e74da6ebeb6cf25f536"
+    },
+    {
+      "path": "reserve.py",
+      "bytes": 4529,
+      "sha256": "667364c379b7e7d429e9e88998b5247f0cf3ac6707f9d56a5b92ff326fb0523d"
+    },
+    {
+      "path": "resident_tasks.py",
+      "bytes": 2664,
+      "sha256": "53e426b67ff804a146233b2f41d7fee14284b356204602e0ebc22377cb935ea0"
+    },
+    {
+      "path": "ridge.py",
+      "bytes": 12167,
+      "sha256": "94bdde64028f5c3e89f3cb715f64b87f134f5856863e07b7cc515cf27ed98ec4"
+    },
+    {
+      "path": "ripebush.py",
+      "bytes": 4694,
+      "sha256": "fb60008f711080b45c47fa59a5f547e53941263fef6d6b92ec7747043ed929bc"
+    },
+    {
+      "path": "roadcarry.py",
+      "bytes": 11346,
+      "sha256": "ffd34470bc888c34fb4abaf1c4d5016acc049da57b9268ad35dbff667fa9610e"
+    },
+    {
+      "path": "roadplan.py",
+      "bytes": 65424,
+      "sha256": "a49e7bb123a25a2adf56a575a53898200e62a79b951ae485edb5ca54cbcc765f"
+    },
+    {
+      "path": "roads.py",
+      "bytes": 8749,
+      "sha256": "2996a519533dd25c7d9577c0e9e8a247ef3e34728e6cd1ad0701183f758d1372"
+    },
+    {
+      "path": "roadwork.py",
+      "bytes": 16283,
+      "sha256": "01c7c2b7600624a97553589160a4265dd64c712569b2ac918b1f2f1315a55690"
+    },
+    {
+      "path": "roofbill.py",
+      "bytes": 4503,
+      "sha256": "30db3ae68798455c0bdee21dbd411209aabe208d70149f2af6ca66030d5d8f57"
+    },
+    {
+      "path": "routes.py",
+      "bytes": 12544,
+      "sha256": "b13d02263c8d91c4208b9896ae4469abf0b899cb96d15b8508da6a0f462ce951"
+    },
+    {
+      "path": "routine.py",
+      "bytes": 77665,
+      "sha256": "089531a41055283620a2bce55d141765732a049a064c69e1959d5b059afe58c5"
+    },
+    {
+      "path": "routine_parts/building.py",
+      "bytes": 116689,
+      "sha256": "7e42a6e6ae46102d2ccc4259ee9e3d3aa1d271db0f58eb1ecdfdc0a7945d1f4b"
+    },
+    {
+      "path": "routine_parts/cli.py",
+      "bytes": 14475,
+      "sha256": "db7f6e97db5ea2f26c2e6886518d5bc1f0a3f54bb23cf9c4e62663cefb0b5e23"
+    },
+    {
+      "path": "routine_parts/core.py",
+      "bytes": 83299,
+      "sha256": "2b87ea721889dc5d392c46570a35189865edb923d9489f852cc4b8e8cb9be1c0"
+    },
+    {
+      "path": "routine_parts/gather.py",
+      "bytes": 64280,
+      "sha256": "159350fc3c89952858f0236d0748d9e02bb811cd447da06e718d5dc6e8ed026c"
+    },
+    {
+      "path": "routine_parts/household.py",
+      "bytes": 129388,
+      "sha256": "b79a28db20bc011fcaa0f51575554d5f8724537d1086e5531b1d737b8c307f99"
+    },
+    {
+      "path": "routine_parts/hut.py",
+      "bytes": 111979,
+      "sha256": "43923c53f506de648c9972cbb14b97aee072f69927cde50ac1aa2ed0a671bbf0"
+    },
+    {
+      "path": "routine_parts/kiln.py",
+      "bytes": 49006,
+      "sha256": "66cc7d0aa5af17ff098adec290c4e1486765159afac0f86470452f5f2b3519d4"
+    },
+    {
+      "path": "routine_parts/metal.py",
+      "bytes": 99137,
+      "sha256": "7576687413269a157ce3dacdf489d22f11e9759ff3810818ca3e14de9268148f"
+    },
+    {
+      "path": "routine_parts/needs.py",
+      "bytes": 59355,
+      "sha256": "1959ad1e03296d2fa6c397a92bde7bd49ba3794103c8ccdf917a84db50828cea"
+    },
+    {
+      "path": "routine_parts/pens.py",
+      "bytes": 73140,
+      "sha256": "f57dc9ebf3d61dbfe9b8fe72902f7c430a9d7a7c0ec3cb3b0212811386072084"
+    },
+    {
+      "path": "sales.py",
+      "bytes": 1394,
+      "sha256": "b17148bb9aac36f48c740ed36ee387f02279f87874db4d8038d978fa4df7b0ba"
+    },
+    {
+      "path": "scene.py",
+      "bytes": 124579,
+      "sha256": "01d7ec763e88521a59df7f7b150dd7e38c41a76ebbf9c7d7eba648b81809d3fc"
+    },
+    {
+      "path": "seedwork.py",
+      "bytes": 22172,
+      "sha256": "2ffbe41c63e714b9b3e7156e82b88df8c66d0e85a92fd469909f0a74eac44297"
+    },
+    {
+      "path": "seewords.py",
+      "bytes": 36856,
+      "sha256": "57304247b9d6b51351434ce378a6e862c1b115a78e37633978356bd6765a653f"
+    },
+    {
+      "path": "service.py",
+      "bytes": 31668,
+      "sha256": "3468f691dda95bada9a923a2dec019fb9085a6f15d22516a334167ab767fae2f"
+    },
+    {
+      "path": "servicework.py",
+      "bytes": 13643,
+      "sha256": "f0992c3abc33946eb7bad4144ff825dc2345e20b857a13576bf84ae35a6ded7a"
+    },
+    {
+      "path": "signwork.py",
+      "bytes": 12990,
+      "sha256": "a278b43999d31e6e503aed726d79894911ba2fadd98628ba79551ee115d2e414"
+    },
+    {
+      "path": "siteobserve.py",
+      "bytes": 4214,
+      "sha256": "742da13a21cb0e39109f3559563e5080175c8647558463e929c8c26902ac0ec6"
+    },
+    {
+      "path": "sitework.py",
+      "bytes": 19548,
+      "sha256": "ff92e5fe200ce810647b3e8fc21cd62f6e8aa0b60738bbc4fe99e5a345b589ab"
+    },
+    {
+      "path": "skillsignal.py",
+      "bytes": 6893,
+      "sha256": "f2196e26c0e18dd984a2814a05222ae4ec1cec720e11814342c9d655f731cc81"
+    },
+    {
+      "path": "skilltree.py",
+      "bytes": 99386,
+      "sha256": "acf688a208b52cb9c29c910883015fdc405d9992f3cc17a3ab5771c8d861df4f"
+    },
+    {
+      "path": "smeltwork.py",
+      "bytes": 3363,
+      "sha256": "0be38e6c28bf78bf0cfb791282abbabf301f6828e1bd23a2ca51599d8fa5afbf"
+    },
+    {
+      "path": "smithwork.py",
+      "bytes": 11811,
+      "sha256": "3902ea965bb21891a46cb8049beace5be2005ed00bbb2ebccc890a2e85b65104"
+    },
+    {
+      "path": "social.py",
+      "bytes": 28497,
+      "sha256": "d148c1a3fe55d3e7156a94de45fe52ff6b5390bd4e40404b53f0219ce2923ffc"
+    },
+    {
+      "path": "soilpit.py",
+      "bytes": 7337,
+      "sha256": "e976ee4936f6ec79ca69195224b96dd74bf660cf4d613fb99ede559c3026c9cf"
+    },
+    {
+      "path": "SOUL.md",
+      "bytes": 42734,
+      "sha256": "ccd9306938f338457f743ffb0da48d94f6433da01e5d4d10dd4f72103a85f2e8"
+    },
+    {
+      "path": "soul.py",
+      "bytes": 12875,
+      "sha256": "7f5d4fb4235907bb6e85ee9136e745a4b0246078c53648ee6fb20dc4afe28022"
+    },
+    {
+      "path": "soulmem.py",
+      "bytes": 37966,
+      "sha256": "c3f659426adfc911c299258c244e11be16ac638eb98df8f53d72f7480273bd6d"
+    },
+    {
+      "path": "soulnotes.py",
+      "bytes": 1315,
+      "sha256": "92767330eaac3246bd80edc6ad06283e88b80e3c1d071d12bbe3bae60306c3b8"
+    },
+    {
+      "path": "speechcheck.py",
+      "bytes": 141262,
+      "sha256": "ee9b3b19346ec2fb45d672c485ac18953e278ef8b60f300180ffbe205e7cb0c0"
+    },
+    {
+      "path": "speechtruth.py",
+      "bytes": 25898,
+      "sha256": "09c407494850facbf51a000c87deebc507dddf1c6166a92f9ef8b2142917bd8f"
+    },
+    {
+      "path": "src/AdminLink.cs",
+      "bytes": 60235,
+      "sha256": "045fc5e00a66c75cae5932d0d04906267fc3352feb2b0b9b07cc20510736d352"
+    },
+    {
+      "path": "src/AnimalCare.cs",
+      "bytes": 11930,
+      "sha256": "cf9bc271dd96f542596b575c54928d18571844189e8002b6480b1b5b93107b69"
+    },
+    {
+      "path": "src/AnvilWork.cs",
+      "bytes": 35586,
+      "sha256": "6171a0a542378f016ee6dc8b2cf86723e340a8ad1b0142b4d362987c1af8ecad"
+    },
+    {
+      "path": "src/AsPlayer.cs",
+      "bytes": 6251,
+      "sha256": "4a1a7b30ab0c136d36d1e7217efc3b4bb153424edac94fd9456649b23a022eeb"
+    },
+    {
+      "path": "src/Baking.cs",
+      "bytes": 49295,
+      "sha256": "440fc435d153c9ee23d7c46764f30319836395f9c35fd113b709a95bed14fdd9"
+    },
+    {
+      "path": "src/Barrels.cs",
+      "bytes": 12789,
+      "sha256": "a95df6383c7fa91d53c52fe46988b8130b8ac05464ffbf96634f576103619fb2"
+    },
+    {
+      "path": "src/Beasts.cs",
+      "bytes": 24902,
+      "sha256": "aa472a4dcdfa3458c6fd29971682f34155bdc56e25f55b5342977de5db04ee05"
+    },
+    {
+      "path": "src/Body.cs",
+      "bytes": 40814,
+      "sha256": "260ed3e03117e5f29d413e6341de639c19412fc1dd0ea62eafff2b0cc8f8300d"
+    },
+    {
+      "path": "src/BotMap.cs",
+      "bytes": 17651,
+      "sha256": "41e4da180498f4eea827645d421ff09ed7bbc3fb8dfef6703a1430f69b38c384"
+    },
+    {
+      "path": "src/BreakGuard.cs",
+      "bytes": 36987,
+      "sha256": "be71a4c19de6854d56a419da022098e0e52044c3c2fe41463e5623790eda62cf"
+    },
+    {
+      "path": "src/Buildings.cs",
+      "bytes": 21042,
+      "sha256": "cf9ad736ba67cdcb7610a41f59386cec4e7b265ed3a9cfba762db0e930cc8a3c"
+    },
+    {
+      "path": "src/Bushes.cs",
+      "bytes": 68059,
+      "sha256": "3e64f0083881545d78447eca6a24305e25d79942209319dbb25d49ce67878e3f"
+    },
+    {
+      "path": "src/Calcining.cs",
+      "bytes": 14808,
+      "sha256": "83cdef0ce50ecf86bc3150811f18f479e382e4d64f4b312a11f89e9597daa3fc"
+    },
+    {
+      "path": "src/CellarStores.cs",
+      "bytes": 5469,
+      "sha256": "09fa1ec3ad7c244a1c0c7acf514331cec87af2298c0270879007b8970f292c80"
+    },
+    {
+      "path": "src/Census.cs",
+      "bytes": 36815,
+      "sha256": "5f914f8b92acef6ff73376fa1d59d050338e3a5623529505f7c746e5f3701a50"
+    },
+    {
+      "path": "src/CensusObjects.cs",
+      "bytes": 9242,
+      "sha256": "f8f39dae64c8f5d41359f52fadcf3df848df14dc96ebd526b84f9366669a9855"
+    },
+    {
+      "path": "src/CensusPlaces.cs",
+      "bytes": 3160,
+      "sha256": "6323fed50c7cd8e2453939d774143963f5957776dee78dac32838fdb32ab4b82"
+    },
+    {
+      "path": "src/Charcoal.cs",
+      "bytes": 23056,
+      "sha256": "a33c0fc37a9d958813abc08dba2ef6a1d94188f2df9a817dee4cec9e9e86210e"
+    },
+    {
+      "path": "src/ChatMemory.cs",
+      "bytes": 3934,
+      "sha256": "e251e35e0650e0984a5d42e6313d82c32f4bbf2cc4ad97c0a94beff9b615c8c4"
+    },
+    {
+      "path": "src/Chisel.cs",
+      "bytes": 19095,
+      "sha256": "5b42633e09a120b05632487dad7afec4100c7cfe7c9c24f19bc30111a22b04f0"
+    },
+    {
+      "path": "src/ClaudeBot.cs",
+      "bytes": 64675,
+      "sha256": "c17b1cb26a01ba1a641d55c4033e7320575f02fc0dc9ba00fd370cb261f42ecb"
+    },
+    {
+      "path": "src/ClaudeBuilder.cs",
+      "bytes": 37035,
+      "sha256": "2aefefce166e0ab76dd4922035e80f059d69f4564d047e894f9230406d976b35"
+    },
+    {
+      "path": "src/Clay.cs",
+      "bytes": 106835,
+      "sha256": "6d391a0ff59fc42d87934228f52088a32eefdbe943175d65e17a65e8ed80d4d8"
+    },
+    {
+      "path": "src/Combat.cs",
+      "bytes": 28815,
+      "sha256": "093610610c9ae126222bff01ac567038f9c7e42e4cb63d7f8feb4d2055d95fa7"
+    },
+    {
+      "path": "src/CombatField.cs",
+      "bytes": 14165,
+      "sha256": "086c7e30e99bd170fab2cbf5c6c090b238f795dd620ea00d506775092d6ec709"
+    },
+    {
+      "path": "src/CombatMath.cs",
+      "bytes": 12833,
+      "sha256": "d4cf83797275dcf97974c9443394905e7285d4cdff5c51fad93a6b41d5063bb8"
+    },
+    {
+      "path": "src/CombatRanged.cs",
+      "bytes": 9063,
+      "sha256": "b8eb5689dbf75d5281216d5ff6a316c5f275ac9ec396fd47737736242b1f975a"
+    },
+    {
+      "path": "src/CombatSafety.cs",
+      "bytes": 10750,
+      "sha256": "3af617d34f86670f1c109a192610af838f40d77a89e077edb77009abc242c9e0"
+    },
+    {
+      "path": "src/CombatSkill.cs",
+      "bytes": 7757,
+      "sha256": "ee65084f8930b7597ddd49189ee8a04b6140ea8f57e7ed77068af4647ae53e28"
+    },
+    {
+      "path": "src/CombatTeam.cs",
+      "bytes": 11485,
+      "sha256": "bab74a7b57c488b7c4aa29f5fb87bd8f37fecee955bb39f1052378fc3826d414"
+    },
+    {
+      "path": "src/CombatTerrain.cs",
+      "bytes": 9138,
+      "sha256": "57cfe0ef69f330b3134742cf2207c4a754da5ab4f66c136b5e37db278cc0457a"
+    },
+    {
+      "path": "src/CombatThreat.cs",
+      "bytes": 8392,
+      "sha256": "6cb4ea9649644613340a75e811531e179970f034e404f9bfc460fbef68648f96"
+    },
+    {
+      "path": "src/CombatWeapons.cs",
+      "bytes": 6407,
+      "sha256": "ebed70fe150117e177bbe2c5c3c22a5187797f40f8c42186dcf5baaeda5c870b"
+    },
+    {
+      "path": "src/Cooking.cs",
+      "bytes": 99022,
+      "sha256": "d6bfe770c5bc25c3c7a174e041ecd13ea9f5bd2ed224f79d97f9b5d66f8079ee"
+    },
+    {
+      "path": "src/Costs.cs",
+      "bytes": 16746,
+      "sha256": "bde280511b2f8910a3be9b1850819cf1ea8f5412db8fe301918e1dc941d12b69"
+    },
+    {
+      "path": "src/Crocks.cs",
+      "bytes": 15149,
+      "sha256": "7ac728b6f086ede2935c7a07d93d3ae417114942f470738b4f0071077dfac05a"
+    },
+    {
+      "path": "src/Dairy.cs",
+      "bytes": 12939,
+      "sha256": "9910dece99dcdb02d827caa72243542818055ade0915aa0a6e149fe193cc7ed1"
+    },
+    {
+      "path": "src/Daub.cs",
+      "bytes": 6574,
+      "sha256": "36c080d4c9de73655baf712319042ee61f7b1743b4a66d6bacc6bc478275cfa6"
+    },
+    {
+      "path": "src/Deals.cs",
+      "bytes": 45372,
+      "sha256": "14a30d1003ae1b5356310d31220f6a302d33ee1b7c6eb6354c7d4f9088191d3a"
+    },
+    {
+      "path": "src/Decor.cs",
+      "bytes": 9337,
+      "sha256": "c658a2b0262815c76c16a447fe50cae4cc7f1dc804939f9546507658a22b5d88"
+    },
+    {
+      "path": "src/DeepPit.cs",
+      "bytes": 24219,
+      "sha256": "3c5b36c5d2c835e891afd65cdb70bdec416d7cbe382efd2797b526eebac849ea"
+    },
+    {
+      "path": "src/Defense.cs",
+      "bytes": 62994,
+      "sha256": "fb05d313937db2fffbc6554e35186aab611487a359c084880f586edb9d543bb6"
+    },
+    {
+      "path": "src/Descend.cs",
+      "bytes": 33141,
+      "sha256": "1f370a25bdcf08451f9773f313a3082f74a68a132c838bb9fe789b03310d3a6a"
+    },
+    {
+      "path": "src/Digging.cs",
+      "bytes": 51012,
+      "sha256": "b3611d959f5e45f341a2ce35663074c5b400bfe749d658edcbc7d8506b3c034f"
+    },
+    {
+      "path": "src/DoorBed.cs",
+      "bytes": 28652,
+      "sha256": "a309f95bb41a37cbe5abb7afd3a044ae1a615f142df2571f3f961583babe545e"
+    },
+    {
+      "path": "src/DoorDebt.cs",
+      "bytes": 16419,
+      "sha256": "80bb4be9ff54222c5beb7321b36883c1a0f705264ded4e9e83403b161c77e40a"
+    },
+    {
+      "path": "src/Doors.cs",
+      "bytes": 81033,
+      "sha256": "36d6c84cf361b55fba31990c71009149f98399cc62f6aea24a2b7be7d6fc8c74"
+    },
+    {
+      "path": "src/EnemyProjectiles.cs",
+      "bytes": 5056,
+      "sha256": "9aa137d604da693a866a7788d5ad9be3da99019a397e267f97c1b6914569e17a"
+    },
+    {
+      "path": "src/Eyes.cs",
+      "bytes": 43868,
+      "sha256": "2c9355607fb0c715003305b5846e43da0b1ccbca0f9bf33020233d0b47a55f51"
+    },
+    {
+      "path": "src/Farming.cs",
+      "bytes": 41814,
+      "sha256": "ff9c95932e1351eb95f4256cd610d3bab048c536e119b066cd339e46fba6986d"
+    },
+    {
+      "path": "src/Feeding.cs",
+      "bytes": 58552,
+      "sha256": "677ffcce88bc2b42780f69aacc367a8832b57a3c01146e9818408f1b9e457c20"
+    },
+    {
+      "path": "src/Fieldwork.cs",
+      "bytes": 46601,
+      "sha256": "b21ba0537485da21690cef06e277c3bd76b1b42ee33298f4f2652588c7701140"
+    },
+    {
+      "path": "src/FireOut.cs",
+      "bytes": 8227,
+      "sha256": "e73c37a6ed347318ac3ac73ea4a3f508f87cc4307342f787ec9cf3d48ab6c50f"
+    },
+    {
+      "path": "src/Fishing.cs",
+      "bytes": 54114,
+      "sha256": "02b224f49a8b02e1e64d721479c3df3930027c44144592bd94d5e7d669441e83"
+    },
+    {
+      "path": "src/FolderWatch.cs",
+      "bytes": 10278,
+      "sha256": "e54cac7359247213ae2da4e79e19695d34399f06c9643bf77e53c081ded479c9"
+    },
+    {
+      "path": "src/FoodReserve.cs",
+      "bytes": 4613,
+      "sha256": "115f39ab0e1157532681e32cd9765124e330c35a2fe0a7265b824dfbebc49fbe"
+    },
+    {
+      "path": "src/Forage.cs",
+      "bytes": 19740,
+      "sha256": "301b3c037116ed2dc4a52964dea4a04bcc8004d6fd713185abb5bf0615ba6e3d"
+    },
+    {
+      "path": "src/Forestry.cs",
+      "bytes": 33194,
+      "sha256": "11f4898082329672fc1fbed589f740ec906a9b1b86e9d8f67bfab7f7f466e043"
+    },
+    {
+      "path": "src/ForestWork.cs",
+      "bytes": 22323,
+      "sha256": "c9a4289093fc244922be362f3f83d79ac98fa6bfc93efa43d8e642049a6eab52"
+    },
+    {
+      "path": "src/Gathering.cs",
+      "bytes": 3626,
+      "sha256": "0f1843918d85502ae970e3c73bb93ef063f274ce065cf09571d7db541716f340"
+    },
+    {
+      "path": "src/GroundWork.cs",
+      "bytes": 12607,
+      "sha256": "e7a9f51846e493e98d9221707af5943ad34c071168151fbc72a255c61e6bd64f"
+    },
+    {
+      "path": "src/Household.cs",
+      "bytes": 34520,
+      "sha256": "5e158fc6eef4efd27ab74ef25962510c8cdef45b3100b2fc57c6ee2e5374f698"
+    },
+    {
+      "path": "src/Housing.cs",
+      "bytes": 19831,
+      "sha256": "b4d8de4271b5a35fec55fa02f79263c634f1ebb9215c77940e96bd48b77af791"
+    },
+    {
+      "path": "src/Hunger.cs",
+      "bytes": 32681,
+      "sha256": "b21f5c0e47b9c0aebedc61eaea60af306a495e9b40a42d8f9b96d4cf670694e5"
+    },
+    {
+      "path": "src/Hunting.cs",
+      "bytes": 40154,
+      "sha256": "c12d7d72556f7adbe9d5c29c78119a025f0110d05eca2a062c3eace935efdfe2"
+    },
+    {
+      "path": "src/Idle.cs",
+      "bytes": 11487,
+      "sha256": "19af5f18695f40ed5fbd6690950b127acfc79a25b171f37a7d871f5b14a96433"
+    },
+    {
+      "path": "src/Infra.cs",
+      "bytes": 39606,
+      "sha256": "96c33d91a69228a991e17022a65bd67d69680e7b87363a4338c690a6f3f97508"
+    },
+    {
+      "path": "src/Ironworks.cs",
+      "bytes": 89680,
+      "sha256": "834693d974d62f00ac3ed1654a2689e4334c262e54e32deae7cf1561af9febbd"
+    },
+    {
+      "path": "src/Items.cs",
+      "bytes": 93811,
+      "sha256": "961c3e3b8547bf8215e1a26bed11c8c9926f3c02d2e862909019325962ed3809"
+    },
+    {
+      "path": "src/Jobs.cs",
+      "bytes": 39014,
+      "sha256": "9032bf94a69f973b1bbb3041f6d4c076ac85b1bdd58dab1eef6fa2ccdc715469"
+    },
+    {
+      "path": "src/Journeys.cs",
+      "bytes": 8482,
+      "sha256": "f87c103116cf9119fbf87543fffae72ea00a9163ad9184d9081ebff795effe21"
+    },
+    {
+      "path": "src/KitchenChecks.cs",
+      "bytes": 5955,
+      "sha256": "7d89efd80693ab0d927a64f3b4dc1136b8d3e2b661803bc91b5cb404e46e89f5"
+    },
+    {
+      "path": "src/Knapping.cs",
+      "bytes": 15284,
+      "sha256": "412be598c89df614aa3d9fc61ffe2f85d199edbcd68d0dcb50d25a97013bbb07"
+    },
+    {
+      "path": "src/Layable.cs",
+      "bytes": 3154,
+      "sha256": "4dccae2080bd6a1fed2ed02dd2e8cd42abc941b27a756fbf775926ac4164e0ca"
+    },
+    {
+      "path": "src/Linger.cs",
+      "bytes": 22023,
+      "sha256": "3c146e44df1cf9549dfe5308cc56bb033a5ed159f6564c86dac3c64e03acc29d"
+    },
+    {
+      "path": "src/Livestock.cs",
+      "bytes": 49292,
+      "sha256": "5f308d730a2cddc314fdd2bf3dfb4192550569117bfc061c8ce84bf36f0d44a5"
+    },
+    {
+      "path": "src/Loose.cs",
+      "bytes": 15414,
+      "sha256": "afb30ed598a094eae3e2199ca6a40dceef240a1808c73dd66173b25a81aa72e3"
+    },
+    {
+      "path": "src/Manager.cs",
+      "bytes": 82753,
+      "sha256": "a22e4f4534e37596f1bc32304a5f88d02b999e6eda8a8a7763b2bd9bc974d6b9"
+    },
+    {
+      "path": "src/MapMarks.cs",
+      "bytes": 29010,
+      "sha256": "5f2ee00d5a63ba4bd3715394e05a9e4b9b6dd29f68a8eeba6537b646b5813eea"
+    },
+    {
+      "path": "src/MapPreview.cs",
+      "bytes": 21768,
+      "sha256": "ffedc8839ed60b4ca3b46149e2a99004318fa5d4824321d6501d7599f8211844"
+    },
+    {
+      "path": "src/Market.cs",
+      "bytes": 7409,
+      "sha256": "efaa4384f2750cedc87a718effedec68877e386b44e591fb73a635571b901693"
+    },
+    {
+      "path": "src/Materials.cs",
+      "bytes": 3712,
+      "sha256": "09617336c47bf1389d63df0dd8297e392577ece0353b50679fe6b0443c3799ad"
+    },
+    {
+      "path": "src/MineSeal.cs",
+      "bytes": 6966,
+      "sha256": "6ef87cfef79e9134e0c4aeaa00bd91241e316d7506765d67e09f533be14ad1ee"
+    },
+    {
+      "path": "src/Mineshaft.cs",
+      "bytes": 19320,
+      "sha256": "32bd783e338b3cd03c917a3b90e630f914efb9273353b9bad63ba2ce47f82015"
+    },
+    {
+      "path": "src/Minestair.cs",
+      "bytes": 98035,
+      "sha256": "d76567ac956734e0e15314742d93b0de3a0a14ac46f64fd14a51eb31bdc2d5f1"
+    },
+    {
+      "path": "src/Mining.cs",
+      "bytes": 40866,
+      "sha256": "d4c9e1e97d0abca7c7aeb8fdf2743ad75a9e2d5bcacc75b87c3378d5d0add755"
+    },
+    {
+      "path": "src/Movement.cs",
+      "bytes": 41757,
+      "sha256": "bb5d85b6c64d4d88f24d4ce22c0bd4c290079e39c77c54e15b7a1f6eff26c133"
+    },
+    {
+      "path": "src/Night.cs",
+      "bytes": 20102,
+      "sha256": "98316d5fda5080872d39c6d98409d30aaf2c30c5ed8778d2dd117b766dfd520b"
+    },
+    {
+      "path": "src/NightSkip.cs",
+      "bytes": 7680,
+      "sha256": "463e59423309188caf128b8ad5a95cec2121dd1d3d50c468b0f640c2f937ce08"
+    },
+    {
+      "path": "src/Notices.cs",
+      "bytes": 22578,
+      "sha256": "e9e9e693b09ae2367343ddf7589956dd6c59bd53a75751b0d18d59eb5a0d7c4e"
+    },
+    {
+      "path": "src/Orchard.cs",
+      "bytes": 68630,
+      "sha256": "fcf98c471b0008096fac0805d1681b8be6f9cb22de525fa782c441622b21648b"
+    },
+    {
+      "path": "src/Ores.cs",
+      "bytes": 58818,
+      "sha256": "016b6c81847a971e61498e815836e6fb713a2e3d9117253fded7cca42bc673df"
+    },
+    {
+      "path": "src/OverseerInbox.cs",
+      "bytes": 7491,
+      "sha256": "81e4bb15ac606b60408fcb70ab7cfabe7383a2581813b0659510213561a3926f"
+    },
+    {
+      "path": "src/PanelItems.cs",
+      "bytes": 5235,
+      "sha256": "23845adbfea011ca77c314dbe4223c8580782e4bdd31de4563b420ebaa70f8c9"
+    },
+    {
+      "path": "src/Panning.cs",
+      "bytes": 14129,
+      "sha256": "64e7496a3d537884dbc28f1d9275365701baff21da798a931c39f7de530f092b"
+    },
+    {
+      "path": "src/Paths.cs",
+      "bytes": 56184,
+      "sha256": "34e22a86a7652a43893d45f1fb2d9853635a0d97865d28e45b384009efe21983"
+    },
+    {
+      "path": "src/Permadeath.cs",
+      "bytes": 10315,
+      "sha256": "e8e6906ed3346879cdcde4479e8d8c5b31c729e0df15ed3ee1a6228e09b7e722"
+    },
+    {
+      "path": "src/Pits.cs",
+      "bytes": 43078,
+      "sha256": "df5c0e56a6406de518b29caedc4499f2b956f2c7923d655b9475413fe856bd1b"
+    },
+    {
+      "path": "src/PlaceChat.cs",
+      "bytes": 34120,
+      "sha256": "1d16ce363efb3d93556241a47334ec9872a05e92249ab2734458b204cfe24dd5"
+    },
+    {
+      "path": "src/Placing.cs",
+      "bytes": 76230,
+      "sha256": "44796c35ec25916857f40276a53c29189875808ef452430810cfd9df1d37d2f0"
+    },
+    {
+      "path": "src/Planters.cs",
+      "bytes": 3838,
+      "sha256": "96f5ccae4489656be5015bf52e75a23d64da70fa910774f1ceed39ebb14de985"
+    },
+    {
+      "path": "src/Planting.cs",
+      "bytes": 17163,
+      "sha256": "c50082413008dc9845339fa9f84cbf66290c76dd96e05e8fffe7ff404256506b"
+    },
+    {
+      "path": "src/PlayerDefense.cs",
+      "bytes": 7452,
+      "sha256": "66483807e4ab48e8068f3deb61bbdc55fcfab0e9bf5f940f953ebdb1e5cd416d"
+    },
+    {
+      "path": "src/Portal.cs",
+      "bytes": 13479,
+      "sha256": "5cff8f002933a5d529e5aa040a507c8ec13559bcea5a0e7725f0bf9a6d6f5939"
+    },
+    {
+      "path": "src/ProbePit.cs",
+      "bytes": 36072,
+      "sha256": "239fbf75a9afa1c8121c426753ad0f503666c677c3b9740d71fa5423e2563018"
+    },
+    {
+      "path": "src/Production.cs",
+      "bytes": 13320,
+      "sha256": "1454951dece836f4d87df9aa1254d0e4cdbedfef5c0ae6d22f25505b78197fd2"
+    },
+    {
+      "path": "src/ProductionCatalog.cs",
+      "bytes": 12826,
+      "sha256": "5906d59a60e37aaf8f5682ec338b3e9b5105ba2938a980b8485ab2b340bbdc97"
+    },
+    {
+      "path": "src/ProductionCheese.cs",
+      "bytes": 7959,
+      "sha256": "e79aaeaccdc37dfee4dd79cb5fa723049da265c894b65b861a4d5adce2f0c7de"
+    },
+    {
+      "path": "src/ProductionDelivery.cs",
+      "bytes": 3413,
+      "sha256": "aa099bab20a64e90b02587c895ffe7ca543a39de6cb3dd3d07790d95470d1094"
+    },
+    {
+      "path": "src/ProductionFood.cs",
+      "bytes": 4564,
+      "sha256": "68dd4ed696feaf548b6e946b4e4e04080d19bf369754c309c3455d9dcde34b58"
+    },
+    {
+      "path": "src/ProductionLiquids.cs",
+      "bytes": 7307,
+      "sha256": "2d3115c30a22f8a06ff21d20e699f363788cdf13da99ddd6bff82869bf3a799d"
+    },
+    {
+      "path": "src/ProductionMetal.cs",
+      "bytes": 14301,
+      "sha256": "28b7678d62977318c353ec7c61603743c86f795095f7acc8567d40629e3f4908"
+    },
+    {
+      "path": "src/ProductionPress.cs",
+      "bytes": 10929,
+      "sha256": "9968eac3d70dbc79d53b270a353754029c010dca1f097d9e72013c0af05274f0"
+    },
+    {
+      "path": "src/ProductionWorkshop.cs",
+      "bytes": 5580,
+      "sha256": "32c160f3a2564ed790fc298a3f49a6ba431b1b24f10016e041d96e826fbb8464"
+    },
+    {
+      "path": "src/Prospecting.cs",
+      "bytes": 9811,
+      "sha256": "2e4ee179ef4dfe67a9864c8b89eb010247a3282e695bb9bd29857007bd724e98"
+    },
+    {
+      "path": "src/Quench.cs",
+      "bytes": 23441,
+      "sha256": "dd5ea22246a32bcf42253ad11dbd12e3086f47fa0b0d2606301865ccd362caca"
+    },
+    {
+      "path": "src/Ranged.cs",
+      "bytes": 46932,
+      "sha256": "2661b691d27af0e64cb29a229d4bb7682d259a6ee7b55499140df345de8f5954"
+    },
+    {
+      "path": "src/Ready.cs",
+      "bytes": 14431,
+      "sha256": "434b978aa22add5ff064a219fedf722a415e7c65495eef7beff5824f822a8a63"
+    },
+    {
+      "path": "src/Receiving.cs",
+      "bytes": 5458,
+      "sha256": "b4d357c19f7d8fe56e12ed2ca252c4c9e7da1fe06dee6efee1cd054f19e52b69"
+    },
+    {
+      "path": "src/Recovery.cs",
+      "bytes": 6287,
+      "sha256": "43fae80f34056da61b1ba53a8f7b7d28c79179346ea45f535a3398165a8ee612"
+    },
+    {
+      "path": "src/RestSeats.cs",
+      "bytes": 3486,
+      "sha256": "c09bb30edb91b2c7c0b21a63d2e620b2cebe9bd6938ae0bf24dba6e1a7d172dd"
+    },
+    {
+      "path": "src/Riding.cs",
+      "bytes": 96498,
+      "sha256": "fbcce06e562fa1bda38c80920b4341cf945a8e03aef493ff44d93677177d1f53"
+    },
+    {
+      "path": "src/Rinse.cs",
+      "bytes": 13880,
+      "sha256": "b456ff6c6995cd1e8a3b98499e47579bc11e482fa7914001d7714b384f2c94d0"
+    },
+    {
+      "path": "src/RoadPreparation.cs",
+      "bytes": 37488,
+      "sha256": "46bf87807d6a038831953f58f464bfc5bd7f3a2df5a22e2085c85d014e805e7e"
+    },
+    {
+      "path": "src/Rope.cs",
+      "bytes": 40584,
+      "sha256": "051f9ed5ce976d0adef45e2a5198bf3bf8b11d60e1a80ec668db2ad909d81f6f"
+    },
+    {
+      "path": "src/Routes.cs",
+      "bytes": 21683,
+      "sha256": "e696d47aae52f29cb71e3df6f252877c2fd6be996425cda6fabd06a6b86538b8"
+    },
+    {
+      "path": "src/Senses.cs",
+      "bytes": 13194,
+      "sha256": "1033a3deb8a815bf3ec6545655f2c5a11f044775b990fab0dce28a03f89f8f1c"
+    },
+    {
+      "path": "src/Seq.cs",
+      "bytes": 13522,
+      "sha256": "7e7c1dca243adaf7fc6f02e85d9722b90fa7ecd86a7493196317987fac764235"
+    },
+    {
+      "path": "src/Sight.cs",
+      "bytes": 11199,
+      "sha256": "798d96ba9b31736553dc95513bf52d4c80a6b027014257c103f5ccc5e4ad4f1c"
+    },
+    {
+      "path": "src/Sights.cs",
+      "bytes": 9078,
+      "sha256": "562c63f9b82ff21dc65599776f0e3e252b014544da873304fa68a2d5a5185b27"
+    },
+    {
+      "path": "src/Site.cs",
+      "bytes": 6465,
+      "sha256": "67913d9078fc8dfd50a0681577bf575622194a769034f7c37ff65fde6a5cfaf8"
+    },
+    {
+      "path": "src/Skills.cs",
+      "bytes": 107238,
+      "sha256": "b9bb615472f2aa2083989329bb790da9d26dcfa78e65b20b372ccc51137996e7"
+    },
+    {
+      "path": "src/Smelting.cs",
+      "bytes": 88624,
+      "sha256": "35f959ee2ed129b10eea0f8588ac5cdf8819adac258a76974637026f6c85b98b"
+    },
+    {
+      "path": "src/Smithing.cs",
+      "bytes": 67318,
+      "sha256": "78aaec952556381ba229e90ba44edd7e798841013510e276008516578f0a3d00"
+    },
+    {
+      "path": "src/SpawnCamp.cs",
+      "bytes": 4917,
+      "sha256": "bf7a3c809593c15d2e1ef1023034bbd08f74f1fb7932b16c501e6ea4df5cb060"
+    },
+    {
+      "path": "src/State.cs",
+      "bytes": 25433,
+      "sha256": "80b4f9b0f59820b9723308b451e5f40b17ba9e1c0966199e441187d7cb6dbd29"
+    },
+    {
+      "path": "src/Steps.cs",
+      "bytes": 118227,
+      "sha256": "ca5a61d87564accfe5231404a01790c1f4fb1d7b0951a49e8343b07c89904501"
+    },
+    {
+      "path": "src/Storage.cs",
+      "bytes": 20599,
+      "sha256": "00e5ec9946affea5f0a95d1314a29a4a53d85e87bfc7c7d499d61a6fab7db460"
+    },
+    {
+      "path": "src/StoreJournal.cs",
+      "bytes": 57353,
+      "sha256": "a1aadb68fd89e138f5dce785ef1a31d2ce46bf8ac752b68648e1b13ab3e3f3b6"
+    },
+    {
+      "path": "src/StoreLooks.cs",
+      "bytes": 14227,
+      "sha256": "00129baeb0a1f62438ab5a1ca7c16ceb110401ebf7c4a43e80480e0a248e45d7"
+    },
+    {
+      "path": "src/StoreTops.cs",
+      "bytes": 12704,
+      "sha256": "82c7b7ab7842b6df5b337917cde7f08a7147a0eed80edc4ba0435465b464527e"
+    },
+    {
+      "path": "src/Stuck.cs",
+      "bytes": 59694,
+      "sha256": "a49c2ce0b88a47fe3de985e46eaa2f04fd3299d79fcaa143c2957c0d352e1cf2"
+    },
+    {
+      "path": "src/Survey.cs",
+      "bytes": 11683,
+      "sha256": "6c44fad571f9e1602256e099bc5f29011f15f31289122c4706c19ecb4e35f337"
+    },
+    {
+      "path": "src/Swim.cs",
+      "bytes": 17820,
+      "sha256": "9c27346c0439d495a8a417c55bd24ee746693e0d9bc37b83bb8600516609e030"
+    },
+    {
+      "path": "src/Talk.cs",
+      "bytes": 40158,
+      "sha256": "b8bdbf291c660f0128e3478ad89b6e5c59318d4b2c1fd007c4ac937937cb8635"
+    },
+    {
+      "path": "src/Terrain.cs",
+      "bytes": 18123,
+      "sha256": "d30bde53e2c18278cda30752a527bbd5f68a3318791f9c597d278249e8990ba1"
+    },
+    {
+      "path": "src/TickWatch.cs",
+      "bytes": 14355,
+      "sha256": "0d96ecabb711bc37b94e2a306d712aeea4303c9e92381af512551b8851f70b25"
+    },
+    {
+      "path": "src/Traders.cs",
+      "bytes": 26259,
+      "sha256": "5aefe416abd67d76aff8b799a952d0b14913d539de31329794b7dcace428a5d5"
+    },
+    {
+      "path": "src/Transplanting.cs",
+      "bytes": 10761,
+      "sha256": "1f4aecc6e06d7a959e71f9676995e3fb247878cd6b42b997ad3fe9d80411085d"
+    },
+    {
+      "path": "src/Trapping.cs",
+      "bytes": 27483,
+      "sha256": "9ca34e52ff2c2fd8e17fdefe7e3395d9087565d73ea26324e3f079d1d8ddd86e"
+    },
+    {
+      "path": "src/VillageCommand.cs",
+      "bytes": 12118,
+      "sha256": "e064e5549e2b77732e1cb3a4d9a2e5bdf179ef52787d4555c15e087e79be3062"
+    },
+    {
+      "path": "src/Vision.cs",
+      "bytes": 27896,
+      "sha256": "f23a33d5d92f8811b6e677a17e9d06fe567936e97b16ce54896333dc6a9b2af8"
+    },
+    {
+      "path": "src/Wary.cs",
+      "bytes": 24053,
+      "sha256": "68b82e8c0da871ab709e006cb8ca49e2be9d8bf5f1818f59147cb4b273a6e8b1"
+    },
+    {
+      "path": "src/WaterAccess.cs",
+      "bytes": 10187,
+      "sha256": "e051a1dee82e7e9e5bcee6c26cdc74a626217281b158b38ef8c4dee7c8435f5c"
+    },
+    {
+      "path": "src/WaterPlacement.cs",
+      "bytes": 9635,
+      "sha256": "5fd2dcb2025c2b8c06cebb38212b870159af3d0562e7d55ee7e1bf8607e47368"
+    },
+    {
+      "path": "src/Wear.cs",
+      "bytes": 2810,
+      "sha256": "e753b61573e801b2fb25f32f375edf39a29366b3659bf8839bc5ddb8d4cc6868"
+    },
+    {
+      "path": "src/Witness.cs",
+      "bytes": 12900,
+      "sha256": "696817c46ace3162a85df71ecc5f17ad45115799911531fda3093bbdd0d310e7"
+    },
+    {
+      "path": "src/WorkplaceMemory.cs",
+      "bytes": 5957,
+      "sha256": "6edeff9e5c1c109657f88b56a2783b3be7ae65b80ebe8ae6181fb9702db649bf"
+    },
+    {
+      "path": "src/Workplaces.cs",
+      "bytes": 42226,
+      "sha256": "8147b6c325b838f741680711399b9869225fb029735d1f92c81c9f241db89534"
+    },
+    {
+      "path": "src/WorkRecipeCatalog.cs",
+      "bytes": 39876,
+      "sha256": "4c0d4828599c17761a144a94efaf02a823e77d931bf2ee5b99574cdb4b69696c"
+    },
+    {
+      "path": "src/WorkSkills.cs",
+      "bytes": 25456,
+      "sha256": "0affeeb8b25e4bcd5a7e2042c154b7dbdf13d271a5a7ddea8709dbba5c693527"
+    },
+    {
+      "path": "src/World.cs",
+      "bytes": 30420,
+      "sha256": "55c814e76554635cd82bfc03bfaf7d677fa4d2d34c00dac3dd31448790dd4e9e"
+    },
+    {
+      "path": "src/Worms.cs",
+      "bytes": 16758,
+      "sha256": "594d2ef6c869b747cff5151e0b7d8bd68e4a214ea1c59538524c493d809425a2"
+    },
+    {
+      "path": "src/Wounds.cs",
+      "bytes": 15738,
+      "sha256": "0b62500dea65bf2f1571d331cce453499782d9f06cef8193d04e990574958c08"
+    },
+    {
+      "path": "src/ZoneSurvey.cs",
+      "bytes": 12137,
+      "sha256": "f72332829a9517def9caeb5bbcbb1fc3fb16b608b05ae80359806dcc7c9d0dc2"
+    },
+    {
+      "path": "stickwork.py",
+      "bytes": 14727,
+      "sha256": "80effbef4cb4995a7c05ee7eefcd76331ac61baf3d166c12d6e80fef8960907c"
+    },
+    {
+      "path": "stocks.py",
+      "bytes": 57258,
+      "sha256": "6fef893b8f2a46c6d8485fa039d3170adc1dead366b71a0e2c60fdbdfe5145b4"
+    },
+    {
+      "path": "stocktake.py",
+      "bytes": 1481,
+      "sha256": "b2a335fc7883ce3c4f40b0bbe9cbb382220bc7c12c5268aafd53d5e9c5229ac5"
+    },
+    {
+      "path": "storeask.py",
+      "bytes": 2506,
+      "sha256": "66aeadfa1f90bf2349ade167db6c4508d12268efcc870bd9bb2e05dd7ca1c100"
+    },
+    {
+      "path": "storebuild.py",
+      "bytes": 3263,
+      "sha256": "c16aced9031b40129642e83cd1b9fb823e8f16f5a6632a7e9781c85f1b07f2d6"
+    },
+    {
+      "path": "storeduty.py",
+      "bytes": 28899,
+      "sha256": "fc72aa2b1c7ff75aa97f52c0088fe46ad1992c2ceccdef5f50847f9a6748c532"
+    },
+    {
+      "path": "storeknow.py",
+      "bytes": 12831,
+      "sha256": "e67610be6bf160e7f792ef1ce7007fcc1512b93025c9cdb22ab3020d35612c0b"
+    },
+    {
+      "path": "storelook.py",
+      "bytes": 9225,
+      "sha256": "b49d471b44534bb52bb600d106afe34201576c1afa381ae374acbb26ef5515be"
+    },
+    {
+      "path": "storemove.py",
+      "bytes": 48587,
+      "sha256": "b3ba97280b616bd094afea3c49b68964b1d877c150ad72ea67c0506a405cb557"
+    },
+    {
+      "path": "storeput.py",
+      "bytes": 34446,
+      "sha256": "1d3de9a5cd76f1a36854787e6f6d33ad9121eec6d68e9a265b0256d6780ec9e8"
+    },
+    {
+      "path": "stormshelter.py",
+      "bytes": 5041,
+      "sha256": "dce3b2406c4b26a2b8f0a8382078769d5a464a17a65c744c107dd73ed06b8fd7"
+    },
+    {
+      "path": "stormwatch.py",
+      "bytes": 2253,
+      "sha256": "30529cd4a0865d35a9754d930fc188c96dfda7decdda3722080c991ad63c1cde"
+    },
+    {
+      "path": "stylereview.py",
+      "bytes": 20851,
+      "sha256": "6abb665e5030a940023e794f09f08b4b355f65859aaf9075fa1c595e9d60e627"
+    },
+    {
+      "path": "stylework.py",
+      "bytes": 47744,
+      "sha256": "7914b3a863b07abb36f0a56ac2c03a6da7cf416287b338d8cc1637eda9c35d76"
+    },
+    {
+      "path": "takedown.py",
+      "bytes": 30475,
+      "sha256": "d21f04b48afe121034eda4a40fcb384f2b48fd0ce2146f72d51b6f845726e744"
+    },
+    {
+      "path": "tannery.py",
+      "bytes": 4922,
+      "sha256": "33c8b3110b2e41054b8b2242776b088322ca758b0153f2a8accafc39260b3a62"
+    },
+    {
+      "path": "terrain.py",
+      "bytes": 14797,
+      "sha256": "4c7b592796a8e5ffc14a260561b6c3539a56c3bff6ebf30627f52d112af00745"
+    },
+    {
+      "path": "thinktree.py",
+      "bytes": 16879,
+      "sha256": "4cc4ab785fc72e15ad488acf5c79fb55e22271b6b0bac7c362a5c906532c732d"
+    },
+    {
+      "path": "thresholds.py",
+      "bytes": 4767,
+      "sha256": "ad261313e4ab454cd04a2552d3dca0d05b9ea21757585018404ff01beeffb434"
+    },
+    {
+      "path": "timberwork.py",
+      "bytes": 6345,
+      "sha256": "3b4d8d36fc2ea198fbbb537ef9c111d2adec3b61050ab93d46019f77ce5e0ac0"
+    },
+    {
+      "path": "trailhome.py",
+      "bytes": 3453,
+      "sha256": "0279e675e90da77425a8c210d6d51d84f6d6a164475f24a7870d35c062d61df5"
+    },
+    {
+      "path": "traits.json",
+      "bytes": 52897,
+      "sha256": "262a0774a446aed2f1e48d8ce4c128a55a6adb495cc9aa5e2192085288bd5377"
+    },
+    {
+      "path": "traits.py",
+      "bytes": 29366,
+      "sha256": "605cef154fc1d7dec35bdee6eda48c4ae26dc52951abcba616104ff4504d41f4"
+    },
+    {
+      "path": "tunnelfill.py",
+      "bytes": 9874,
+      "sha256": "35c7fb81533f97eeeb8355401e38bf446c2512f56276d25877411c7ab4077585"
+    },
+    {
+      "path": "tunnelroad.py",
+      "bytes": 18328,
+      "sha256": "7b938a27de6a44f7662df63fb8e0212129a5598516bbc620c42d2a1e928d2cc0"
+    },
+    {
+      "path": "turnfacts.py",
+      "bytes": 21433,
+      "sha256": "f5a6857d4891605aad5f8df73d2c965bc2d1fe785aa01169d862a291c63a5b4d"
+    },
+    {
+      "path": "unreachable.py",
+      "bytes": 3342,
+      "sha256": "51d2c4152ff44fcf3dc09952b3a75676da903716aef081d4717a48d364a9156e"
+    },
+    {
+      "path": "veinjob.py",
+      "bytes": 71136,
+      "sha256": "67797c13d325d60c986b4a30f22910496e9bccec54988f17890604da1f8a60c4"
+    },
+    {
+      "path": "veinmap.py",
+      "bytes": 14163,
+      "sha256": "24f80c90f335d9c53fa8f4520ce93d85b31e3f3589e07af1ae8fcc1e2c6cdab2"
+    },
+    {
+      "path": "veinplan.py",
+      "bytes": 42316,
+      "sha256": "6617792df8d93631d33cea89e9de1f6d37c81d524debb2d5d74ec3e1e0282502"
+    },
+    {
+      "path": "vesselwork.py",
+      "bytes": 2867,
+      "sha256": "c814630749ab224b814ebd68991403d322547599a8c470638f93d7334b6c9b6d"
+    },
+    {
+      "path": "village.py",
+      "bytes": 178162,
+      "sha256": "b12b4fc5d7f33ae3a80418adc3ac78698a4f461fea39e813a567dfbb88f548fa"
+    },
+    {
+      "path": "village_architect.py",
+      "bytes": 128837,
+      "sha256": "59403d8bbef745a3dc05291eb54c0cc6065fd16dd68473ee812a48b2a5f1346c"
+    },
+    {
+      "path": "village_elder.py",
+      "bytes": 153316,
+      "sha256": "ce1d12292bc1093720a27607edf9e7a8a3ef8f3094d525bc664ffa9dac919e46"
+    },
+    {
+      "path": "villagefood.py",
+      "bytes": 45530,
+      "sha256": "92663f54d4ceac50b5d91776422234385af28c066297a78726c96ec54f944afc"
+    },
+    {
+      "path": "villageline.py",
+      "bytes": 838,
+      "sha256": "1beb0c5ce4c62b63c30101f0ea28cd288b9d11e7f11483180e254f7641e463c5"
+    },
+    {
+      "path": "villageneeds.py",
+      "bytes": 47521,
+      "sha256": "ce8b77b7aa6ca9f71c335a3d5e7e601b201be31da4d920cfa67449daca5dd440"
+    },
+    {
+      "path": "villageplaces.py",
+      "bytes": 12943,
+      "sha256": "8efa98f77edb42d0c653e5fa7d9d221316adcdfabcb5f77140d0eacd421fe73a"
+    },
+    {
+      "path": "villagestock.py",
+      "bytes": 7483,
+      "sha256": "d7976553061e754b3ed0b6161566c02fe5650133faadf3a9570f0ac75f2fa217"
+    },
+    {
+      "path": "villagewatch.py",
+      "bytes": 26461,
+      "sha256": "21a0b2adc6e57b09a986beb80916260edb486627bf667a55177324d33dd90af2"
+    },
+    {
+      "path": "waitfor.py",
+      "bytes": 19253,
+      "sha256": "140fafc81d7dc309d906e4de63eeaeebfec2875422e4d271b932a909a52c01af"
+    },
+    {
+      "path": "waitnote.py",
+      "bytes": 10023,
+      "sha256": "ca323ab6ebcc1a2bf813672625902044b69ae360f6630bc73fa7deea25aeab53"
+    },
+    {
+      "path": "walking.py",
+      "bytes": 17460,
+      "sha256": "098aad61e8eb709e85e083b111ceac099cfc383c7aaddb57e3f5a5e53a28bfc0"
+    },
+    {
+      "path": "wantsview.py",
+      "bytes": 10139,
+      "sha256": "f537a1e66c2604f5dd81ad395bc3548cd3de83200f5f8765ddee0a1db56414ec"
+    },
+    {
+      "path": "warebatch.py",
+      "bytes": 7129,
+      "sha256": "1ddd5a8e39155e95bf61e6f0fe28e229aa9b2735e884cbf54adde3ee3668eecd"
+    },
+    {
+      "path": "wary.py",
+      "bytes": 7461,
+      "sha256": "6486f41fefa1bd69e21c220c5d9f4923a5fb1bd0d1e0e904871245ee9fa46c04"
+    },
+    {
+      "path": "wholerock.py",
+      "bytes": 2421,
+      "sha256": "79d2adedfa57334850120270ec1ba83def04bd863926d05eebaa4967ac0edf97"
+    },
+    {
+      "path": "witness.py",
+      "bytes": 2615,
+      "sha256": "8c598374a03161dd7aba07003bf1b7c93bd79c1be712d81fa624c16a8c5458f7"
+    },
+    {
+      "path": "woodcutter.py",
+      "bytes": 31962,
+      "sha256": "69633d0e350990a9223eb16363c98cc03a708859ba306db38ab8bda40aae10fc"
+    },
+    {
+      "path": "woodpile.py",
+      "bytes": 33294,
+      "sha256": "cbb868066216dcdd4a9ae1c8656dd13838714e0037ac7259612cbcc98923c9dc"
+    },
+    {
+      "path": "woods.py",
+      "bytes": 1616,
+      "sha256": "b7fb1e29e91dcf9f9512104cf67d6558905a4f99a383304a482b11783f42506c"
+    },
+    {
+      "path": "woodstack.py",
+      "bytes": 20015,
+      "sha256": "12c6311263d7e79bd0c8b59fdc01d724f3f4ef5fe3fdd8cd720fe0e6587df0a6"
+    },
+    {
+      "path": "workbridge.py",
+      "bytes": 8733,
+      "sha256": "d9d8204cf12ec9e0fd7d57354fa908070251b9c8c9008437db4b301874d90968"
+    },
+    {
+      "path": "workchoices.py",
+      "bytes": 1859,
+      "sha256": "fe7ab7ed8cfab69ee6c069a900c716b76c98b7365d1655d831f9e7bd297ae6df"
+    },
+    {
+      "path": "workgraph.py",
+      "bytes": 35692,
+      "sha256": "e4314ecf0c9a19d9f27a1f42473cf0e6e798b93b1c7c932233a4de0ebf204816"
+    },
+    {
+      "path": "workgraph_runtime.py",
+      "bytes": 25524,
+      "sha256": "4856bbef67a8a7973b067890d259fd36f2312b8d79df453797dc6bc5290eac59"
+    },
+    {
+      "path": "worklayer.py",
+      "bytes": 40885,
+      "sha256": "37d99f42934f8a254625cdaccdb6669354cc7a1631886937fb5fb2bc53db5655"
+    },
+    {
+      "path": "worklines.py",
+      "bytes": 8013,
+      "sha256": "acf1b8b3c55a0699a3864138786fb45c6d363a58cfafe9e4a11f6ba7f57700f5"
+    },
+    {
+      "path": "workplaces.py",
+      "bytes": 11596,
+      "sha256": "3c4ce34aafd815e4e70461e94eb94c4cb5e79cb2a847066d29ef3e2a67e74c06"
+    },
+    {
+      "path": "workplan_recipes.py",
+      "bytes": 4512,
+      "sha256": "e570c83a967ca013511d9fd0207b7c47256f65bdd8019320dab09acbf6c93e59"
+    },
+    {
+      "path": "workplan_runtime.py",
+      "bytes": 54943,
+      "sha256": "9ba11b9540e4d8148140e40be5c3c117905aace09dca11b10f8be6a705b01d6e"
+    },
+    {
+      "path": "workplans.py",
+      "bytes": 18348,
+      "sha256": "bad9259a132d486fde8981606671f7a8606463c18083d75f584b9d24802f15ac"
+    },
+    {
+      "path": "workprocess.py",
+      "bytes": 51737,
+      "sha256": "aa2a54d9ed5ce85d6299260fe613c58364320e392c8da93ba6136901e1a4b65b"
+    },
+    {
+      "path": "workrest.py",
+      "bytes": 3177,
+      "sha256": "2727342f9c49e010b59efa1571eb1e62b2ca3dbd519aac66b43a75084d185580"
+    },
+    {
+      "path": "workroom.py",
+      "bytes": 2051,
+      "sha256": "a453ebf653c5eb5755faa5d0ff949f9fd8588074ad5f05246cf45d38f4160665"
+    },
+    {
+      "path": "works.py",
+      "bytes": 4324,
+      "sha256": "c2bb59a1181cc2709a2f7abf61c6edae92743a1c8b9c73b004e2cb2ef35375fb"
+    },
+    {
+      "path": "worksorder.py",
+      "bytes": 11251,
+      "sha256": "8de8f8a7971d3458ab5c00d71177d46db299bf1969dcaa0591425501eefe8f20"
+    },
+    {
+      "path": "workstep.py",
+      "bytes": 4435,
+      "sha256": "a99859ec6f9840ca81e453ade2eb106e0a2c8fe3bea09980415f47373c3a2672"
+    },
+    {
+      "path": "workstock.py",
+      "bytes": 2899,
+      "sha256": "fbad8eab28bf4dc2893fe079b1e8b894e95d5906c6da011b6656044f28faf903"
+    },
+    {
+      "path": "worldfacts.py",
+      "bytes": 2336,
+      "sha256": "51688275580dc43ff12e342685db2225f6f6211a1e0726b1096886bf2f2dd103"
+    },
+    {
+      "path": "worldlog.py",
+      "bytes": 13027,
+      "sha256": "4fc9178569eca2abab0467ae40413a3a48af411738f665d7eb7f70ed1884139a"
+    },
+    {
+      "path": "yard.py",
+      "bytes": 28463,
+      "sha256": "896c7d6b011eeeb2c45aa01a709fca3b6dace90415fe2fd9df9f3b865dfac89d"
+    },
+    {
+      "path": "zoneeditor.py",
+      "bytes": 2374,
+      "sha256": "ee784647c2590683334315fac6ec62b5bb7d300fd89269f4fcdf4bbcea3b587d"
+    },
+    {
+      "path": "zonefarm.py",
+      "bytes": 10648,
+      "sha256": "2046ff77f25193f6b875b2ba34e4e8da342e9766cadbeca886ccbbd5049f0341"
+    },
+    {
+      "path": "zonegeometry.py",
+      "bytes": 6395,
+      "sha256": "105747c09a0078c346e14de72f54479bc4a9a24f83335a148e9df25a95d42b11"
+    },
+    {
+      "path": "zones.py",
+      "bytes": 34931,
+      "sha256": "f12b89d581276417e7d7f208a64e8d5d1969d6ad5d81ab1b43f4dddf50e68f20"
+    },
+    {
+      "path": "Открыть панель.cmd",
+      "bytes": 459,
+      "sha256": "f92ff06b25158cfb0f6462fa2601f0bad07b8deee162379f956f2fb767d378be"
+    },
+    {
+      "path": "УСТАНОВКА.md",
+      "bytes": 3357,
+      "sha256": "09dcbc8819d2cd075a71522d4d22d64565768fef428cac6f61b59fef9ede0e28"
+    },
+    {
+      "path": "native/source/WorldAsPlayer.cs.txt",
+      "bytes": 21258,
+      "sha256": "c8029b5ce2a6b31687d6b96e0ba3aa224bf2ad8ce01c6e73ee52ae2c7941a3b7"
+    },
+    {
+      "path": "native/source/README.md",
+      "bytes": 745,
+      "sha256": "15a6c08f97ed996a26feb22a966b6b2842860510dd9a990e449f2a5cac19dcba"
+    }
+  ]
+}

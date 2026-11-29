@@ -1,0 +1,9 @@
+{
+  "_": "Layers of the import graph (stage Д2 of docs/audit-2026-11-28-code.md; locked by operations/layers/test_layers.py; measured by dev/tools/import_cycles.py). Layer 0 'data' imports nothing of the project but layer 0. Layer 1 'foundation' imports only layers 0-1, inside functions too, but not under `if __name__ == '__main__':`. A module of neither list is upper. 'doors': the modules of the layers that load an upper module late by name (importlib.import_module), each with the modules it loads; no other layer module may. Later stages add modules here.",
+  "layer0": ["jsonio", "geom", "items", "thresholds", "poison"],
+  "layer1": ["ctl", "village", "stocks", "places", "worklines", "workgraph", "storeknow", "scene",
+             "woods", "carried", "planfetch", "internalroles", "followchain", "waitnote", "works", "worldfacts", "wary",
+             "workplan_recipes", "materials", "poimemory", "ownership", "commune", "household", "worldlog", "storelook",
+             "feelflags", "chooser"],
+  "doors": {"ctl": ["ctlgates", "ctlcmd"], "workgraph": ["workstep"]}
+}

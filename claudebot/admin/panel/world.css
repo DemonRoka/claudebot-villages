@@ -1,0 +1,168 @@
+/* Раздел «Мир»: карта, отметки, телепорты, замеры шахтёра, жилы, дороги.
+   Стили разнесены из panel.html 28.11 (обзор панели № 15); порядок правил прежний. */
+/* карта */
+.mapwrap { position: relative; flex: 1; min-height: 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--deep); }
+.maptools { position: absolute; top: 8px; right: 8px; display: flex; flex-direction: column; gap: 4px; }
+.maptools { align-items:flex-end; }
+#mapZonesToggle { width:auto;min-width:108px;padding:0 8px;white-space:nowrap; }
+.maptools button { width: 32px; height: 32px; padding: 0; background: color-mix(in srgb, var(--panel) 90%, transparent); }
+/* переключатель слоя на карте: та же кнопка, только это галочка (подсвечена, пока слой включён) */
+.mtog { position: relative; width: 32px; height: 32px; display: grid; place-items: center; background: color-mix(in srgb, var(--panel) 90%, transparent);
+  border: 1px solid var(--line); border-radius: 6px; cursor: pointer; font-size: var(--fs-l); user-select: none; }
+.mtog:hover { border-color: var(--accent); }
+.mtog input { position: absolute; opacity: 0; width: 0; height: 0; margin: 0; pointer-events: none; }
+.mtog:has(input:checked) { background: #7aa2d6; color: color-mix(in srgb, var(--blue) 10%, var(--deep)); border-color: #a9c8ec; }
+.mtog:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* полоса режима внизу карты: «✕ Отмена» и «← откуда пришли» */
+.mapmode { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); display: flex; gap: 8px; z-index: 2; }
+.mapmode button { background: color-mix(in srgb, var(--panel) 94%, transparent); border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); font-weight: 600; white-space: nowrap;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 55%); }
+.mapmode #mapCancel { background: color-mix(in srgb, color-mix(in srgb, var(--red) 40%, var(--deep)) 95%, transparent); border-color: color-mix(in srgb, var(--red) 50%, var(--panel)); }
+.mapinfo { position: absolute; left: 8px; bottom: 8px; background: color-mix(in srgb, var(--deep) 80%, transparent); padding: 3px 8px; border-radius: 4px;
+  font: 12px var(--mono); pointer-events: none; }
+.mapnote { position: absolute; left: 8px; top: 8px; right: 50px; background: color-mix(in srgb, color-mix(in srgb, var(--accent) 15%, var(--panel)) 92%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+  padding: 6px 10px; border-radius: 6px; font-size: var(--fs-s); }
+
+/* телепорты: схема как в метро и связи на карте */
+#tab-tl { grid-template-columns: minmax(0, 1fr) 340px; grid-template-rows: minmax(0, 1fr); }
+.metrowrap { position: relative; flex: 1; min-height: 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--deep); }
+#metro { width: 100%; height: 100%; display: block; }
+#metro text { font-family: "Segoe UI", system-ui, sans-serif; }
+#metro .dotg { fill: var(--panel2); }
+/* повтор из ядра: здесь он стоял после правил выше */
+#metro .ln { fill: none; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; cursor: pointer; transition: opacity .15s; }
+#metro .lpill { cursor: pointer; transition: opacity .15s; }
+#metro .lpill rect { fill: var(--bg); stroke-width: 2; }
+#metro .lpill text { fill: var(--text); font: 600 11px var(--mono); }
+#metro .xo { fill: none; stroke: var(--text); stroke-width: 15; stroke-linecap: round; }
+#metro .xi { fill: none; stroke: var(--deep); stroke-width: 8.5; stroke-linecap: round; }
+/* повтор из ядра: здесь он стоял после правил выше */
+#metro .st { cursor: pointer; outline: none; }
+/* повтор из ядра: здесь он стоял после правил выше */
+#metro .hit { fill: transparent; }
+/* повтор из ядра: здесь он стоял после правил выше */
+#metro .st:focus-visible .hit { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 4 3; }
+/* повтор из ядра: здесь он стоял после правил выше */
+#metro .tc { fill: var(--deep); stroke-width: 4.5; }
+/* повтор из ядра: здесь он стоял после правил выше */
+#metro .nm { fill: var(--text); font-size: var(--fs-l); font-weight: 600; paint-order: stroke; stroke: var(--deep); stroke-width: 5px; stroke-linejoin: round; }
+#metro .xyz { fill: var(--muted); font: 11px var(--mono); paint-order: stroke; stroke: var(--deep); stroke-width: 5px; stroke-linejoin: round; }
+/* повтор из ядра: здесь он стоял после правил выше */
+#metro .st:hover .nm, #metro .st.on .nm { fill: var(--accent); }
+#metro .halo { fill: color-mix(in srgb, var(--accent) 13%, transparent); stroke: var(--accent); stroke-width: 2; }
+/* повтор из ядра: здесь он стоял после правил выше */
+#metro .spawn path { fill: var(--text); }
+/* повтор из ядра: здесь он стоял после правил выше */
+#metro .spawn text { fill: var(--muted); font-size: var(--fs-s); paint-order: stroke; stroke: var(--deep); stroke-width: 4px; stroke-linejoin: round; }
+#metro .cmp path, #metro .cmp text { fill: var(--muted); }
+#metro .cmp text { font-size: var(--fs-s); font-weight: 700; }
+.lb { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-weight: 700; font-size: var(--fs-s); line-height: 1;
+  flex: none; font-variant-numeric: tabular-nums; }
+.tlline { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 10px; align-items: center; padding: 7px 8px; border-radius: 6px;
+  cursor: pointer; border: 1px solid transparent; }
+.tlline:hover { background: var(--panel2); }
+/* повтор из ядра: здесь он стоял после правил выше */
+.tlline.sel, .tlst.sel { background: color-mix(in srgb, var(--accent) 10%, transparent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.tlline b { font-weight: 600; }
+.km { font: 12px var(--mono); color: var(--muted); white-space: nowrap; }
+.tlform { display: flex; gap: 6px; margin-bottom: 6px; }
+.tlform input { flex: 1; min-width: 0; }
+.tlmini { display: block; width: 100%; max-width: 256px; aspect-ratio: 1; margin: 10px 0 2px; border: 1px solid var(--line); border-radius: 6px;
+  image-rendering: pixelated; background: var(--deep); }
+.tlend { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 10px; padding-top: 9px; margin-top: 8px; border-top: 1px solid var(--line); }
+.tlend .xyz { font: 12px/1.6 var(--mono); }
+.tlend .dp { color: var(--muted); font-size: var(--fs-s); margin-bottom: 5px; }
+.tlxf { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 8px; font-size: var(--fs-m); }
+.tlhint { color: var(--muted); font-size: var(--fs-s); margin-top: 10px; }
+/* «Руды» на карте: фильтр найденного геологическим молотком (22.10) */
+.orebar { gap: 6px; }
+.orebar input { flex: 1 1 60px; min-width: 0; }
+.orebar select { flex: 0 1 auto; min-width: 0; max-width: 55%; }
+.orescout { font-size: var(--fs-s); color: var(--muted); margin: 0 0 6px; flex: none; }
+.orescout b { color: var(--text); font-weight: 600; }
+.orerow { padding: 5px 8px; border-radius: 6px; cursor: pointer; border: 1px solid transparent; display: flex; align-items: center; gap: 7px; }
+.orerow:hover { background: var(--panel2); }
+/* повтор из ядра: здесь он стоял после правил выше */
+.orerow.sel { border-color: var(--accent); background: var(--panel2); }
+.orerow i { width: 10px; height: 10px; border-radius: 2px; flex: none; }
+.oreplace { padding: 3px 8px 3px 14px; font-size: var(--fs-s); cursor: pointer; border-radius: 5px; display: flex; align-items: center; gap: 6px; }
+.oreplace:hover { background: var(--panel2); }
+/* повтор из ядра: здесь он стоял после правил выше */
+.oreplace.on { color: color-mix(in srgb, var(--accent) 65%, var(--text)); background: var(--panel2); }
+.oreplace i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.oreplace .pm { margin-left: auto; white-space: nowrap; color: color-mix(in srgb, var(--accent) 65%, var(--text)); }
+.orenone { padding: 3px 8px 6px 25px; font-size: var(--fs-s); color: var(--muted); }
+.veinbox { flex: none; max-height: 48%; overflow-y: auto; overflow-x: hidden; margin: 0 0 6px; }
+.veinbox:empty { display: none; }
+.veinhead { font-size: var(--fs-s); color: var(--muted); margin: 2px 0 3px; }
+.veinrow { padding: 5px 8px; border-radius: 6px; cursor: pointer; border: 1px solid transparent; font-size: var(--fs-s); }
+.veinrow:hover { background: var(--panel2); }
+/* повтор из ядра: здесь он стоял после правил выше */
+.veinrow.sel { border-color: var(--accent); background: var(--panel2); }
+/* повтор из ядра: здесь он стоял после правил выше */
+.veinrow .n { display: block; font-size: var(--fs-s); color: var(--muted); }
+.veinsum { font-size: var(--fs-s); color: var(--muted); padding: 3px 8px 4px 14px; }
+.veinlog { font-size: var(--fs-xs); color: var(--muted); padding: 0 8px 4px 14px; }
+.veinstep { padding: 1px 8px 1px 14px; font-size: var(--fs-s); display: flex; flex-wrap: wrap; gap: 0 6px; cursor: pointer; border-radius: 4px; }
+.veinstep:hover { background: var(--panel2); }
+.veinstep.miss { color: #ee9999; text-decoration: none; }
+/* повтор из ядра: здесь он стоял после правил выше */
+.veinstep.next { color: color-mix(in srgb, var(--accent) 65%, var(--text)); font-weight: 600; }
+/* повтор из ядра: здесь он стоял после правил выше */
+.veinstep .xz { margin-left: auto; white-space: nowrap; color: var(--muted); }
+.veinstep i { width: 8px; height: 8px; border-radius: 2px; flex: none; margin-top: 4px; }
+.tlst { padding: 6px 8px; border-radius: 6px; cursor: pointer; border: 1px solid transparent; }
+.tlst:hover { background: var(--panel2); }
+.tlst .dots { display: inline-flex; gap: 3px; }
+.tlst .dots i { width: 9px; height: 9px; border-radius: 50%; }
+.tlgo { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin: 6px 0 2px; }
+.tlgo button { display: inline-flex; align-items: center; gap: 6px; }
+.tlgo .lb { width: 18px; height: 18px; font-size: var(--fs-xs); }
+.wcell.p1 { color: #9be27e; } .wcell.p2 { color: #d8e27e; } .wcell.p3 { color: #c9b78f; } .wcell.p4 { color: #d79b6b; }
+/* повтор из ядра: здесь он стоял после правил выше */
+.wcell.p0 { color: color-mix(in srgb, var(--muted) 35%, var(--line)); }
+
+/* ===== пакет 5: мир ===== */
+#tab-map { grid-template-columns: 260px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+#mapSide [data-pane-body] { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+/* повтор из ядра: здесь он стоял после правил выше */
+#mapSide .scroll { flex: 1; }
+#mapSide .mapfollow { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); flex: none; }
+#mapSide .tlbar { margin: 0 0 6px; flex: none; padding-right: 8px; }
+@media (max-width: 1400px) { #tab-tl { grid-template-columns: minmax(0, 1fr) 300px; } }
+@media (max-width: 1366px) { #tab-map { grid-template-columns: 230px minmax(0, 1fr); } }
+@media (max-width: 600px) { .mapmode { bottom: 40px; } }
+/* повтор из ядра: здесь он стоял после правил выше */
+/* ===== конец меток пакетов ===== */
+
+@media (max-width: 900px) {
+  body { overflow: auto; height: auto; }
+  .tab.on { grid-template-columns: 1fr !important; grid-template-rows: auto !important; height: auto; }
+  .mapwrap, .metrowrap { height: 60vh; flex: none; } .console { height: 60vh; flex: none; }
+  .setwrap { grid-template-columns: 1fr; } .setrow { grid-template-columns: 1fr; } .setrow .ctl { justify-content: flex-start; }
+  .chatwrap { height: 62vh; flex: none; } #chatWho { display: inline-block; } .mcol { max-width: 90%; }
+  #nav, #subnav { flex-wrap: nowrap; overflow-x: auto; } #nav button { padding: 3px 10px 0; } h1 { display: none; }
+  .top2 .stats > :not(#stCal) { display: none; }
+}
+.mapmarks-registry { flex:none; border-top:1px solid var(--line); padding-top:10px; margin-top:10px; }
+.mapmarks-registry[open] { max-height:60%; overflow:auto; }
+.mapmarks-registry summary { position:sticky; top:0; background:var(--panel); z-index:1; padding:6px 0; }
+.mapmarks-registry input[type=search] { width:100%; margin:8px 0; background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:6px; padding:7px; }
+.mm-find { display:flex; gap:6px; position:sticky; top:0; background:var(--panel); z-index:1; padding:4px 0; }
+.mm-find input[type=search] { flex:1; min-width:0; margin:4px 0 !important; }
+.mm-find select { flex:none; max-width:38%; margin:4px 0; }
+.markmenu { position:fixed; z-index:50; min-width:190px; display:flex; flex-direction:column; padding:4px; background:var(--panel); border:1px solid var(--accent); border-radius:8px; box-shadow:0 8px 24px rgb(0 0 0 / 67%); }
+.markmenu button { text-align:left; border:none; background:none; padding:7px 10px; border-radius:5px; }
+.markmenu button:hover, .markmenu button:focus { background:color-mix(in srgb, var(--accent) 15%, transparent); outline:none; }
+
+/* Wide right-hand registry with a horizontal collapse rail. */
+#tab-map { grid-template-columns:210px minmax(260px,1fr) minmax(340px,420px); }
+#tab-map.registry-collapsed { grid-template-columns:210px minmax(260px,1fr) 40px; }
+#mapMarksRegistry { position:relative; margin:0; padding:14px 14px 14px 42px; min-height:0; overflow:hidden; }
+#mapMarksCollapse { position:absolute; left:3px; top:12px; width:30px; height:46px; padding:0; font-size:25px; }
+.mapmarks-body { height:100%; overflow:auto; padding-right:4px; }
+.registry-collapsed #mapMarksRegistry { padding:0; }
+.registry-collapsed .mapmarks-body { display:none; }
+@media(max-width:1100px) { #tab-map { grid-template-columns:160px minmax(240px,1fr) 340px; } #tab-map.registry-collapsed { grid-template-columns:160px minmax(240px,1fr) 40px; } }
+/* повтор из ядра: здесь он стоял после правил выше */
+@media(max-width:800px) { #tab-map { grid-template-columns:minmax(240px,1fr) 40px;position:relative; } #tab-map.registry-collapsed { grid-template-columns:minmax(240px,1fr) 40px; } #mapSide { display:none; } #mapMarksRegistry { position:absolute;right:0;top:0;bottom:0;width:min(420px,90vw);z-index:5; } .registry-collapsed #mapMarksRegistry { width:40px; } .ze-resource { grid-template-columns:1fr 70px; } }

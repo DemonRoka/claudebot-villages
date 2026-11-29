@@ -1,0 +1,461 @@
+/* Раздел «Жители»: карточки, сводка, поселения, смотритель, расход, окно «Новый житель», библиотека построек.
+   Стили разнесены из panel.html 28.11 (обзор панели № 15); порядок правил прежний. */
+.bagsum { font-size: var(--fs-s); line-height: 1.55; color: color-mix(in srgb, var(--text) 90%, var(--panel2)); padding-bottom: 2px; }
+.bagsum b { color: var(--text); }
+/* библиотека построек */
+#lib { position: fixed; inset: 0; background: rgb(0 0 0 / 60%); z-index: 25; display: grid; place-items: center; }
+/* повтор из ядра: здесь он стоял после правил выше */
+#lib.hide { display: none; }
+.libbox { width: min(1500px, 96vw); height: min(940px, 92vh); background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+  display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 18px 60px rgb(0 0 0 / 50%); }
+.libhead { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.libhead h3 { margin: 0; font-size: var(--fs-l); }
+.libbody { flex: 1; display: grid; grid-template-columns: 330px 1fr; min-height: 0; }
+.libcards { border-right: 1px solid var(--line); padding: 10px; display: flex; flex-direction: column; gap: 10px; overflow: auto; }
+.libcard { background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; overflow: hidden; flex: none; }
+.libcard:hover { border-color: var(--accent); }
+/* повтор из ядра: здесь он стоял после правил выше */
+.libcard.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+/* повтор из ядра: здесь он стоял после правил выше */
+.libcard img, .libcard .ph { width: 100%; height: 170px; object-fit: contain; display: grid; place-items: center; color: var(--muted);
+  background: radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--accent) 5%, var(--panel2)), var(--bg)); }
+.libview { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.libcanvas { flex: 1; position: relative; min-height: 0; }
+.libcanvas canvas { display: block; width: 100%; height: 100%; }
+.libhint { position: absolute; left: 12px; bottom: 10px; font-size: var(--fs-s); color: var(--muted); pointer-events: none; }
+.libbar { display: flex; gap: 12px; align-items: center; padding: 6px 12px; border-top: 1px solid var(--line); font-size: var(--fs-s); }
+.libbar input[type=range] { width: 160px; vertical-align: middle; }
+.libinfo { flex: none; max-height: 36%; overflow: auto; padding: 10px 14px; border-top: 1px solid var(--line); font-size: var(--fs-m); }
+.libtitle { font-size: var(--fs-l); font-weight: 600; margin-bottom: 2px; }
+.libmats { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; }
+.libmats span { background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; font-size: var(--fs-s); }
+.librow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+@media (max-width: 900px) { .libbody { grid-template-columns: 1fr; grid-template-rows: 220px 1fr; } .libcards { border-right: 0; border-bottom: 1px solid var(--line); flex-direction: row; } .libcard { width: 220px; } }
+.vilplaces { margin: 0; }
+.vilplaces button { font-size: var(--fs-m); padding: 4px 12px; display: inline-flex; align-items: center; gap: 7px; }
+.npcadd { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; padding: 6px 2px 10px; }
+.swrow { display: inline-flex; gap: 5px; align-items: center; flex-wrap: wrap; vertical-align: middle; }
+.vilrow { display: flex; gap: 10px; align-items: flex-start; padding: 9px 4px; border-bottom: 1px solid var(--line); }
+.vilrow select { max-width: 180px; }
+.vilneed { display: flex; gap: 6px; align-items: center; padding: 4px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-m); }
+.vilrole { padding: 7px 9px; margin-bottom: 6px; background: var(--panel2); border-radius: 6px; font-size: var(--fs-m); }
+#vilLog div { font-size: var(--fs-m); padding: 2px 0; }
+
+/* вкладка «Жители»: полоса жителей, окно осмотра, работы, расписание */
+.ppl { gap: 10px; }
+.colbar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; min-height: 0; flex: 0 0 auto; }
+.colon { flex: 0 0 104px; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 5px 7px;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--panel2); cursor: pointer; user-select: none; }
+.colon:hover { border-color: color-mix(in srgb, var(--muted) 50%, var(--line)); }
+/* повтор из ядра: здесь он стоял после правил выше */
+.colon.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.cport { width: 60px; height: 66px; border-radius: 6px; overflow: hidden; background: var(--line); display: grid; place-items: center; }
+.cport img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 6%; }
+.cname { font-weight: 600; font-size: var(--fs-m); max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cmood { width: 86px; height: 6px; background: var(--bg); border-radius: 3px; overflow: hidden; }
+.cmood i { display: block; height: 100%; }
+.cact { font-size: var(--fs-xs); color: var(--muted); text-align: center; line-height: 1.25; max-width: 96px; height: 28px; overflow: hidden; }
+.pplviews { display: flex; align-items: center; gap: 10px; }
+.insp { display: flex; flex-direction: column; gap: 10px; max-width: 980px; }
+.ihead { display: flex; gap: 12px; align-items: flex-start; }
+.ihead .cport { width: 84px; height: 96px; }
+.itabs { display: flex; gap: 6px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+.itabs button { font-size: var(--fs-m); padding: 4px 12px; }
+.ibody { font-size: var(--fs-m); }
+.ibody h4 { margin: 12px 0 6px; font-size: var(--fs-s); font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.nrow { display: grid; grid-template-columns: 110px minmax(120px, 360px) auto; gap: 10px; align-items: center; padding: 3px 0; }
+.nrow.nctlrow { grid-template-columns: 110px minmax(120px, 360px) 42px auto; }
+.needbtns { display: inline-flex; flex-direction: row; gap: 3px; }
+.needbtns button { min-width: 26px; padding: 1px 6px; line-height: 1.2; }
+.needbtns button:disabled { opacity: .35; cursor: default; }
+.nrow.noff > span:first-child { color: #a9c8ec; }
+.nbar { position: relative; height: 12px; background: var(--bg); border-radius: 3px; overflow: hidden; border: 1px solid var(--panel2); }
+/* повтор из ядра: здесь он стоял после правил выше */
+.nbar.big { height: 16px; }
+.nbar i { position: absolute; left: 0; top: 0; bottom: 0; }
+.nbar u { position: absolute; top: 0; bottom: 0; width: 1px; background: color-mix(in srgb, var(--text) 25%, transparent); }
+.nbar em { position: absolute; top: -1px; bottom: -1px; width: 2px; background: var(--text); }
+.thr { display: grid; grid-template-columns: minmax(0, 1fr) auto 48px; gap: 10px; padding: 3px 6px; border-radius: 4px; }
+.thr:nth-child(odd) { background: color-mix(in srgb, var(--text) 3%, transparent); }
+.ibody .good { color: var(--green); } 
+/* повтор из ядра: здесь он стоял после правил выше */
+.ibody .bad { color: var(--red); }
+.ibody .traits div { padding: 3px 0; }
+.ibody .traits b { color: var(--accent); font-weight: 600; }
+.ibody .persona { padding: 8px 10px; background: var(--panel2); border-radius: 6px; color: color-mix(in srgb, var(--text) 90%, var(--line)); font-style: italic; }
+.brainstats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 12px 0; }
+.brainstat { padding: 10px 12px; background: var(--panel2); border: 1px solid var(--line); border-radius: 7px; min-width: 0; }
+.brainstat b { display: block; font-size: var(--fs-l); font-weight: 600; margin-top: 5px; overflow-wrap: anywhere; }
+.braintrace { white-space: pre-wrap; overflow-wrap: anywhere; padding: 9px 12px; background: var(--panel2); border-radius: 7px; line-height: 1.5; }
+.opbar { position: relative; height: 10px; width: 240px; background: var(--bg); border-radius: 3px; display: inline-block; vertical-align: middle; margin: 0 8px; }
+.opbar::after { content: ""; position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: color-mix(in srgb, var(--muted) 50%, var(--line)); }
+.opbar i { position: absolute; top: 0; bottom: 0; }
+.plog div { padding: 3px 0; border-bottom: 1px solid var(--line); }
+.pcells { display: grid; grid-template-columns: repeat(24, 22px); gap: 1px; user-select: none; }
+.pcell { height: 24px; border-radius: 2px; cursor: crosshair; }
+.phours { display: grid; grid-template-columns: repeat(24, 22px); gap: 1px; color: var(--muted); font-size: var(--fs-xs); text-align: center; }
+.brushes button { font-size: var(--fs-m); padding: 4px 10px; }
+.brushes button i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+/* «Распорядок» списком (17.10) */
+.rthead { font-size: var(--fs-m); }
+.rtlist { display: flex; flex-direction: column; gap: 3px; max-width: 900px; }
+.rtrow { display: flex; align-items: center; gap: 8px; padding: 4px 8px; border-radius: 6px; background: var(--panel2); font-size: var(--fs-m); }
+/* повтор из ядра: здесь он стоял после правил выше */
+.rtrow .n { width: 22px; text-align: right; color: var(--muted); flex: none; font-family: var(--mono); font-size: var(--fs-s); }
+/* повтор из ядра: здесь он стоял после правил выше */
+.rtrow.mine { background: color-mix(in srgb, var(--accent) 9%, transparent); }
+/* «Почему» (Д5, шаг 1): решение, которое правило слоёв приняло бы иначе, — янтарным */
+.whywarn { color: var(--accent); }
+.rtrow.whyflag { background: color-mix(in srgb, var(--accent) 9%, transparent); }
+.whylist .rtrow .tx { overflow-wrap: anywhere; }
+.rtadd { display: flex; gap: 8px; margin-top: 8px; max-width: 900px; }
+.rtadd input { flex: 1; min-width: 0; width: auto; }
+/* «Душа» в карточке бота и «Община» в «Поселениях» (20.10, docs/soul.md) */
+.soulhead { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: var(--fs-m); max-width: 900px; }
+.soulsec { max-width: 900px; margin-top: 4px; line-height: 1.45; }
+.ibody .persona.soulself { white-space: pre-wrap; font-style: normal; max-width: 900px; line-height: 1.45; }
+.soulnow { padding: 8px 10px; background: var(--panel2); border-radius: 6px; max-width: 900px; line-height: 1.45; display: flex; flex-direction: column; gap: 4px; }
+.soulbad { color: var(--red); }
+.traitchips { display: flex; flex-wrap: wrap; gap: 4px; margin: 2px 0 4px; }
+.memlist { display: flex; flex-direction: column; gap: 3px; max-width: 900px; }
+.memrow { display: flex; gap: 8px; align-items: flex-start; padding: 5px 8px; border-radius: 6px; background: var(--panel2); font-size: var(--fs-m); }
+/* повтор из ядра: здесь он стоял после правил выше */
+.memrow .n { width: 26px; text-align: right; color: var(--muted); flex: none; font-family: var(--mono); font-size: var(--fs-s); padding-top: 1px; }
+/* повтор из ядра: здесь он стоял после правил выше */
+.memrow .meta { color: var(--muted); font-size: var(--fs-s); margin-top: 2px; }
+.memhd { color: var(--muted); font-size: var(--fs-s); margin: 8px 0 3px; }
+.soulsearch { display: flex; gap: 8px; margin: 4px 0 6px; max-width: 900px; }
+.soulsearch input { flex: 1; min-width: 0; width: auto; }
+.soulturn { padding: 5px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-m); max-width: 900px; }
+/* повтор из ядра: здесь он стоял после правил выше */
+.soulturn .t { color: var(--muted); font-family: var(--mono); font-size: var(--fs-s); margin-right: 8px; }
+.soulturn .woke { color: var(--accent); font-size: var(--fs-s); }
+/* повтор из ядра: здесь он стоял после правил выше */
+.soulturn.bad .res { color: var(--red); }
+/* повтор из ядра: здесь он стоял после правил выше */
+.soulturn .trig, .commsec .meta { color: var(--muted); font-size: var(--fs-s); padding: 1px 0; }
+.commsec { margin-bottom: 10px; }
+.commsec h4 { margin: 10px 0 4px; }
+.commrow { display: flex; gap: 8px; align-items: flex-start; padding: 4px 8px; border-radius: 6px; background: var(--panel2); font-size: var(--fs-m); margin-bottom: 3px; }
+/* повтор из ядра: здесь он стоял после правил выше */
+.commrow .vid { flex: none; font-family: var(--mono); font-size: var(--fs-s); color: var(--muted); padding-top: 1px; }
+.commstand { font-weight: 600; }
+.commstand.za { color: var(--green); }
+.commstand.protiv { color: var(--red); }
+.laddchips { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 6px; }
+.swrow input[type=color] { width: 30px; height: 24px; padding: 0; border: 1px solid var(--line); border-radius: 5px; background: none; cursor: pointer; }
+.attok { color: var(--green); font-size: var(--fs-m); padding: 4px 2px; }
+/* «НПС → Боты → Нужна помощь» (с 18.10; прежде — «Требует внимания» на «Обзоре») и беды в карточке бота */
+.helpv { max-width: 900px; }
+.helpv h4 { margin: 14px 0 6px; display: flex; align-items: center; gap: 6px; }
+.helpv h4:first-of-type { margin-top: 4px; }
+.ihelp { margin: 8px 0 2px; }
+#pplBar .cname .cwarn { color: var(--red); margin-left: 4px; font-size: var(--fs-s); }
+
+/* ===== пакет 2: НПС → боты ===== */
+#tab-people { grid-template-columns: 240px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+/* левая карточка: список ботов, общие переключатели, «Когда будить агентов» */
+#botSide { gap: 8px; }
+#botSide h2 { margin-bottom: 0; min-height: 24px; }
+#botSide h2 button { text-transform: none; letter-spacing: 0; font-weight: 600; }
+/* «Правила жителей» (28.11, обзор № 7): на весь сервер, и при выключенном сервере */
+#rulesBox { flex: none; padding-top: 8px; border-top: 1px solid var(--line); }
+#rulesBox .rulestitle { font-size: var(--fs-s); font-weight: 600; color: var(--muted); letter-spacing: .3px; margin: 0 2px 6px; text-transform: uppercase; }
+/* повтор из ядра: здесь он стоял после правил выше */
+#rulesBox .rulestitle .muted { text-transform: none; letter-spacing: 0; font-weight: 400; }
+#botTools { display: flex; flex-direction: column; gap: 5px; flex: none; }
+#botTools:empty { display: none; }
+#botTools .bsw { text-align: left; padding: 5px 10px; font-size: var(--fs-m); }
+#agentsWake { flex: none; padding-top: 9px; border-top: 1px solid var(--line); min-height: 0; }
+#agentsWake[open] { max-height: max(140px, calc(100% - 390px)); overflow-y: auto; }     /* списку жителей — не меньше четырёх строк */
+#agentsWake > summary { position: sticky; top: 0; z-index: 1; background: var(--panel); }
+/* повтор из ядра: здесь он стоял после правил выше */
+#agentsWake label.chk { display: block; position: relative; padding-left: 21px; margin: 5px 0; line-height: 1.3; font-size: var(--fs-s); }
+/* повтор из ядра: здесь он стоял после правил выше */
+#agentsWake label.chk input[type=checkbox] { position: absolute; left: 0; top: 1px; margin: 0; }
+#agentsWake input[type=number] { width: 54px; padding: 1px 4px; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 5px; }
+/* повтор из ядра: здесь он стоял после правил выше */
+@media (min-width: 901px) {          /* список жителей — столбиком (на узком экране — прежней полосой) */
+  #pplBar { flex-direction: column; flex: 1 1 auto; gap: 4px; overflow-x: hidden; overflow-y: auto; padding: 0; }
+  #pplBar .colon { flex: none; display: grid; grid-template-columns: 38px minmax(0, 1fr); align-items: center; align-content: center;
+    column-gap: 9px; row-gap: 3px; padding: 5px 8px; text-align: left; min-height: 56px; }
+  #pplBar .cport { grid-row: 1 / span 3; width: 38px; height: 44px; border-radius: 5px; }
+  #pplBar .pgroup { flex: none; font-size: var(--fs-s); font-weight: 600; color: var(--muted); letter-spacing: .3px; margin: 8px 2px 0; display: flex; align-items: center; gap: 6px; }
+  #pplBar .pgroup:first-child { margin-top: 0; }
+  #pplBar .cport .avatar.big { width: 32px; height: 32px; font-size: var(--fs-l); }
+  #pplBar .cname, #pplBar .cmood, #pplBar .cact { max-width: none; width: auto; }
+  #pplBar .cmood { height: 4px; }
+  #pplBar .cact { height: auto; text-align: left; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+/* правая карточка: шапка бота, вкладки, «Управление» */
+#tab-people .insp { max-width: 1100px; }
+#tab-people .ihead .cport { width: 60px; height: 68px; }
+#tab-people .ihead > div:nth-child(2) { min-width: 0; }
+.ihead .hbtns { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; max-width: 58%; }
+.ihead .hbtns button { padding: 5px 11px; font-size: var(--fs-m); white-space: nowrap; }
+.nctl { display: flex; flex-direction: column; }
+.nline { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; padding: 6px 2px;
+  border-bottom: 1px solid var(--line); min-height: 38px; }
+.nline .nb { display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; }
+.nline .swrow { margin-left: 10px; }
+.nline .swrow input[type=color] { height: 22px; }
+.nctl > .nline:last-child { border-bottom: 0; }
+.offnote .bsw { font-style: normal; margin: 0 3px; }
+/* подсказки в одну строку, целиком при наведении; «Работы» без соседей на базе; сетки часов сжимаются */
+#tab-summary { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+/* повтор из ядра: здесь он стоял после правил выше */
+#tab-people .pplhint, #tab-summary .pplhint { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; max-width: 1100px; margin: 4px 0 8px; }
+.insp h3.isec { margin: 18px 0 6px; padding-top: 10px; border-top: 1px solid var(--line); font-size: var(--fs-m); color: var(--accent); text-transform: uppercase; letter-spacing: .4px; }
+.insp .ibody > h3.isec:first-child { margin-top: 4px; padding-top: 0; border-top: 0; }
+.pcells, .phours { grid-template-columns: repeat(24, minmax(12px, 22px)); }
+.opbar { width: min(240px, 30vw); }
+@media (max-width: 1366px) { #tab-people { grid-template-columns: 220px minmax(0, 1fr); } }
+@media (max-width: 900px) {
+  #botTools { flex-direction: row; flex-wrap: wrap; } #agentsWake[open] { max-height: none; }
+  .ihead { flex-wrap: wrap; } .ihead .hbtns { max-width: none; justify-content: flex-start; width: 100%; }
+  .nline { grid-template-columns: 22px minmax(0, 1fr); } .nline .nb { grid-column: 2; justify-content: flex-start; }
+  .nrow { grid-template-columns: 90px minmax(80px, 1fr) auto; }
+  .nrow.nctlrow { grid-template-columns: 90px minmax(70px, 1fr) 36px auto; }
+}
+
+/* ===== пакет 3: НПС → деревня ===== */
+#tab-village { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); gap: 8px; }
+#vilAreaCard { padding: 7px 12px; }
+#vilAreaCard .vilsum { display: flex; align-items: center; gap: 6px; min-width: 0; }
+#vilSum { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-m); }
+#vilSum .vsname { font-weight: 700; color: var(--accent); }
+#vilSum .vsdot { color: var(--muted); margin: 0 5px; }
+#vilSum [data-vilmore] { cursor: pointer; }
+#vilMoreBtn { font-size: var(--fs-l); line-height: 1; padding: 2px 10px; }
+#vilMoreBtn[aria-expanded="true"] { color: var(--accent); }
+#vilMore { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line, color-mix(in srgb, var(--text) 8%, transparent)); max-height: 45vh; overflow: auto; }
+#tab-village h3.vilh { display: flex; align-items: center; gap: 8px; margin: 4px 0 6px; }
+#tab-village h3.vilh .vinfo { cursor: help; font-weight: 400; }
+#tab-village h3.vilh ~ h3.vilh { margin-top: 14px; }
+#tab-village .vilbar { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; min-width: 0; }
+/* повтор из ядра: здесь он стоял после правил выше */
+.vilplaces .count { background: var(--bg); color: var(--text); border-radius: 10px; padding: 0 7px; font-size: var(--fs-s); line-height: 17px; }
+.vilplaces [data-vilnew] { background: none; border-style: dashed; color: var(--muted); margin-left: 6px; }
+.vilplaces [data-vilnew]:hover:not(:disabled) { color: var(--text); }
+#tab-village h2 .vinfo { cursor: help; font-size: var(--fs-m); letter-spacing: 0; text-transform: none; font-weight: 400; }
+/* жители: в первой строке имя, кем себя считает, чем занят и справа эти слова, место, ⚙; ниже — во всю ширину */
+#vilMembers .vilrow { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; grid-template-areas: "av head pick" "av body body";
+  column-gap: 10px; row-gap: 2px; align-items: center; padding: 7px 4px; }
+#vilMembers .vilrow:last-child { border-bottom: 0; }
+.vilrow .vhead { grid-area: head; display: flex; align-items: center; gap: 4px 8px; min-width: 0; line-height: 20px; overflow: hidden; }
+/* повтор из ядра: здесь он стоял после правил выше */
+/* тесно — сжимается «чем занят»; метка роли не шире половины строки (длиннее — с многоточием) */
+.vilrow .vhead .tag { flex: none; max-width: 50%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vilrow .vact { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-m); }
+.vilrow .vbody { grid-area: body; min-width: 0; }
+/* повтор из ядра: здесь он стоял после правил выше */
+.vilrow .vline, .vilrow .vline .meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* повтор из ядра: здесь он стоял после правил выше */
+.vilrow .pick { grid-area: pick; flex-direction: row; align-items: center; gap: 6px; }
+/* повтор из ядра: здесь он стоял после правил выше */
+.vilrow .pick select { font-size: var(--fs-s); padding: 2px 6px; max-width: 150px; }
+/* повтор из ядра: здесь он стоял после правил выше */
+.vilrow .pick button { padding: 2px 8px; }
+/* повтор из ядра: здесь он стоял после правил выше */
+.vilrow .mind .msum { flex-wrap: nowrap; white-space: nowrap; overflow: hidden; gap: 4px 9px; }
+/* повтор из ядра: здесь он стоял после правил выше */
+@media (max-width: 1400px) { .vilrow .pick select { max-width: 140px; } }
+/* узкий список (меньше ~620 px: окно уже ~1240 px или телефон) — слова о себе, место и ⚙ уходят под имя */
+#vilMembers { container: vilmem / inline-size; }
+/* нужды: всегда на экране, список прокручивается сам */
+#vilNeedForm { margin-top: 8px; flex: none; }
+#vilNeedForm input { padding: 4px 8px; }
+/* повтор из ядра: здесь он стоял после правил выше */
+#tab-village .vilneed .grow { flex: 1; min-width: 0; }
+#vilNeeds .vwants { margin-top: 6px; }
+/* место: этап и центр одной строкой, кнопки, опасное справа */
+#vilAreaCard .vstage { font-size: var(--fs-m); cursor: help; }
+/* повтор из ядра: здесь он стоял после правил выше */
+#vilAreaCard .vbtns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
+/* панели: журнал, постройки, склады, участки, роли, стиль, сделки */
+#vilPanes [data-pane-body] { flex: 1 1 auto; padding-right: 4px; }
+/* узкая карточка: сначала теснее, а совсем узкая — ровная сетка 4 + 3 вместо одной вкладки на второй строке */
+#vilPanes { container: vilpanes / inline-size; }
+/* 22.11.2026: окно разговора со старостой — пузыри как в чате, ниже лента, поле и картинки */
+.elchat { display: flex; flex-direction: column; min-height: 0; }
+/* повтор из ядра: здесь он стоял после правил выше */
+.elchat .msgs { min-height: 180px; }
+.elchat-top { flex: none; font-size: var(--fs-s); margin-bottom: 8px; line-height: 1.45; }
+.elchat-top .elthumbs { margin-top: 4px; }
+.elimgs { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 4px; }
+.elimg { max-height: 160px; max-width: 100%; border-radius: 6px; border: 1px solid var(--line); display: block; cursor: zoom-in; }
+.elact { font-size: var(--fs-s); color: var(--muted); margin: 3px 4px 0; }
+/* повтор из ядра: здесь он стоял после правил выше */
+.elact.skip { color: color-mix(in srgb, var(--accent) 80%, var(--text)); }
+.elerr { font-size: var(--fs-s); color: var(--red); margin: 3px 4px 0; }
+.elthumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; flex: none; }
+.elthumb { position: relative; }
+.elthumb img { height: 64px; border-radius: 6px; border: 1px solid var(--line); display: block; }
+/* повтор из ядра: здесь он стоял после правил выше */
+.elthumb.small img { height: 44px; }
+.elthumb button { position: absolute; top: -7px; right: -7px; padding: 0 6px; border-radius: 10px; font-size: var(--fs-s); line-height: 18px; }
+.elchat textarea { flex: 1 1 320px; min-width: 0; resize: vertical; min-height: 42px; max-height: 160px; background: var(--bg); color: inherit;
+  border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font: inherit; }
+#vilLog div { padding: 2px 0; }
+#vilLog .vday { color: var(--muted); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .7px; padding: 8px 0 3px; }
+#vilLog .vday:first-child { padding-top: 0; }
+.vgroup { padding: 6px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-m); }
+.vchips { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 4px; }
+.vchip { display: inline-flex; align-items: center; gap: 3px; background: var(--panel2); border: 1px solid var(--line); border-radius: 6px;
+  padding: 1px 3px 1px 8px; font-size: var(--fs-s); font-variant-numeric: tabular-nums; }
+/* повтор из ядра: здесь он стоял после правил выше */
+.vchip button.small { padding: 0 6px; font-size: var(--fs-s); line-height: 18px; }
+.vchip .vdup { color: var(--accent); margin-right: 2px; }
+@media (max-width: 900px) {
+  #vilPanes [data-pane-body] { max-height: 60vh; flex: none; }
+}
+
+/* ===== «Расход» (28.11) ===== */
+.spendnote { padding: 8px 12px; margin-bottom: 10px; background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; font-size: var(--fs-m); color: var(--muted); }
+.spendnote b { color: var(--text); }
+.spendbigs { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 0 0 10px; }
+.spendbig { padding: 12px 14px; background: var(--panel2); border: 1px solid var(--line); border-radius: 7px; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.spendbig b { font-size: 30px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.spendbig .usd, .spendtab .usd { font-size: var(--fs-xs); }
+.spendbar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--panel2); margin: 4px 0; }
+.spendbar i { display: block; min-width: 2px; }
+.spendlegend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: var(--fs-s); color: var(--muted); margin-bottom: 10px; }
+.spendlegend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; }
+.spendtab { width: 100%; }
+.spendtab td b { font-variant-numeric: tabular-nums; }
+.spendtab .spendgrp td { border-top: 1px solid var(--line); }
+.lifehead { display: flex; align-items: center; gap: 6px 14px; flex-wrap: wrap; }
+.lifewho { margin-top: 7px; font-size: var(--fs-m); line-height: 1.45; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lifenow { margin-top: 3px; font-size: var(--fs-m); color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.lifenow b { color: var(--text); font-weight: 600; }
+/* повтор из ядра: здесь он стоял после правил выше */
+.lifenow .bad { color: var(--red); }
+.lifenote { margin-top: 7px; font-size: var(--fs-s); color: color-mix(in srgb, var(--accent) 45%, var(--text)); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.errands { margin-top: 3px; font-size: var(--fs-m); line-height: 1.5; }
+.errands > div { overflow: hidden; text-overflow: ellipsis; }
+.errands .errdel { padding: 0 5px; margin-right: 4px; min-height: 0; line-height: 1.4; opacity: .55; }
+.errands .errdel:hover { opacity: 1; color: var(--red); }
+.placelifebox { margin: 0 0 10px; padding: 0 0 10px; border-bottom: 1px solid var(--line, color-mix(in srgb, var(--text) 8%, transparent)); }
+.lifeplace { display: flex; align-items: center; gap: 8px; min-width: 0; margin-bottom: 4px; }
+.lifeplace .lifewho { margin-top: 0; flex: 1 1 auto; min-width: 0; }
+.lifeplace .lptag { font-size: var(--fs-s); padding: 1px 7px; border-radius: 9px; background: color-mix(in srgb, var(--text) 7%, transparent); color: var(--muted); white-space: nowrap; }
+/* повтор из ядра: здесь он стоял после правил выше */
+.lifeplace .lptag.on { background: color-mix(in srgb, var(--green) 18%, transparent); color: var(--green); }
+.costtab td, .costtab th { text-align: right; font-variant-numeric: tabular-nums; }
+/* повтор из ядра: здесь он стоял после правил выше */
+.costtab td.nm, .costtab th.nm { text-align: left; }
+.costtab td.kinds { text-align: left; color: var(--muted); white-space: normal; max-width: 260px; }
+/* Занятость жителей (НПС → Боты → Занятость) */
+.busyhead { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
+.busylegend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: var(--fs-s); color: var(--muted); margin-bottom: 8px; }
+.busylegend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.busytab th { text-align: left; font-weight: 600; vertical-align: bottom; }
+/* повтор из ядра: здесь он стоял после правил выше */
+.busytab th .muted { font-weight: 400; font-size: var(--fs-xs); }
+.busytab td.busycell { min-width: 150px; padding: 5px 10px 5px 0; }
+.busytab tr.busyplace td { border-top: 1px solid var(--line); padding-top: 8px; }
+.livehead { flex-wrap: wrap; gap: 6px 14px; }
+.livehead select { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px; color: var(--text); }
+table.livetab td, table.livetab th { text-align: left; vertical-align: top; padding: 6px 14px 6px 0; }
+table.livetab td { white-space: normal; }
+table.livetab td.busycell { min-width: 170px; }
+.busybar { display: flex; height: 10px; border-radius: 3px; overflow: hidden; background: var(--panel2); border: 1px solid var(--line); }
+.busybar span { display: block; height: 100%; }
+.busynums { font-size: var(--fs-s); margin-top: 3px; font-variant-numeric: tabular-nums; }
+.b-work { background: var(--green); } .b-rest { background: var(--blue); } .budgetrow { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 4px 0; }
+.budgetrow label { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: var(--fs-m); }
+.budgetrow input, .ovform input { width: 90px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; }
+.budgetrow input:focus, .ovform input:focus { outline: none; border-color: var(--accent); }
+.budgetstate { font-size: var(--fs-m); margin-top: 4px; }
+.ovform { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 4px 0 8px; }
+.ovform label { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: var(--fs-m); }
+.ovlast { padding: 9px 12px; background: var(--panel2); border: 1px solid var(--line); border-radius: 7px; }
+.ovlast .sum { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }
+.ovlast.engnow { margin-bottom: 10px; }           /* «Смотритель» → справа: инженер-конвейер сейчас (17.10) */
+.ovlast ul { margin: 6px 0 0; padding-left: 20px; }
+.ovlast li { margin: 2px 0; }
+.watchbar { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+.efftab td.kinds { max-width: none; }
+/* НПС → Смотритель: один на сервер — слева он сам, справа очередь инженеру */
+#tab-overseer { grid-template-columns: minmax(0, 1.25fr) minmax(300px, 1fr); grid-template-rows: minmax(0, 1fr); }
+#tab-overseer h4 { margin: 14px 0 6px; font-size: var(--fs-s); font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+#tab-overseer code { font: 12px var(--mono); background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; }
+/* повтор из ядра: здесь он стоял после правил выше */
+#tab-overseer .pplhint { margin: 0 0 10px; }
+#tab-overseer .watchbar { margin-bottom: 8px; }
+#ovsMain, #engList { padding-right: 4px; }
+#vilAreaCard .vpurpose { margin-top: 6px; font-size: var(--fs-m); line-height: 1.45; }
+#vilAreaCard .vpurpose button { margin-left: 4px; }
+.mech-form { display:grid; grid-template-columns:minmax(0,1fr) 100px; gap:12px; margin:14px 0 20px; }
+.mech-form [hidden] { display:none !important; }
+.mech-form label { display:flex; flex-direction:column; gap:6px; min-width:0; color:var(--muted); font-size: var(--fs-s); }
+.mech-form input,.mech-form select { width:100%; box-sizing:border-box; background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:5px; padding:6px 8px; font:inherit; }
+.mech-form select[size] option { padding:3px 2px; }
+.mech-wide { grid-column:1 / -1; }
+.mech-form select[size] { min-height:132px; }
+.mech-order { padding:14px 0; border-top:1px solid var(--line); }
+.mech-order { border:1px solid var(--line); border-radius:9px; padding:12px; margin-top:10px; background:var(--bg); }
+.mech-stock-counts { display:flex; flex-wrap:wrap; gap:6px; margin-top:5px; }
+.mech-stock-counts span { padding:3px 6px; border-radius:4px; background:color-mix(in srgb, var(--accent) 5%, var(--panel2)); }
+#mechOrderSearch { width:100%; box-sizing:border-box; background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:5px; padding:8px; }
+#mechLibrary>summary { cursor:pointer; color:var(--accent); margin:12px 0; }
+.mech-order-stage { display:flex; gap:8px; align-items:center; margin:10px 0; padding:8px; background:var(--panel); border-radius:6px; }
+.mech-order .mech-top { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
+.mech-order pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size: var(--fs-s); line-height:1.5; }
+.mech-order details { margin-top:8px; }
+.mech-actions { display:flex; gap:6px; margin-top:10px; }
+.mech-products { display:grid; grid-template-columns:repeat(auto-fill,minmax(175px,1fr)); gap:6px; max-height:195px; overflow:auto; padding:3px; margin-top:6px; }
+.mech-product { display:flex; align-items:center; gap:9px; text-align:left; padding:6px; min-width:0; font-size: var(--fs-s); line-height:1.35; }
+.mech-product[aria-pressed=true] { border-color:var(--accent); background:color-mix(in srgb, var(--accent) 30%, var(--deep)); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--accent) 85%, var(--deep)); }
+.mech-icon { flex:0 0 42px; width:42px; height:42px; display:inline-flex; align-items:center; justify-content:center; border:1px solid var(--line); border-radius:5px; background:var(--bg); overflow:hidden; }
+.mech-icon img { width:100%; height:100%; object-fit:contain; image-rendering:auto; }
+.mech-preview { border:1px solid var(--line); border-radius:8px; padding:12px; min-width:0; }
+.mech-preview-head { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
+.mech-preview-tabs { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0; }
+.mech-preview-tabs button[aria-pressed=true] { color:var(--accent); border-color:color-mix(in srgb, var(--accent) 80%, var(--deep)); }
+.mech-chain { display:flex; flex-direction:column; gap:0; }
+.mech-stage { padding:12px; background:var(--bg); border:1px solid var(--line); border-radius:7px; }
+.mech-stage-title { display:flex; align-items:center; gap:8px; font-size: var(--fs-m); margin-bottom:8px; }
+.mech-stage-number { border-radius:50%; background:color-mix(in srgb, var(--accent) 35%, var(--bg)); color:color-mix(in srgb, var(--accent) 70%, var(--text)); width:24px; height:24px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+.mech-arrow { color:color-mix(in srgb, var(--accent) 70%, var(--line)); padding:3px 14px; }
+.mech-resources { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; }
+.mech-resource { display:flex; align-items:center; gap:7px; min-width:130px; max-width:100%; padding:6px 8px; border:1px solid var(--line); border-radius:6px; background:var(--panel); font-size: var(--fs-s); }
+.mech-resource .mech-icon { flex-basis:34px; width:34px; height:34px; }
+.mech-resource small { display:block; color:var(--muted); margin-top:3px; }
+.mech-resource .mech-short { color:#e8a16c; }
+.mech-resource { box-sizing:border-box; }
+.mech-resource > div { min-width:0; max-width:100%; }
+.mech-tool-options { display:flex; gap:3px; overflow-x:auto; width:min(520px,65vw); max-width:100%; padding:4px 0; scrollbar-width:thin; scrollbar-color:color-mix(in srgb, var(--muted) 40%, var(--line)) var(--panel); }
+.mech-tool-option { flex:0 0 auto; border:1px solid transparent; border-radius:5px; }
+.mech-tool-options .mech-icon { display:block; width:28px; height:28px; }
+.mech-output { display:flex; align-items:center; gap:9px; margin-top:9px; font-size: var(--fs-m); }
+.mech-preview p { margin:8px 0; font-size: var(--fs-s); line-height:1.5; }
+.mech-preview details { margin:9px 0; }
+.mech-preview details summary { cursor:pointer; font-size: var(--fs-s); }
+.mech-status { color:var(--muted); font-size: var(--fs-s); line-height:1.5; }
+#mechPreviewDialog { width:min(1100px,92vw); max-height:88vh; padding:18px; background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:10px; }
+#mechPreviewDialog::backdrop { background:rgb(0 0 0 / 60%); }
+#mechPreviewDialog .mech-chain { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); align-items:start; gap:10px; }
+#mechPreviewDialog .mech-arrow,#mechPreviewDialog [data-mech-expand] { display:none; }
+.mech-dialog-bar { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:14px; }
+@media(max-width:650px) { .mech-form { grid-template-columns:minmax(0,1fr); } }
+/* 28.11 (обзор панели № 11): вкладка «Зоны» — короткий список, правка — в окне зоны */
+.zbar { margin:0 0 8px; gap:8px; flex-wrap:wrap; }
+.zbar input[type=search] { width:200px; max-width:100%; background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:6px; padding:5px 8px; }
+.zrow { display:flex; align-items:center; gap:10px; padding:6px 8px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+.zrow .zname { font-weight:600; min-width:0; }
+.zrow .zscan { font-size: var(--fs-s); }
+/* повтор из ядра: здесь он стоял после правил выше */
+.zrow .acts { margin-left:auto; display:flex; gap:4px; }
+.ze-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+@media(max-width:700px){ .ze-grid {grid-template-columns:1fr;} }
+.ze-grip { cursor:grab;font-size:22px;touch-action:none; }
+.ze-step { border-left:3px solid var(--gold,color-mix(in srgb, var(--accent) 85%, var(--deep))); }
+.ze-item { display:flex;gap:8px;align-items:center;flex-wrap:wrap; }
+.ze-item input { flex:1;min-width:130px; }
+.ze-item small { width:100%;color:var(--muted); }
+.ze-resource { display:grid;grid-template-columns:minmax(180px,1fr) 90px 140px 34px;gap:8px;align-items:center; }
+.ze-coordinates { display:flex;gap:5px; }
+.ze-coordinates input { min-width:0; }
+/* повтор из ядра: здесь он стоял после правил выше */
+@media(max-width:800px) { #tab-map { grid-template-columns:minmax(240px,1fr) 40px;position:relative; } #tab-map.registry-collapsed { grid-template-columns:minmax(240px,1fr) 40px; } #mapSide { display:none; } #mapMarksRegistry { position:absolute;right:0;top:0;bottom:0;width:min(420px,90vw);z-index:5; } .registry-collapsed #mapMarksRegistry { width:40px; } .ze-resource { grid-template-columns:1fr 70px; } }

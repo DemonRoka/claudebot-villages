@@ -1,0 +1,11 @@
+{
+  "type": "code",
+  "modid": "claudebot",
+  "name": "Claude Bot (living NPC companions)",
+  "description": "Companions (any number of them) that live in the world as a player-like character (the game's own player bot body) and do work the way a player does: walks, fetches tools, chops trees, tills soil, carries things. Each hears the chat and reports to its brain (Claude or a small agent) through files in the data folder (claudebot-events.jsonl / claudebots/N/events.jsonl, state files); orders come through claudebot-in/ or claudebots/N/in/, and claudebots/in/ creates and removes bots. Since 0.3.0 it includes the admin panel bridge (AdminLink: admin-players.json, admin-itemdefs.json, admin-worldconfig.json, panel commands from admin-cmd.txt) and the build jobs (ClaudeBuilder: a one-off build job from claude-job.json).",
+  "authors": ["Claude"],
+  "version": "0.3.0",
+  "side": "Server",
+  "requiredOnClient": false,
+  "dependencies": { "game": "", "survival": "" }
+}

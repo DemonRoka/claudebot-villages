@@ -1,0 +1,452 @@
+// claudebot/native/claudebot-world.dll (dev/world/build.py; loaded by claudebot/src/AsPlayer.cs): a resident is a player
+// to the world (docs/player-body.md). Creatures need nothing: their tasks know a player by the code's path, "player",
+// and with the switch on a body's code is claudebot:player. What the game gives to a list of connections, and not to an
+// entity, is given here at six places of the server, with nothing touched in any creature:
+//   1 PhysicsManager.UpdateTrackedEntityState - who is thought for, moved, and how far the nearest player is (by that
+//     the monsters' despawn and the resting of projectiles go too);
+//   2 ServerSystemUnloadChunks.FindUnloadableChunkColumnCandidates - the world about a body stays (and is loaded first);
+//   3 ServerSystemEntitySpawner - the game's spawning, one area a village (bodies within Together), with the game's own
+//     veto near a player (SystemTemporalStability.CanSpawnNearby);
+//   4 ServerSystemBlockSimulation.OnSeparateThreadTick - random block ticks;
+//   5 ModSystemRifts - rifts, without which no drifter comes to the surface;
+//   6 SystemTemporalStability.trySpawnMobs - what a temporal storm brings.
+// Where the game wants an IPlayer (3, 5, 6) it gets a stand-in: no client, no entity in the world, no account, in no
+// list. Told of no body, every hook leaves the game as it is. One that throws does the same for all of them (Failed),
+// and the mod is told at its next Update.
+// Besides them, Entity.ToBytes: a body is always saved as game:playerbot. An entity of a type the game does not know is
+// removed from its chunk on load ("Will remove from chunk, sorry!"): saved as claudebot:player, the bodies and their
+// things would be gone with a rollback of the mod.
+// Several of these run off the main thread: they read arrays that the main thread replaces whole.
+using System;
+using System.Collections.Concurrent;
+using System.Collections.Generic;
+using System.Reflection;
+using System.Runtime.CompilerServices;
+using System.Threading;
+using HarmonyLib;
+using Vintagestory.API.Common;
+using Vintagestory.API.Common.Entities;
+using Vintagestory.API.MathTools;
+using Vintagestory.API.Server;
+using Vintagestory.GameContent;
+using Vintagestory.Server;
+
+namespace ClaudeBotWorld
+{
+    sealed class StandIn
+    {
+        public EntityPlayer Where;          // never spawned: a position for the game's rules
+        public IPlayer Player;
+        public string Uid;
+    }
+
+    public static class WorldAsPlayer
+    {
+        public const double Simulated = 128;        // the game's DefaultSimulationRange
+        public const int Together = 64;             // bodies this near are one village: one spawn area, one rift cap
+        public const int BodyColumns = 5;           // chunk columns kept round a body (MaxChunkRadius of a player)
+
+        internal static ICoreServerAPI Api;
+        internal static ServerMain Server;
+        internal static volatile Vec3d[] Bodies = new Vec3d[0];
+        internal static volatile StandIn[] Villages = new StandIn[0];
+        static readonly List<StandIn> made = new List<StandIn>();
+        static SystemTemporalStability stability;
+
+        public static long TickedChunks;            // told by the experiment
+        public static int SpawnAreas;
+        public static int RiftLooks;
+
+        // ---- kept up by the main thread ----
+
+        static long loadAt;
+
+        /// <summary>The bodies that are players to the world now (none: the switch is off).</summary>
+        public static void Update(Entity[] bodies)
+        {
+            if (bodies.Length == 0)
+            {
+                Bodies = new Vec3d[0];
+                Villages = new StandIn[0];
+                return;
+            }
+            if (broken != null) throw new InvalidOperationException(broken);
+            var at = new Vec3d[bodies.Length];
+            var centres = new List<Vec3d>();
+            for (int i = 0; i < bodies.Length; i++)
+            {
+                Vec3d p = bodies[i].Pos.XYZ;
+                at[i] = p;
+                bool near = false;
+                foreach (Vec3d c in centres)
+                    if (Math.Abs(c.X - p.X) < Together && Math.Abs(c.Z - p.Z) < Together) { near = true; break; }
+                if (!near) centres.Add(p);
+            }
+            while (made.Count < centres.Count) made.Add(MakeStandIn(made.Count));
+            var villages = new StandIn[centres.Count];
+            for (int i = 0; i < villages.Length; i++)
+            {
+                made[i].Where.Pos.SetPos(centres[i]);
+                villages[i] = made[i];
+            }
+            Bodies = at;
+            Villages = villages;
+            long now = Api.World.ElapsedMilliseconds;
+            if (at.Length == 0 || now < loadAt) return;
+            loadAt = now + 2000;
+            LoadAbout();
+        }
+
+        static StandIn MakeStandIn(int n)
+        {
+            var s = new StandIn { Where = new EntityPlayer(), Uid = "claudebot-about-" + n };
+            // A ServerPlayer made without its constructor: it only answers who it is and where it stands. It is in no
+            // Clients, PlayersByUid or AllOnlinePlayers, and has no inventories, role or file.
+            ServerWorldPlayerData data = ServerWorldPlayerData.CreateNew(s.Uid, s.Uid);
+            data.EntityPlayer = s.Where;
+            // Not connected, the game answers "Spectator" for its game mode (ServerWorldPlayerData.CurrentGameMode), and
+            // spectators get no rifts: only this flag, still no client.
+            AccessTools.Field(typeof(ServerWorldPlayerData), "connected").SetValue(data, true);
+            var player0 = (ServerPlayer)RuntimeHelpers.GetUninitializedObject(typeof(ServerPlayer));
+            AccessTools.Field(typeof(ServerPlayer), "worlddata").SetValue(player0, data);
+            s.Player = player0;
+            if (stability == null) stability = Api.ModLoader.GetModSystem<SystemTemporalStability>();
+            IPlayer player = s.Player;
+            s.Where.OnCanSpawnNearby = (type, at, sc) => stability.CanSpawnNearby(player, type, at, sc);
+            return s;
+        }
+
+        /// <summary>The world about each body asked for, as the server does about a client.</summary>
+        public static void LoadAbout()
+        {
+            var asked = new HashSet<long>();
+            foreach (Vec3d b in Bodies)
+            {
+                int cx = (int)b.X / 32, cz = (int)b.Z / 32;
+                for (int dx = -BodyColumns; dx <= BodyColumns; dx++)
+                    for (int dz = -BodyColumns; dz <= BodyColumns; dz++)
+                    {
+                        if (dx * dx + dz * dz > BodyColumns * BodyColumns + BodyColumns) continue;
+                        if (!asked.Add(((long)(cz + dz) << 32) + cx + dx)) continue;
+                        if (Api.World.BlockAccessor.GetMapChunk(cx + dx, cz + dz) == null)
+                            Api.WorldManager.LoadChunkColumnPriority(cx + dx, cz + dz);
+                    }
+            }
+        }
+
+        // ---- 1: tracking ----
+
+        static void TrackedBefore(Entity entity, out EnumEntityState __state) => __state = entity.State;
+
+        static volatile string broken;
+
+        static void Failed(string where, Exception e)
+        {
+            Bodies = new Vec3d[0];
+            Villages = new StandIn[0];
+            if (broken != null) return;
+            broken = where + ": " + e.Message;
+            Api.Logger.Error("[ClaudeBot] the world as for players stopped (" + where + "): " + e.ToString().Replace("{", "{{").Replace("}", "}}"));
+        }
+
+        static void TrackedAfter(Entity entity, EnumEntityState __state, ref bool __result)
+        {
+            try { Tracked(entity, __state, ref __result); }
+            catch (Exception e) { Failed("tracking", e); }
+        }
+
+        static void Tracked(Entity entity, EnumEntityState __state, ref bool __result)
+        {
+            Vec3d[] bodies = Bodies;
+            if (bodies.Length == 0) return;
+            EntityPos p = entity.Pos;
+            double best = double.MaxValue;
+            foreach (Vec3d b in bodies)
+            {
+                double dx = p.X - b.X, dy = p.Y - b.Y, dz = p.Z - b.Z;
+                best = Math.Min(best, dx * dx + dy * dy + dz * dz);
+            }
+            double range = Math.Max(entity.SimulationRange, Simulated);
+            if (best >= range * range) return;
+            byte tracked = (byte)(best >= 2500 ? 1 : 2);
+            if (tracked > entity.IsTracked) entity.IsTracked = tracked;
+            float distance = (float)Math.Sqrt(best);
+            if (distance < entity.NearestPlayerDistance) entity.NearestPlayerDistance = distance;
+            if (entity.AlwaysActive) return;
+            // The game puts it to sleep for want of a client; with a body near it stays awake, and no change is told.
+            entity.State = EnumEntityState.Active;
+            __result = __state != EnumEntityState.Active;
+        }
+
+        // ---- 2: chunks kept ----
+
+        static void UnloadBefore()
+        {
+            try { KeepChunks(); }
+            catch (Exception e) { Failed("chunks", e); }
+        }
+
+        static void KeepChunks()
+        {
+            foreach (Vec3d b in Bodies)
+            {
+                int cx = (int)b.X / 32, cz = (int)b.Z / 32;
+                for (int dx = -BodyColumns - 1; dx <= BodyColumns + 1; dx++)
+                    for (int dz = -BodyColumns - 1; dz <= BodyColumns + 1; dz++)
+                        (Api.World.BlockAccessor.GetMapChunk(cx + dx, cz + dz) as ServerMapChunk)?.MarkFresh();
+            }
+        }
+
+        // ---- 3: spawning ----
+
+        static void SpawnAreasAfter(List<SpawnArea> ___spawnAreas)
+        {
+            try { AddAreas(___spawnAreas); }
+            catch (Exception e) { Failed("spawning", e); }
+        }
+
+        static void AddAreas(List<SpawnArea> ___spawnAreas)
+        {
+            // (the game's LoadViableSpawnAreas, for a village in place of a client)
+            int added = 0;
+            foreach (StandIn v in Villages)
+            {
+                EntityPos p = v.Where.Pos;
+                bool played = false;
+                foreach (IPlayer real in Api.World.AllOnlinePlayers)
+                    if (real.Entity != null && Math.Abs(real.Entity.Pos.X - p.X) < Together && Math.Abs(real.Entity.Pos.Z - p.Z) < Together)
+                        played = true;
+                if (played) continue;           // a real player there has the area already
+                int cx = (int)p.X / 32, cy = (int)p.Y / 32, cz = (int)p.Z / 32;
+                var area = new SpawnArea { chunkY = cy };
+                var columns = new List<long>();
+                for (int i = -3; i <= 3; i++)
+                    for (int j = -3; j <= 3; j++)
+                    {
+                        bool any = false;
+                        for (int k = Math.Max(-3, -cy); k <= 3; k++)
+                        {
+                            IWorldChunk chunk = Api.World.BlockAccessor.GetChunk(cx + i, cy + k, cz + j);
+                            if (chunk == null) continue;
+                            any = true;
+                            Entity[] inside = chunk.Entities;
+                            if (inside == null) continue;
+                            for (int l = 0; l < inside.Length; l++)
+                            {
+                                if (inside[l] == null)
+                                {
+                                    if (l >= chunk.EntitiesCount) break;
+                                    continue;
+                                }
+                                int have;
+                                area.spawnCounts.TryGetValue(inside[l].Code, out have);
+                                area.spawnCounts[inside[l].Code] = have + 1;
+                            }
+                        }
+                        if (any) columns.Add(((long)(cz + j) << 32) + cx + i);
+                    }
+                if (columns.Count == 0) continue;
+                Random rand = Api.World.Rand;
+                for (int i = columns.Count - 1; i > 0; i--)
+                {
+                    int j = rand.Next(i + 1);
+                    long swap = columns[i];
+                    columns[i] = columns[j];
+                    columns[j] = swap;
+                }
+                area.ChunkColumnCoords = columns.ToArray();
+                ___spawnAreas.Add(area);
+                added++;
+            }
+            SpawnAreas = added;
+        }
+
+        public static bool NobodyAbout(ConcurrentDictionary<int, ConnectedClient> clients)
+            => clients.IsEmpty && Villages.Length == 0;
+
+        public static IPlayer Nearest(ServerMain server, double x, double y, double z)
+        {
+            IPlayer best = server.NearestPlayer(x, y, z);
+            double d2 = best?.Entity == null ? double.MaxValue : best.Entity.Pos.SquareDistanceTo(x, y, z);
+            foreach (StandIn v in Villages)
+            {
+                double d = v.Where.Pos.SquareDistanceTo(x, y, z);
+                if (d < d2) { d2 = d; best = v.Player; }
+            }
+            return best;
+        }
+
+        // ---- 4: block ticks (the simulation's own thread) ----
+
+        static MethodInfo tickChunk;
+
+        static void BlockTicksAfter(object __instance, Dictionary<long, ServerChunk> ___chunksToBeTicked)
+        {
+            try { TickBlocks(__instance, ___chunksToBeTicked); }
+            catch (Exception e) { Failed("block ticks", e); }
+        }
+
+        static void TickBlocks(object __instance, Dictionary<long, ServerChunk> ___chunksToBeTicked)
+        {
+            Vec3d[] bodies = Bodies;
+            if (bodies.Length == 0 || Api.Server.CurrentRunPhase != EnumServerRunPhase.RunGame) return;
+            int range = Server.Config.BlockTickChunkRange;
+            int high = Api.WorldManager.MapSizeY / 32;
+            var done = new HashSet<long>();
+            foreach (Vec3d b in bodies)
+            {
+                int cx = (int)b.X / 32, cy = (int)b.Y / 32, cz = (int)b.Z / 32;
+                for (int i = -range; i <= range; i++)
+                    for (int j = Math.Max(-range, -cy); j <= range && cy + j < high; j++)
+                        for (int k = -range; k <= range; k++)
+                        {
+                            long index = Api.WorldManager.ChunkIndex3D(cx + i, cy + j, cz + k);
+                            if (!done.Add(index) || ___chunksToBeTicked.ContainsKey(index)) continue;
+                            var chunk = Api.WorldManager.GetChunk(cx + i, cy + j, cz + k) as ServerChunk;
+                            if (chunk == null) continue;
+                            chunk.MarkFresh();
+                            tickChunk.Invoke(__instance, new object[] { index, chunk });
+                            Interlocked.Increment(ref TickedChunks);
+                        }
+            }
+        }
+
+        // ---- 5: rifts ----
+
+        public static IPlayer[] Everybody(IWorldAccessor world)
+        {
+            RiftLooks++;
+            var all = new List<IPlayer>(world.AllOnlinePlayers);
+            foreach (StandIn v in Villages) all.Add(v.Player);
+            return all.ToArray();
+        }
+
+        public static IPlayer ByUid(IWorldAccessor world, string uid)
+        {
+            foreach (StandIn v in Villages)
+                if (v.Uid == uid) return v.Player;
+            return world.PlayerByUid(uid);
+        }
+
+        // ---- saved as game:playerbot ----
+
+        public static string SavedCode(AssetLocation code, bool forClient)
+            => !forClient && code.Domain == "claudebot" && code.Path == "player" ? "playerbot" : code.ToShortString();
+
+        /// <summary>Entity.ToBytes(writer, forClient): the code it writes is SavedCode's.</summary>
+        static IEnumerable<CodeInstruction> SaveAsPlain(IEnumerable<CodeInstruction> code)
+        {
+            foreach (CodeInstruction op in code)
+            {
+                var called = op.operand as MethodInfo;
+                if (called != null && called.Name == "ToShortString" && called.DeclaringType == typeof(AssetLocation))
+                {
+                    swapped++;
+                    var forClient = new CodeInstruction(System.Reflection.Emit.OpCodes.Ldarg_2);
+                    forClient.labels.AddRange(op.labels);       // (Code?.ToShortString() jumps to the call)
+                    op.labels.Clear();
+                    yield return forClient;
+                    op.opcode = System.Reflection.Emit.OpCodes.Call;
+                    op.operand = Own("SavedCode");
+                }
+                yield return op;
+            }
+        }
+
+        // ---- putting them in ----
+
+        static int swapped;
+        static readonly Dictionary<string, MethodInfo> swaps = new Dictionary<string, MethodInfo>();
+
+        static IEnumerable<CodeInstruction> Swap(IEnumerable<CodeInstruction> code)
+        {
+            foreach (CodeInstruction op in code)
+            {
+                var called = op.operand as MethodInfo;
+                MethodInfo mine;
+                if (called != null && swaps.TryGetValue(called.Name, out mine))
+                {
+                    op.opcode = System.Reflection.Emit.OpCodes.Call;
+                    op.operand = mine;
+                    swapped++;
+                }
+                yield return op;
+            }
+        }
+
+        static MethodInfo Own(string name) => AccessTools.Method(typeof(WorldAsPlayer), name);
+
+        static MethodInfo Theirs(Type type, string name)
+        {
+            MethodInfo m = AccessTools.Method(type, name);
+            if (m == null) throw new InvalidOperationException("the game has no " + type.Name + "." + name + " any more");
+            return m;
+        }
+
+        /// <summary>callsAndMine: the game's call, mine in its place, and so on. All of a method's in one patch: patched
+        /// again, Harmony would build it anew with the swaps of that moment.</summary>
+        static void SwapCall(Harmony h, Type type, string method, params string[] callsAndMine)
+        {
+            swapped = 0;
+            swaps.Clear();
+            for (int i = 0; i + 1 < callsAndMine.Length; i += 2) swaps[callsAndMine[i]] = Own(callsAndMine[i + 1]);
+            h.Patch(Theirs(type, method), transpiler: new HarmonyMethod(Own("Swap")));
+            if (swapped < callsAndMine.Length / 2)
+                throw new InvalidOperationException(type.Name + "." + method + " does not call " + string.Join(", ", callsAndMine) + " any more");
+        }
+
+        /// <summary>All of them, or an exception that names the one the game no longer has.</summary>
+        public static void Install(ICoreServerAPI api)
+        {
+            Api = api;
+            Bodies = new Vec3d[0];
+            Villages = new StandIn[0];
+            made.Clear();
+            stability = null;
+            loadAt = 0;
+            broken = null;
+            Server = (ServerMain)api.World;
+            var h = new Harmony("claudebot.world");
+            h.UnpatchAll("claudebot.world");        // (a server of the same process before this one)
+            try
+            {
+                PatchAll(h);
+                made.Add(MakeStandIn(0));           // a game without these fields fails here, not at every tick
+            }
+            catch
+            {
+                h.UnpatchAll("claudebot.world");    // all of them or none
+                throw;
+            }
+        }
+
+        static void PatchAll(Harmony h)
+        {
+            swapped = 0;
+            h.Patch(Theirs(typeof(Entity), "ToBytes"), transpiler: new HarmonyMethod(Own("SaveAsPlain")));
+            if (swapped != 1) throw new InvalidOperationException("Entity.ToBytes does not write the code as it did");
+
+            h.Patch(Theirs(typeof(PhysicsManager), "UpdateTrackedEntityState"),
+                prefix: new HarmonyMethod(Own("TrackedBefore")), postfix: new HarmonyMethod(Own("TrackedAfter")));
+            h.Patch(Theirs(typeof(ServerMain).Assembly.GetType("Vintagestory.Server.ServerSystemUnloadChunks", true), "FindUnloadableChunkColumnCandidates"),
+                prefix: new HarmonyMethod(Own("UnloadBefore")));
+
+            Type spawner = typeof(ServerSystemEntitySpawner);
+            h.Patch(Theirs(spawner, "LoadViableSpawnAreas"), postfix: new HarmonyMethod(Own("SpawnAreasAfter")));
+            SwapCall(h, spawner, "FindMobSpawnPositions_offthread", "get_IsEmpty", "NobodyAbout");
+            SwapCall(h, spawner, "CanSpawnAt_offthread", "NearestPlayer", "Nearest");
+
+            Type blocks = typeof(ServerSystemBlockSimulation);
+            tickChunk = Theirs(blocks, "tickChunk");
+            h.Patch(Theirs(blocks, "OnSeparateThreadTick"), postfix: new HarmonyMethod(Own("BlockTicksAfter")));
+
+            Type rifts = typeof(ModSystemRifts);
+            SwapCall(h, rifts, "OnServerTick3s", "get_AllOnlinePlayers", "Everybody");
+            SwapCall(h, rifts, "KillOldRifts", "get_AllOnlinePlayers", "Everybody", "PlayerByUid", "ByUid");
+            SwapCall(h, rifts, "SpawnNewRifts", "PlayerByUid", "ByUid");
+            SwapCall(h, rifts, "GetRiftCap", "PlayerByUid", "ByUid");
+
+            SwapCall(h, typeof(SystemTemporalStability), "trySpawnMobs", "get_AllOnlinePlayers", "Everybody");
+        }
+    }
+}

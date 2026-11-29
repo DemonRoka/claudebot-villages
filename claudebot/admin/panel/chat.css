@@ -1,0 +1,63 @@
+/* Раздел «Чат»: переписка игроков и жителей. Грузится сразу после ядра (значок новых сообщений в меню).
+   Стили разнесены из panel.html 28.11 (обзор панели № 15); порядок правил прежний. */
+/* чат: сообщения как в мессенджере */
+#tab-chat { grid-template-columns: minmax(0, 1fr) 250px; grid-template-rows: minmax(0, 1fr); }
+@media (max-width: 1366px) { #tab-chat { grid-template-columns: minmax(0, 1fr) 230px; } }
+#chatPeopleCard { min-height: 150px; }
+#chatPeople { flex: 1; min-height: 0; margin: 0 -4px; }
+#chatHelp { flex: none; }
+.chatbar { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin-bottom: 10px; flex: none; }
+.chatbar input[type=search] { flex: 1 1 160px; min-width: 130px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; }
+#chatWho { display: none; max-width: 210px; }
+.chatwrap { position: relative; flex: 1; min-height: 0; display: flex; }
+.sysl { text-align: center; color: var(--muted); font-size: var(--fs-s); margin: 7px 0; line-height: 1.35; }
+/* повтор из ядра: здесь он стоял после правил выше */
+.sysl.s-join .ic { color: var(--green); } 
+/* повтор из ядра: здесь он стоял после правил выше */
+.sysl.s-leave .ic { color: var(--red); }
+.sysl.s-bcast, .sysl.s-server { color: var(--soft); }
+/* повтор из ядра: здесь он стоял после правил выше */
+.bub mark, .sysl mark { background: color-mix(in srgb, var(--accent) 50%, transparent); color: inherit; border-radius: 2px; padding: 0 1px; }
+/* ↩ у строки бота — ответить ему лично (13.10) */
+.bline { display: flex; align-items: flex-end; gap: 2px; max-width: 100%; min-width: 0; }
+/* повтор из ядра: здесь он стоял после правил выше */
+.bline .bub { min-width: 0; }
+.replybar { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 5px 6px 5px 11px; border-left: 3px solid var(--accent);
+  background: var(--panel2); border-radius: 4px; flex: none; min-width: 0; }
+.replybar .ri { font-size: var(--fs-l); flex: none; }
+.replybar .rbody { flex: 1; min-width: 0; font-size: var(--fs-s); line-height: 1.35; }
+.replybar .rwho { font-weight: 600; }
+.replybar .rq { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.replybar .rnote { color: var(--soft); font-size: var(--fs-s); }
+/* повтор из ядра: здесь он стоял после правил выше */
+.replybar button.rx { background: none; border: 0; padding: 2px 7px; color: var(--muted); flex: none; }
+/* повтор из ядра: здесь он стоял после правил выше */
+.replybar button.rx:hover:not(:disabled) { color: var(--text); border: 0; }
+/* повтор из ядра: здесь он стоял после правил выше */
+.replybar:not(.hide) + .chatsend { margin-top: 6px; }
+.mnote { font-size: var(--fs-s); color: var(--muted); margin: 3px 4px 0; }
+.mnote b { color: var(--green); font-weight: 600; }
+.newpill { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); background: var(--accent); color: var(--bg); border: 0;
+  border-radius: 16px; padding: 6px 16px; font-weight: 600; box-shadow: 0 4px 16px rgb(0 0 0 / 55%); z-index: 3; }
+.newpill:hover:not(:disabled) { border: 0; filter: brightness(1.08); }
+.chatline { display: flex; gap: 8px; flex: 1 1 320px; min-width: 0; }
+.chatline #chatText { flex: 1; min-width: 0; width: auto; }
+.cdot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+.wrow { display: flex; align-items: center; gap: 9px; padding: 5px 8px; border-radius: 6px; cursor: pointer; border: 1px solid transparent; }
+.wrow:hover { background: var(--panel2); }
+/* повтор из ядра: здесь он стоял после правил выше */
+.wrow.sel { background: color-mix(in srgb, var(--accent) 10%, transparent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+/* повтор из ядра: здесь он стоял после правил выше */
+.ovbot .name .ri { font-size: var(--fs-m); cursor: default; }
+/* повтор из ядра: здесь он стоял после правил выше */
+/* ===== конец меток пакетов ===== */
+
+@media (max-width: 900px) {
+  body { overflow: auto; height: auto; }
+  .tab.on { grid-template-columns: 1fr !important; grid-template-rows: auto !important; height: auto; }
+  .mapwrap, .metrowrap { height: 60vh; flex: none; } .console { height: 60vh; flex: none; }
+  .setwrap { grid-template-columns: 1fr; } .setrow { grid-template-columns: 1fr; } .setrow .ctl { justify-content: flex-start; }
+  .chatwrap { height: 62vh; flex: none; } #chatWho { display: inline-block; } .mcol { max-width: 90%; }
+  #nav, #subnav { flex-wrap: nowrap; overflow-x: auto; } #nav button { padding: 3px 10px 0; } h1 { display: none; }
+  .top2 .stats > :not(#stCal) { display: none; }
+}
