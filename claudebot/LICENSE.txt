@@ -19,8 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-Exceptions: assets/claudebot/entities/humanoid/player.json is derived from a
-Vintage Story game file and follows the game's terms for mods;
-admin/vendor/three.r128.min.js is three.js, under its own MIT license (see the
-header of that file).
